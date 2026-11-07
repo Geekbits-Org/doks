@@ -1,0 +1,15 @@
+import { HomeLayout } from 'fumadocs-ui/layouts/home';
+import { HomeSiteHeader } from '@/components/site-header';
+import { baseOptions } from '@/lib/layout.shared';
+
+export default function Layout({ children }: LayoutProps<'/'>) {
+  return (
+    <HomeLayout
+      className="[--fd-layout-width:100%]"
+      slots={{ header: HomeSiteHeader }}
+      {...baseOptions()}
+    >
+      {children}
+    </HomeLayout>
+  );
+}

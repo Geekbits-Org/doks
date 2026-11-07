@@ -1,21 +1,72 @@
-# Next.js template
+# Authoring guide
 
-This is a Next.js template with shadcn/ui.
+All documentation content lives in `content/`. Folders define sections, MDX files define pages, and Fumadocs builds the sidebar from that tree. Content is stored in Git, so edit the files and commit them with the rest of your changes.
 
-## Adding components
+## Add a page
 
-To add components to your app, run the following command:
+1. Create `content/docs/<section>/<page-name>.mdx` using a kebab-case file name.
+2. Add frontmatter at the top of the file:
 
-```bash
-npx shadcn@latest add button
+   ```mdx
+   ---
+   title: Page Title
+   description: One-line summary.
+   icon: BookOpen
+   badge: New
+   ---
+   ```
+
+   `description`, `icon`, and `badge` are optional. Badges can be `New`, `Beta`, or `Deprecated`.
+3. Add the page name to the section's `meta.json` `pages` list if you want a specific sidebar position. Keep `"..."` at the end so other pages and subfolders are included automatically.
+
+## Add or remove a section
+
+To add a section, create a kebab-case folder under `content/docs/`, for example `content/docs/fundamentals/`. Give it a `meta.json` to set its sidebar title and page order:
+
+```json
+{
+  "title": "Fundamentals",
+  "defaultOpen": true,
+  "pages": ["overview", "..."]
+}
 ```
 
-This will place the ui components in the `components` directory.
+Add MDX pages and nested folders inside it. The final `"..."` in `content/docs/meta.json` automatically includes new top-level section folders. New sections go after the explicitly ordered sections, alphabetically. To put one in a particular position, add its folder name to the `pages` list before `"..."`.
 
-## Using components
+To remove a section, delete its folder and remove its name from `content/docs/meta.json`. No application code changes are needed when adding or removing sections.
 
-To use the components in your app, import them as follows:
+## Nest a section
 
-```tsx
-import { Button } from "@/components/ui/button";
+Create a subfolder inside any section and add a `meta.json` with a title and `pages` list. Include `"..."` so new pages or subfolders inside it are picked up. Add an `index.mdx` to give the nested group a landing page. Keep nesting to about three levels.
+
+## Add a changelog entry
+
+Create `content/changelog/YYYY-MM-DD-short-slug.mdx` with `title`, `description`, and `date` frontmatter:
+
+```mdx
+---
+title: Release title
+description: One-line summary.
+date: 2026-11-01
+---
+
+Describe the changes in this release.
 ```
+
+The date controls newest-first ordering and month grouping on `/changelog`.
+
+## Components available in MDX
+
+- `Callout`
+- `Card` and `Cards`
+- `Tabs` and `Tab`
+- `Steps` and `Step`
+- `Accordions` and `Accordion`
+- Fenced code blocks, with an optional `title="file.ts"` label
+
+## Rules and preview
+
+- A page URL may appear only once in the sidebar tree.
+- Page and section icons use Lucide component names, such as `BookOpen` ([icon list](https://lucide.dev/icons)).
+- Link to another page with a relative file path, for example `[Webhooks](../integrations/webhooks-overview.mdx)`.
+- Run `pnpm dev` and check the sidebar and page before opening a PR.

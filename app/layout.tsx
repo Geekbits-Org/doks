@@ -1,15 +1,68 @@
-import { Geist, Geist_Mono, Inter } from "next/font/google"
+import localFont from "next/font/local"
+import { Spline_Sans_Mono } from "next/font/google"
+import type { Metadata } from "next"
 
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
+import { RootProvider } from "fumadocs-ui/provider/next"
+import { cn } from "@/lib/utils"
 
-const inter = Inter({subsets:['latin'],variable:'--font-sans'})
-
-const fontMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
+const satoshi = localFont({
+  src: [
+    {
+      path: "../public/fonts/Satoshi/Fonts/TTF/Satoshi-Variable.ttf",
+      weight: "300 900",
+      style: "normal",
+    },
+    {
+      path: "../public/fonts/Satoshi/Fonts/TTF/Satoshi-VariableItalic.ttf",
+      weight: "300 900",
+      style: "italic",
+    },
+  ],
+  variable: "--font-satoshi",
+  display: "swap",
 })
+
+const switzer = localFont({
+  src: [
+    {
+      path: "../public/fonts/Switzer/Fonts/TTF/Switzer-Variable.ttf",
+      weight: "100 900",
+      style: "normal",
+    },
+    {
+      path: "../public/fonts/Switzer/Fonts/TTF/Switzer-VariableItalic.ttf",
+      weight: "100 900",
+      style: "italic",
+    },
+  ],
+  variable: "--font-switzer",
+  display: "swap",
+})
+
+const splineSansMono = Spline_Sans_Mono({
+  subsets: ["latin"],
+  variable: "--font-spline-sans-mono",
+  weight: "variable",
+})
+
+export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  title: {
+    default: "Doks",
+    template: "%s | Doks",
+  },
+  description: "Documentation for Doks.",
+  openGraph: {
+    title: "Doks",
+    description: "Documentation for Doks.",
+    images: ["/og/site"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/og/site"],
+  },
+}
 
 export default function RootLayout({
   children,
@@ -20,10 +73,16 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", inter.variable)}
+      className={cn(
+        "antialiased",
+        satoshi.variable,
+        switzer.variable,
+        splineSansMono.variable,
+        "font-sans",
+      )}
     >
-      <body>
-        <ThemeProvider>{children}</ThemeProvider>
+      <body className="flex min-h-screen flex-col">
+        <RootProvider>{children}</RootProvider>
       </body>
     </html>
   )

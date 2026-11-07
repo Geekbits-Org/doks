@@ -1,0 +1,12 @@
+{
+  "title": "Getting started",
+  "defaultOpen": true,
+  "pages": [
+    "overview",
+    "set-up-your-workspace",
+    "sandbox-vs-production",
+    "account-setup",
+    "key-features",
+    "..."
+  ]
+}

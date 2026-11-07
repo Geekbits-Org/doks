@@ -1,0 +1,11 @@
+{
+  "title": "Security",
+  "defaultOpen": true,
+  "pages": [
+    "security-and-encryption",
+    "gdpr-and-privacy",
+    "fraud-prevention",
+    "account-security",
+    "..."
+  ]
+}

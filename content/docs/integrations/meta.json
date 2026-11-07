@@ -1,0 +1,10 @@
+{
+  "title": "Integrations",
+  "defaultOpen": true,
+  "pages": [
+    "webhooks-overview",
+    "connecting-integrations",
+    "crm-and-marketing",
+    "..."
+  ]
+}

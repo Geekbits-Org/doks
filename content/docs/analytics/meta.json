@@ -1,0 +1,11 @@
+{
+  "title": "Analytics",
+  "defaultOpen": true,
+  "pages": [
+    "analytics-overview",
+    "sales-reports",
+    "subscription-metrics",
+    "exporting-data",
+    "..."
+  ]
+}

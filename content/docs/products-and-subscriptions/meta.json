@@ -1,0 +1,12 @@
+{
+  "title": "Products & Subscriptions",
+  "defaultOpen": true,
+  "pages": [
+    "coupons-and-discounts",
+    "pricing-models",
+    "creating-a-product",
+    "subscriptions",
+    "failed-payments",
+    "..."
+  ]
+}
