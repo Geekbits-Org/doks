@@ -49,13 +49,13 @@ const splineSansMono = Spline_Sans_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: {
-    default: "Doks",
-    template: "%s | Doks",
+    default: "Ghostcn Documentation",
+    template: "%s | Ghostcn",
   },
-  description: "Documentation for Doks.",
+  description: "Guides and component reference for building Ghost themes with Ghostcn.",
   openGraph: {
-    title: "Doks",
-    description: "Documentation for Doks.",
+    title: "Ghostcn Documentation",
+    description: "Guides and component reference for building Ghost themes with Ghostcn.",
     images: ["/og/site"],
   },
   twitter: {

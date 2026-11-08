@@ -1,0 +1,74 @@
+---
+title: "Table Of Contents"
+description: "Progressively enhanced h2/h3 navigation with collision-safe anchors and keyboard focus."
+---
+
+## Install
+
+```bash
+npx ghostcn@1.4.0 add table-of-contents --skip-existing
+```
+
+## Usage
+
+Place next to your article content inside `{{#post}}`. The script scans `.ghcn-article-content` by default. Pass `contentSelector=".your-article-content"` for a different selector or `heading="In this article"` for a custom title. It lists H2/H3 headings, excludes editor-card UI headings, adds unique anchors, moves keyboard focus on navigation, and stays hidden with fewer than two headings. `linkClass` styles the generated links.
+
+Ghostcn links its deferred script in `default.hbs`. If you use another layout, link it there manually:
+
+```handlebars
+<script defer src="{{asset "js/components/table-of-contents.js"}}"></script>
+```
+
+```handlebars
+{{#post}}
+    {{> "components/table-of-contents"}}
+{{/post}}
+```
+
+## Customize this instance
+
+<Tabs items={['Tailwind CSS', 'Vanilla CSS']}>
+<Tab value="Tailwind CSS">
+
+```handlebars
+{{#post}}
+    {{> "components/table-of-contents" class="my-6 rounded-xl" linkClass="underline"}}
+{{/post}}
+```
+
+</Tab>
+<Tab value="Vanilla CSS">
+
+```handlebars
+{{#post}}
+    {{> "components/table-of-contents" class="table-of-contents-example"}}
+{{/post}}
+```
+
+Add the rule to your theme-owned stylesheet after the default component styles:
+
+```css
+.table-of-contents-example { margin-block: 1.5rem; }
+```
+
+</Tab>
+</Tabs>
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-toc` |
+| `titleClass` | `.ghcn-toc__title` |
+| `listClass` | `.ghcn-toc__list` |
+| `linkClass` | `.ghcn-toc__link` |
+
+Styling parameters affect only elements that render. See [Style component instances](../../guides/styling.mdx) for specificity, dark mode, and preserving customizations.
+
+## Installed files
+
+- `partials/components/table-of-contents.hbs`
+- `assets/css/components/table-of-contents.css`
+- `assets/js/components/table-of-contents.js`
+
+[View the registry source](https://github.com/Geekbits-Org/ghost-ui/blob/f6a3a8850e8fb16341bab28f06c351e9e4e95aa4/registry/components/table-of-contents.json)

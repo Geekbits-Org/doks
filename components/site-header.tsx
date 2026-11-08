@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Menu } from 'lucide-react';
 import type { BaseSlots } from 'fumadocs-ui/layouts/shared';
 import type { ComponentProps } from 'react';
 import { Container as DocsContainer } from 'fumadocs-ui/layouts/docs/slots/container';
@@ -26,7 +26,7 @@ function SiteHeader({
   const pathname = usePathname();
   const SearchField = searchTrigger && searchTrigger.full;
   const SearchButton = searchTrigger && searchTrigger.sm;
-  const githubUrl = process.env.NEXT_PUBLIC_REPO_URL ?? 'https://github.com';
+  const githubUrl = process.env.NEXT_PUBLIC_REPO_URL ?? 'https://github.com/Geekbits-Org/ghost-ui';
 
   return (
     <header
@@ -36,7 +36,7 @@ function SiteHeader({
       <div className="flex h-16 items-center gap-4 border-b px-6 md:px-8">
         <Link
           href="/"
-          aria-label="Doks home"
+          aria-label="Ghostcn documentation home"
           className="inline-flex shrink-0 items-center gap-2.5 font-semibold"
         >
           <svg aria-hidden="true" viewBox="0 0 64 64" className="size-8">
@@ -46,7 +46,7 @@ function SiteHeader({
               d="M16 13h18c12 0 20 7.6 20 19s-8 19-20 19H16V13Zm13 29h5c7.1 0 11-3.4 11-10s-3.9-10-11-10h-5v20Z"
             />
           </svg>
-          <span>Doks</span>
+          <span>Ghostcn</span>
         </Link>
 
         <div className="ml-auto flex min-w-0 items-center gap-3">
@@ -117,7 +117,9 @@ function SiteHeader({
 
         <div className="flex items-center gap-2">
           {SidebarTrigger && (
-            <SidebarTrigger className="md:hidden" aria-label="Toggle sidebar" />
+            <SidebarTrigger className="p-2 md:hidden" aria-label="Toggle sidebar">
+              <Menu aria-hidden="true" className="size-5" />
+            </SidebarTrigger>
           )}
           {ThemeSwitch && <ThemeSwitch />}
         </div>

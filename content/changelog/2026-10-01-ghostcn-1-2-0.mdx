@@ -1,0 +1,24 @@
+---
+title: Ghostcn 1.2.0
+description: Stronger starter themes, native membership flows, and theme validation.
+date: 2026-10-01
+---
+
+## Styling
+
+- Tailwind component defaults are layered so ordinary utilities can override them. Generated Tailwind themes expose semantic colors and Ghost light, dark, and OS-following modes.
+- Vanilla CSS themes are standalone and load theme-owned overrides after component defaults.
+- Generated themes keep Ghost’s comments iframe canvas transparent in dark mode.
+
+## Ghost integration
+
+- Pricing uses real public tiers, currencies, prices, benefits, and tier-specific Portal links.
+- Member components respect signup and access settings. Newsletter forms hand off to Portal when consent is required.
+- Generated themes use a single custom paywall without changing Ghost’s access checks.
+
+## Tooling
+
+- Added offline `doctor` checks and runtime-only ZIP packaging with `pack`.
+- Generated themes include CSS watch, gscan validation, and ZIP scripts.
+
+[Published package](https://www.npmjs.com/package/ghostcn/v/1.2.0) · [Full source changelog](https://github.com/Geekbits-Org/ghost-ui/blob/main/CHANGELOG.md)

@@ -1,0 +1,71 @@
+---
+title: "Related Posts"
+description: "Related reading from the same primary tag, excluding the current post; recent posts when untagged."
+---
+
+## Install
+
+```bash
+npx ghostcn@1.4.0 add related-posts --skip-existing
+```
+
+## Usage
+
+Use inside `{{#post}}`. Results share the primary tag; untagged posts fall back to recent posts. The current post is excluded, and the section is hidden when there are no results. Set `heading="More stories"` to change the title.
+
+```handlebars
+{{#post}}
+    {{> "components/related-posts"}}
+{{/post}}
+```
+
+## Customize this instance
+
+<Tabs items={['Tailwind CSS', 'Vanilla CSS']}>
+<Tab value="Tailwind CSS">
+
+```handlebars
+{{#post}}
+    {{> "components/related-posts" class="my-6" titleClass="text-purple-700 dark:text-purple-300"}}
+{{/post}}
+```
+
+</Tab>
+<Tab value="Vanilla CSS">
+
+```handlebars
+{{#post}}
+    {{> "components/related-posts" class="related-posts-example"}}
+{{/post}}
+```
+
+Add the rule to your theme-owned stylesheet after the default component styles:
+
+```css
+.related-posts-example { margin-block: 1.5rem; }
+```
+
+</Tab>
+</Tabs>
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-related` |
+| `titleClass` | `.ghcn-related__title` |
+| `gridClass` | `.ghcn-related__grid` |
+| `cardClass` | `.ghcn-related__card` |
+| `cardTitleClass` | `.ghcn-related__card-title` |
+| `imageClass` | `.ghcn-related__image` |
+| `contentClass` | `.ghcn-related__content` |
+| `descriptionClass` | `.ghcn-related__description` |
+
+Styling parameters affect only elements that render. See [Style component instances](../../guides/styling.mdx) for specificity, dark mode, and preserving customizations.
+
+## Installed files
+
+- `partials/components/related-posts.hbs`
+- `assets/css/components/related-posts.css`
+
+[View the registry source](https://github.com/Geekbits-Org/ghost-ui/blob/f6a3a8850e8fb16341bab28f06c351e9e4e95aa4/registry/components/related-posts.json)

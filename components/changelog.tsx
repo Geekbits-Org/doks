@@ -5,7 +5,7 @@ export interface ChangelogTimelineEntry {
   title: string;
   description?: string;
   date: Date;
-  categories: string[];
+  categories: { id: string; title: ReactNode }[];
   body: ReactNode;
 }
 
@@ -46,8 +46,8 @@ export function ChangelogTimeline({
             {entry.categories.length > 0 && (
               <ul className="flex flex-col gap-2">
                 {entry.categories.map((category) => (
-                  <li key={category} className="text-sm text-muted-foreground">
-                    {category}
+                  <li key={category.id} className="text-sm text-muted-foreground">
+                    {category.title}
                   </li>
                 ))}
               </ul>

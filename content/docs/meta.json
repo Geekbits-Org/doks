@@ -1,10 +1,8 @@
 {
   "pages": [
     "getting-started",
-    "products-and-subscriptions",
-    "security",
-    "analytics",
-    "integrations",
+    "guides",
+    "components",
     "..."
   ]
 }

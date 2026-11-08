@@ -1,0 +1,70 @@
+---
+title: "Post Card"
+description: "Post preview card with feature image, primary tag, excerpt, and reading time."
+---
+
+## Install
+
+```bash
+npx ghostcn@1.4.0 add post-card --skip-existing
+```
+
+## Usage
+
+Use inside a post loop or a post context. Use `class` for the outer card and `titleClass` for its heading.
+
+```handlebars
+{{#foreach posts}}
+    {{> "components/post-card"}}
+{{/foreach}}
+```
+
+## Customize this instance
+
+<Tabs items={['Tailwind CSS', 'Vanilla CSS']}>
+<Tab value="Tailwind CSS">
+
+```handlebars
+{{#foreach posts}}
+    {{> "components/post-card" class="my-6" titleClass="text-purple-700 dark:text-purple-300"}}
+{{/foreach}}
+```
+
+</Tab>
+<Tab value="Vanilla CSS">
+
+```handlebars
+{{#foreach posts}}
+    {{> "components/post-card" class="post-card-example"}}
+{{/foreach}}
+```
+
+Add the rule to your theme-owned stylesheet after the default component styles:
+
+```css
+.post-card-example { margin-block: 1.5rem; }
+```
+
+</Tab>
+</Tabs>
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.gh-post-card` |
+| `imageClass` | `.gh-post-card-img` |
+| `contentClass` | `.gh-post-card-content` |
+| `titleClass` | `.gh-post-card-title` |
+| `descriptionClass` | `.gh-post-card-excerpt` |
+| `metaClass` | `.gh-post-card-meta` |
+| `footerClass` | `.gh-post-card-footer` |
+
+Styling parameters affect only elements that render. See [Style component instances](../../guides/styling.mdx) for specificity, dark mode, and preserving customizations.
+
+## Installed files
+
+- `partials/components/post-card.hbs`
+- `assets/css/components/post-card.css`
+
+[View the registry source](https://github.com/Geekbits-Org/ghost-ui/blob/f6a3a8850e8fb16341bab28f06c351e9e4e95aa4/registry/components/post-card.json)

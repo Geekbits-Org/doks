@@ -1,0 +1,11 @@
+{
+  "title": "Layout",
+  "defaultOpen": false,
+  "pages": [
+    "index",
+    "site-header",
+    "site-footer",
+    "pagination",
+    "..."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Components",
+  "defaultOpen": false,
+  "pages": [
+    "index",
+    "primitives",
+    "publishing",
+    "membership",
+    "layout",
+    "..."
+  ]
+}

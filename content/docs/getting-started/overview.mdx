@@ -1,7 +1,22 @@
 ---
-title: Overview
-description: An introduction to the product and its core concepts.
-icon: Rows2
+title: Introduction
+description: Ghost-native building blocks for a publication theme you own.
+icon: BookOpen
 ---
 
-Content coming soon.
+Ghostcn copies Handlebars partials and CSS into your Ghost theme. The files are yours to inspect, style, and commit. Ghost renders the templates and handles memberships; Ghostcn is a development tool, not a runtime service.
+
+<Cards>
+  <Card title="Create a theme" description="Start with a complete Tailwind or vanilla CSS theme." href="/docs/getting-started/create-a-theme" />
+  <Card title="Add to an existing theme" description="Keep your templates and build pipeline." href="/docs/getting-started/existing-theme" />
+  <Card title="Browse components" description="Find installation commands, Handlebars examples, and styling options." href="/docs/components" />
+  <Card title="Preview with the playground" description="Try installed components locally before checking them in Ghost." href="/docs/guides/playground" />
+</Cards>
+
+## What to expect
+
+- **Native Ghost behavior.** Components use your publication’s content, active membership tiers, and settings.
+- **Tailwind or vanilla CSS.** Pass classes at the call site or edit your copied files directly.
+- **Safe updates.** The npm CLI does not replace copied files on upgrade. Use [reviewing updates](../guides/updating-components.mdx) before re-adding a component.
+
+These docs cover [Ghostcn 1.4.0](https://www.npmjs.com/package/ghostcn/v/1.4.0). Generated starters require **Ghost 5.54.1 or later**. For the starter toolchain, Tailwind builds require Node 20+, and the pinned gscan validator requires Node 22.13.1+ or Node 24. Use a Node version supported by your installed Ghost release.

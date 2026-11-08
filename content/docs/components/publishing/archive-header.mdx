@@ -1,0 +1,80 @@
+---
+title: "Archive Header"
+description: "A reusable tag or author archive heading with an optional badge and image."
+---
+
+## Install
+
+```bash
+npx ghostcn@1.4.0 add archive-header --skip-existing
+```
+
+Missing dependencies install automatically: [Badge](../primitives/badge.mdx). Existing dependency files are preserved.
+
+## Usage
+
+Use inside `{{#tag}}` or `{{#author}}` to inherit the archive’s name. Pass `description=description` for a tag description, or use the author bio fallback. Pass a feature image only when available.
+
+```handlebars
+{{#tag}}
+    {{> "components/archive-header" eyebrow="Topic" description=description archiveImage=feature_image}}
+{{/tag}}
+```
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `heading` | Heading override; otherwise uses author/tag name or site title. |
+| `eyebrow` | Optional badge label. |
+| `description` | Description override; otherwise uses author bio. |
+| `archiveImage` | Optional archive feature image URL. |
+| `imageAlt` | Alternative text for the image (empty for decorative images). |
+
+## Customize this instance
+
+<Tabs items={['Tailwind CSS', 'Vanilla CSS']}>
+<Tab value="Tailwind CSS">
+
+```handlebars
+{{#tag}}
+    {{> "components/archive-header" eyebrow="Topic" description=description archiveImage=feature_image class="my-6" titleClass="text-purple-700 dark:text-purple-300"}}
+{{/tag}}
+```
+
+</Tab>
+<Tab value="Vanilla CSS">
+
+```handlebars
+{{#tag}}
+    {{> "components/archive-header" eyebrow="Topic" description=description archiveImage=feature_image class="archive-header-example"}}
+{{/tag}}
+```
+
+Add the rule to your theme-owned stylesheet after the default component styles:
+
+```css
+.archive-header-example { margin-block: 1.5rem; }
+```
+
+</Tab>
+</Tabs>
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-archive-header` |
+| `titleClass` | `.ghcn-archive-header__title` |
+| `descriptionClass` | `.ghcn-archive-header__description` |
+| `imageClass` | `.ghcn-archive-header__image` |
+| `badgeClass` | `.ghcn-ui-badge` |
+
+Styling parameters affect only elements that render. See [Style component instances](../../guides/styling.mdx) for specificity, dark mode, and preserving customizations.
+
+## Installed files
+
+- `partials/components/archive-header.hbs`
+- `assets/css/components/archive-header.css`
+
+[View the registry source](https://github.com/Geekbits-Org/ghost-ui/blob/f6a3a8850e8fb16341bab28f06c351e9e4e95aa4/registry/components/archive-header.json)

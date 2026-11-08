@@ -33,7 +33,7 @@ export default function Page() {
         date: page.data.date,
         categories: page.data.toc
           .filter((item) => item.depth === 2)
-          .map((item) => String(item.title)),
+          .map(({ url, title }) => ({ id: url, title })),
         body: <MDX components={getMDXComponents()} />,
       };
     })

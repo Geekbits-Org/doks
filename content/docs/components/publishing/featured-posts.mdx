@@ -1,0 +1,62 @@
+---
+title: "Featured Posts"
+description: "Responsive homepage hero populated from Ghost featured posts."
+---
+
+## Install
+
+```bash
+npx ghostcn@1.4.0 add featured-posts --skip-existing
+```
+
+## Usage
+
+Mark posts as featured in Ghost Admin to populate this block. Try it in your homepage template.
+
+```handlebars
+{{> "components/featured-posts"}}
+```
+
+## Customize this instance
+
+<Tabs items={['Tailwind CSS', 'Vanilla CSS']}>
+<Tab value="Tailwind CSS">
+
+```handlebars
+{{> "components/featured-posts" class="my-6" titleClass="text-purple-700 dark:text-purple-300"}}
+```
+
+</Tab>
+<Tab value="Vanilla CSS">
+
+```handlebars
+{{> "components/featured-posts" class="featured-posts-example"}}
+```
+
+Add the rule to your theme-owned stylesheet after the default component styles:
+
+```css
+.featured-posts-example { margin-block: 1.5rem; }
+```
+
+</Tab>
+</Tabs>
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-featured` |
+| `titleClass` | `.ghcn-featured__title` |
+| `gridClass` | `.ghcn-featured__grid` |
+| `cardClass` | `.ghcn-featured__card` |
+| `contentClass` | `.ghcn-featured__content` |
+
+Styling parameters affect only elements that render. See [Style component instances](../../guides/styling.mdx) for specificity, dark mode, and preserving customizations.
+
+## Installed files
+
+- `partials/components/featured-posts.hbs`
+- `assets/css/components/featured-posts.css`
+
+[View the registry source](https://github.com/Geekbits-Org/ghost-ui/blob/f6a3a8850e8fb16341bab28f06c351e9e4e95aa4/registry/components/featured-posts.json)

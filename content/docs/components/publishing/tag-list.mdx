@@ -1,0 +1,66 @@
+---
+title: "Tag List"
+description: "Linked public tags for the current post, omitting internal tags and empty tag lists."
+---
+
+## Install
+
+```bash
+npx ghostcn@1.4.0 add tag-list --skip-existing
+```
+
+## Usage
+
+Use inside a post or post loop. Only public tags render. The block is hidden when a post has no public tags.
+
+```handlebars
+{{#post}}
+    {{> "components/tag-list"}}
+{{/post}}
+```
+
+## Customize this instance
+
+<Tabs items={['Tailwind CSS', 'Vanilla CSS']}>
+<Tab value="Tailwind CSS">
+
+```handlebars
+{{#post}}
+    {{> "components/tag-list" class="my-6" linkClass="rounded-full px-4"}}
+{{/post}}
+```
+
+</Tab>
+<Tab value="Vanilla CSS">
+
+```handlebars
+{{#post}}
+    {{> "components/tag-list" class="tag-list-example"}}
+{{/post}}
+```
+
+Add the rule to your theme-owned stylesheet after the default component styles:
+
+```css
+.tag-list-example { margin-block: 1.5rem; }
+```
+
+</Tab>
+</Tabs>
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-tag-list` |
+| `listClass` | `.ghcn-tag-list__items` |
+| `linkClass` | `.ghcn-tag-list__link` |
+
+Styling parameters affect only elements that render. See [Style component instances](../../guides/styling.mdx) for specificity, dark mode, and preserving customizations.
+
+## Installed files
+
+- `partials/components/tag-list.hbs`
+- `assets/css/components/tag-list.css`
+
+[View the registry source](https://github.com/Geekbits-Org/ghost-ui/blob/f6a3a8850e8fb16341bab28f06c351e9e4e95aa4/registry/components/tag-list.json)

@@ -18,7 +18,7 @@ export async function GET(
     return generateOGImage({
       title: page.data.title,
       description: page.data.description,
-      site: 'Doks',
+      site: 'Ghostcn',
       width: 1200,
       height: 630,
     });
@@ -28,7 +28,7 @@ export async function GET(
     return generateOGImage({
       title: 'Changelog',
       description: 'New features, improvements, and fixes.',
-      site: 'Doks',
+      site: 'Ghostcn',
       width: 1200,
       height: 630,
     });
@@ -36,9 +36,9 @@ export async function GET(
 
   if (kind === 'site') {
     return generateOGImage({
-      title: 'Doks',
-      description: 'Documentation for Doks.',
-      site: 'Doks',
+      title: 'Ghostcn Documentation',
+      description: 'Guides and component reference for building Ghost themes with Ghostcn.',
+      site: 'Ghostcn',
       width: 1200,
       height: 630,
     });

@@ -6,21 +6,21 @@ import { HomeSearch } from '@/components/home-search';
 const categories = [
   {
     title: 'Documentation',
-    description: 'Clear, structured documentation to help you get started.',
+    description: 'Create a Ghost theme or add Ghostcn to one you already own.',
     image: '/docs.avif',
     href: '/docs',
     action: 'Get started',
   },
   {
-    title: 'API Reference',
-    description: 'Complete information for developers building with our API.',
+    title: 'Component Reference',
+    description: 'Explore Ghost-native partials, examples, and styling options.',
     image: '/api.avif',
-    href: '/docs',
-    action: 'Go to API Reference',
+    href: '/docs/components',
+    action: 'Browse components',
   },
   {
     title: 'Changelog',
-    description: 'Stay up to date with the latest product updates.',
+    description: 'See what changed in each Ghostcn release.',
     image: '/changelog.avif',
     href: '/changelog',
     action: 'View changelog',
@@ -41,12 +41,12 @@ export default function HomePage() {
           <ArrowUpRight aria-hidden="true" className="size-3.5" />
         </a>
         <h1 className="max-w-4xl text-4xl font-semibold tracking-tight sm:text-5xl md:text-6xl">
-          Guides &amp; Documentation
+          Ghostcn Documentation
         </h1>
         <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground md:text-lg md:leading-8">
-          Clear, structured documentation to help you get started faster.
+          Build a Ghost theme with Handlebars components you own.
           <br className="hidden sm:block" />
-          Explore guides, API references, and best practices.
+          Get started, browse components, or learn how to style them.
         </p>
         <div className="mt-10 w-full max-w-xl">
           <HomeSearch />
@@ -56,13 +56,13 @@ export default function HomePage() {
               href="/docs/getting-started/overview"
               className="rounded-full bg-secondary px-3 py-1.5 transition-colors hover:text-foreground"
             >
-              Overview
+              Introduction
             </Link>
             <Link
-              href="/docs/getting-started/set-up-your-workspace"
+              href="/docs/getting-started/create-a-theme"
               className="rounded-full bg-secondary px-3 py-1.5 transition-colors hover:text-foreground"
             >
-              Set Up Your Workspace
+              Create a theme
             </Link>
           </div>
         </div>
@@ -117,7 +117,7 @@ export default function HomePage() {
         </h2>
         <div className="grid gap-4 md:grid-cols-2 md:gap-5">
           <a
-            href="https://discord.com"
+            href="https://github.com/Geekbits-Org/ghost-ui"
             target="_blank"
             rel="noreferrer noopener"
             className="group flex items-center gap-4 rounded-[1.75rem] border bg-card p-5 transition-colors hover:border-foreground/20 md:p-6"
@@ -126,17 +126,17 @@ export default function HomePage() {
               <MessagesSquare aria-hidden="true" className="size-5" />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block font-semibold">Join the community</span>
+              <span className="block font-semibold">Ghostcn on GitHub</span>
               <span className="mt-1 block text-sm text-muted-foreground">
-                Meet other builders and share what you&apos;re making.
+                Browse the source and contribute to Ghostcn.
               </span>
             </span>
             <span className="hidden shrink-0 items-center gap-1 text-sm text-muted-foreground group-hover:text-foreground sm:inline-flex">
-              Join Discord <ArrowUpRight aria-hidden="true" className="size-4" />
+              View repository <ArrowUpRight aria-hidden="true" className="size-4" />
             </span>
           </a>
           <a
-            href="https://geekbits.dev/contact"
+            href="https://github.com/Geekbits-Org/ghost-ui/issues"
             target="_blank"
             rel="noreferrer noopener"
             className="group flex items-center gap-4 rounded-[1.75rem] border bg-card p-5 transition-colors hover:border-foreground/20 md:p-6"
@@ -147,11 +147,11 @@ export default function HomePage() {
             <span className="min-w-0 flex-1">
               <span className="block font-semibold">Need help?</span>
               <span className="mt-1 block text-sm text-muted-foreground">
-                Get in touch with our support team.
+                Report a bug or suggest a documentation improvement.
               </span>
             </span>
             <span className="hidden shrink-0 items-center gap-1 text-sm text-muted-foreground group-hover:text-foreground sm:inline-flex">
-              Contact support <ArrowUpRight aria-hidden="true" className="size-4" />
+              Open GitHub Issues <ArrowUpRight aria-hidden="true" className="size-4" />
             </span>
           </a>
         </div>

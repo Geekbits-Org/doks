@@ -1,0 +1,87 @@
+---
+title: "Card"
+description: "A composable content card with optional heading, description and footer."
+---
+
+## Install
+
+```bash
+npx ghostcn@1.4.0 add card --skip-existing
+```
+
+## Usage
+
+Use `body` for escaped text, or a trusted Handlebars partial block for rich template content. See [Compose publication blocks](../../guides/composition.mdx) for a nested button example.
+
+```handlebars
+{{> "components/card"
+    heading="From the editor"
+    description="A note about this issue."
+    body="Thanks for reading."
+}}
+```
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Visual treatment; unknown values fall back to default. Values: `default`, `secondary`, `outline`. Default: `default`. |
+| `size` | Component scale; unknown values fall back to default. Values: `sm`, `default`, `lg`. Default: `default`. |
+| `heading` | Optional card heading (h3). |
+| `description` | Optional introductory text. |
+| `body` | Escaped text body when called as an ordinary partial. |
+| `footer` | Optional escaped footer text. |
+
+## Customize this instance
+
+<Tabs items={['Tailwind CSS', 'Vanilla CSS']}>
+<Tab value="Tailwind CSS">
+
+```handlebars
+{{> "components/card"
+    heading="From the editor"
+    description="A note about this issue."
+    body="Thanks for reading."
+    class="rounded-2xl bg-card text-card-foreground shadow-sm"
+}}
+```
+
+</Tab>
+<Tab value="Vanilla CSS">
+
+```handlebars
+{{> "components/card"
+    heading="From the editor"
+    description="A note about this issue."
+    body="Thanks for reading."
+    class="card-example"
+}}
+```
+
+Add the rule to your theme-owned stylesheet after the default component styles:
+
+```css
+.card-example { margin-block: 1.5rem; }
+```
+
+</Tab>
+</Tabs>
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-ui-card` |
+| `titleClass` | `.ghcn-ui-card__title` |
+| `descriptionClass` | `.ghcn-ui-card__description` |
+| `contentClass` | `.ghcn-ui-card__content` |
+| `footerClass` | `.ghcn-ui-card__footer` |
+
+Styling parameters affect only elements that render. See [Style component instances](../../guides/styling.mdx) for specificity, dark mode, and preserving customizations.
+
+## Installed files
+
+- `partials/components/card.hbs`
+- `assets/css/components/card.css`
+
+[View the registry source](https://github.com/Geekbits-Org/ghost-ui/blob/f6a3a8850e8fb16341bab28f06c351e9e4e95aa4/registry/components/card.json)

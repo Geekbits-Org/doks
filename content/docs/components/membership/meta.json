@@ -1,0 +1,11 @@
+{
+  "title": "Membership",
+  "defaultOpen": false,
+  "pages": [
+    "index",
+    "newsletter-form",
+    "pricing-table",
+    "member-cta",
+    "..."
+  ]
+}

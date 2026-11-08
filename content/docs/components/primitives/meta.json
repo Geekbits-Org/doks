@@ -1,0 +1,13 @@
+{
+  "title": "Primitives",
+  "defaultOpen": false,
+  "pages": [
+    "index",
+    "button",
+    "card",
+    "badge",
+    "input",
+    "alert",
+    "..."
+  ]
+}

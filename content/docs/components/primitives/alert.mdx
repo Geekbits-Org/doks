@@ -1,0 +1,72 @@
+---
+title: "Alert"
+description: "An accessible status message with an optional urgent announcement."
+---
+
+## Install
+
+```bash
+npx ghostcn@1.4.0 add alert --skip-existing
+```
+
+## Usage
+
+The default status region is appropriate for nonurgent updates. Use `urgent=true` for urgent dynamic announcements, not as a visual variant.
+
+```handlebars
+{{> "components/alert" heading="You are all set" description="Your theme is ready to customize."}}
+```
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Visual treatment; unknown values fall back to default. Values: `default`, `secondary`, `outline`, `destructive`. Default: `default`. |
+| `size` | Component scale; unknown values fall back to default. Values: `sm`, `default`, `lg`. Default: `default`. |
+| `heading` | Optional status heading. |
+| `description` | Escaped status text. |
+| `urgent` | Boolean. Use role=alert for urgent, dynamically inserted errors only. |
+
+Use unquoted booleans, for example `true` and `false`, rather than strings.
+
+## Customize this instance
+
+<Tabs items={['Tailwind CSS', 'Vanilla CSS']}>
+<Tab value="Tailwind CSS">
+
+```handlebars
+{{> "components/alert" heading="You are all set" description="Your theme is ready to customize." class="rounded-xl border-purple-500"}}
+```
+
+</Tab>
+<Tab value="Vanilla CSS">
+
+```handlebars
+{{> "components/alert" heading="You are all set" description="Your theme is ready to customize." class="alert-example"}}
+```
+
+Add the rule to your theme-owned stylesheet after the default component styles:
+
+```css
+.alert-example { margin-block: 1.5rem; }
+```
+
+</Tab>
+</Tabs>
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-ui-alert` |
+| `titleClass` | `.ghcn-ui-alert__title` |
+| `descriptionClass` | `.ghcn-ui-alert__description` |
+
+Styling parameters affect only elements that render. See [Style component instances](../../guides/styling.mdx) for specificity, dark mode, and preserving customizations.
+
+## Installed files
+
+- `partials/components/alert.hbs`
+- `assets/css/components/alert.css`
+
+[View the registry source](https://github.com/Geekbits-Org/ghost-ui/blob/f6a3a8850e8fb16341bab28f06c351e9e4e95aa4/registry/components/alert.json)

@@ -1,0 +1,73 @@
+---
+title: "Post Grid"
+description: "A responsive grid using post-card; pass posts from a loop, archive or get query."
+---
+
+## Install
+
+```bash
+npx ghostcn@1.4.0 add post-grid --skip-existing
+```
+
+Missing dependencies install automatically: [Post Card](./post-card.mdx). Existing dependency files are preserved.
+
+## Usage
+
+Uses the current collection by default, or pass `posts=posts` from an archive or `{{#get}}` query. Without posts it renders nothing unless `emptyText` is set.
+
+```handlebars
+{{> "components/post-grid" posts=posts heading="Latest stories"}}
+```
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `heading` | Optional section heading. |
+| `emptyText` | Optional message when no content is available; otherwise render nothing. |
+
+## Customize this instance
+
+<Tabs items={['Tailwind CSS', 'Vanilla CSS']}>
+<Tab value="Tailwind CSS">
+
+```handlebars
+{{> "components/post-grid" posts=posts heading="Latest stories" class="my-6" titleClass="text-purple-700 dark:text-purple-300"}}
+```
+
+</Tab>
+<Tab value="Vanilla CSS">
+
+```handlebars
+{{> "components/post-grid" posts=posts heading="Latest stories" class="post-grid-example"}}
+```
+
+Add the rule to your theme-owned stylesheet after the default component styles:
+
+```css
+.post-grid-example { margin-block: 1.5rem; }
+```
+
+</Tab>
+</Tabs>
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-post-grid` |
+| `titleClass` | `.ghcn-post-grid__title` |
+| `gridClass` | `.ghcn-post-grid__grid` |
+| `cardClass` | `.gh-post-card` |
+| `cardTitleClass` | `.gh-post-card-title` |
+| `imageClass` | `.gh-post-card-img` |
+| `descriptionClass` | `.gh-post-card-excerpt` |
+
+Styling parameters affect only elements that render. See [Style component instances](../../guides/styling.mdx) for specificity, dark mode, and preserving customizations.
+
+## Installed files
+
+- `partials/components/post-grid.hbs`
+- `assets/css/components/post-grid.css`
+
+[View the registry source](https://github.com/Geekbits-Org/ghost-ui/blob/f6a3a8850e8fb16341bab28f06c351e9e4e95aa4/registry/components/post-grid.json)

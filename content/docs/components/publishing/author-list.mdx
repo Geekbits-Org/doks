@@ -1,0 +1,73 @@
+---
+title: "Author List"
+description: "Publication authors rendered with reusable author cards."
+---
+
+## Install
+
+```bash
+npx ghostcn@1.4.0 add author-list --skip-existing
+```
+
+Missing dependencies install automatically: [Author Card](./author-card.mdx). Existing dependency files are preserved.
+
+## Usage
+
+Queries up to 100 Ghost authors. Use a custom paginated query for a larger directory. Without results, the block is hidden unless you pass `emptyText`.
+
+```handlebars
+{{> "components/author-list" heading="Meet the authors"}}
+```
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `heading` | Optional section heading. |
+| `emptyText` | Optional message when no content is available; otherwise render nothing. |
+
+## Customize this instance
+
+<Tabs items={['Tailwind CSS', 'Vanilla CSS']}>
+<Tab value="Tailwind CSS">
+
+```handlebars
+{{> "components/author-list" heading="Meet the authors" class="my-6" titleClass="text-purple-700 dark:text-purple-300"}}
+```
+
+</Tab>
+<Tab value="Vanilla CSS">
+
+```handlebars
+{{> "components/author-list" heading="Meet the authors" class="author-list-example"}}
+```
+
+Add the rule to your theme-owned stylesheet after the default component styles:
+
+```css
+.author-list-example { margin-block: 1.5rem; }
+```
+
+</Tab>
+</Tabs>
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-author-list` |
+| `titleClass` | `.ghcn-author-list__title` |
+| `gridClass` | `.ghcn-author-list__grid` |
+| `cardClass` | `.gh-author-card` |
+| `cardTitleClass` | `.gh-author-name` |
+| `avatarClass` | `.gh-author-avatar`, `.gh-author-avatar-fallback` |
+| `descriptionClass` | `.gh-author-bio` |
+
+Styling parameters affect only elements that render. See [Style component instances](../../guides/styling.mdx) for specificity, dark mode, and preserving customizations.
+
+## Installed files
+
+- `partials/components/author-list.hbs`
+- `assets/css/components/author-list.css`
+
+[View the registry source](https://github.com/Geekbits-Org/ghost-ui/blob/f6a3a8850e8fb16341bab28f06c351e9e4e95aa4/registry/components/author-list.json)

@@ -1,0 +1,67 @@
+---
+title: "Badge"
+description: "A small non-interactive label with variants and sizes."
+---
+
+## Install
+
+```bash
+npx ghostcn@1.4.0 add badge --skip-existing
+```
+
+## Usage
+
+This badge is a label, not an interactive control. Use Button for an action or link.
+
+```handlebars
+{{> "components/badge" text="Featured"}}
+```
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Visual treatment; unknown values fall back to default. Values: `default`, `secondary`, `outline`, `destructive`. Default: `default`. |
+| `size` | Component scale; unknown values fall back to default. Values: `sm`, `default`, `lg`. Default: `default`. |
+| `text` | Escaped badge label. Default: `Label`. |
+
+## Customize this instance
+
+<Tabs items={['Tailwind CSS', 'Vanilla CSS']}>
+<Tab value="Tailwind CSS">
+
+```handlebars
+{{> "components/badge" text="Featured" class="rounded-full bg-purple-700 text-white"}}
+```
+
+</Tab>
+<Tab value="Vanilla CSS">
+
+```handlebars
+{{> "components/badge" text="Featured" class="badge-example"}}
+```
+
+Add the rule to your theme-owned stylesheet after the default component styles:
+
+```css
+.badge-example { margin-block: 1.5rem; }
+.badge-example { background: #7e22ce; color: white; }
+```
+
+</Tab>
+</Tabs>
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-ui-badge` |
+
+Styling parameters affect only elements that render. See [Style component instances](../../guides/styling.mdx) for specificity, dark mode, and preserving customizations.
+
+## Installed files
+
+- `partials/components/badge.hbs`
+- `assets/css/components/badge.css`
+
+[View the registry source](https://github.com/Geekbits-Org/ghost-ui/blob/f6a3a8850e8fb16341bab28f06c351e9e4e95aa4/registry/components/badge.json)

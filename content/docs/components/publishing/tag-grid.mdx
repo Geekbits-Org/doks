@@ -1,0 +1,74 @@
+---
+title: "Tag Grid"
+description: "Public tag archive links composed from card and button primitives."
+---
+
+## Install
+
+```bash
+npx ghostcn@1.4.0 add tag-grid --skip-existing
+```
+
+Missing dependencies install automatically: [Card](../primitives/card.mdx), [Button](../primitives/button.mdx). Existing dependency files are preserved.
+
+## Usage
+
+Queries up to 100 public tags and links to their archives. Without results, the block is hidden unless you pass `emptyText`. Use a custom paginated query for larger directories.
+
+```handlebars
+{{> "components/tag-grid" heading="Explore topics"}}
+```
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `heading` | Optional section heading. |
+| `emptyText` | Optional message when no content is available; otherwise render nothing. |
+| `cardVariant` | Variant forwarded to each card. Values: `default`, `secondary`, `outline`. Default: `default`. |
+
+## Customize this instance
+
+<Tabs items={['Tailwind CSS', 'Vanilla CSS']}>
+<Tab value="Tailwind CSS">
+
+```handlebars
+{{> "components/tag-grid" heading="Explore topics" class="my-6" titleClass="text-purple-700 dark:text-purple-300"}}
+```
+
+</Tab>
+<Tab value="Vanilla CSS">
+
+```handlebars
+{{> "components/tag-grid" heading="Explore topics" class="tag-grid-example"}}
+```
+
+Add the rule to your theme-owned stylesheet after the default component styles:
+
+```css
+.tag-grid-example { margin-block: 1.5rem; }
+```
+
+</Tab>
+</Tabs>
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-tag-grid` |
+| `titleClass` | `.ghcn-tag-grid__title` |
+| `gridClass` | `.ghcn-tag-grid__grid` |
+| `cardClass` | `.ghcn-ui-card` |
+| `cardTitleClass` | `.ghcn-ui-card__title` |
+| `descriptionClass` | `.ghcn-ui-card__description` |
+| `buttonClass` | `.ghcn-ui-button` |
+
+Styling parameters affect only elements that render. See [Style component instances](../../guides/styling.mdx) for specificity, dark mode, and preserving customizations.
+
+## Installed files
+
+- `partials/components/tag-grid.hbs`
+- `assets/css/components/tag-grid.css`
+
+[View the registry source](https://github.com/Geekbits-Org/ghost-ui/blob/f6a3a8850e8fb16341bab28f06c351e9e4e95aa4/registry/components/tag-grid.json)

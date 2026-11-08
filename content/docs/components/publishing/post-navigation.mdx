@@ -1,0 +1,67 @@
+---
+title: "Post Navigation"
+description: "Accessible chronological previous/next post links, with no dead links at either end."
+---
+
+## Install
+
+```bash
+npx ghostcn@1.4.0 add post-navigation --skip-existing
+```
+
+## Usage
+
+Use inside `{{#post}}`. Previous and next follow Ghost’s chronological post navigation. Missing neighbors render no link; the block is hidden when neither is available.
+
+```handlebars
+{{#post}}
+    {{> "components/post-navigation"}}
+{{/post}}
+```
+
+## Customize this instance
+
+<Tabs items={['Tailwind CSS', 'Vanilla CSS']}>
+<Tab value="Tailwind CSS">
+
+```handlebars
+{{#post}}
+    {{> "components/post-navigation" class="my-6" titleClass="text-purple-700 dark:text-purple-300"}}
+{{/post}}
+```
+
+</Tab>
+<Tab value="Vanilla CSS">
+
+```handlebars
+{{#post}}
+    {{> "components/post-navigation" class="post-navigation-example"}}
+{{/post}}
+```
+
+Add the rule to your theme-owned stylesheet after the default component styles:
+
+```css
+.post-navigation-example { margin-block: 1.5rem; }
+```
+
+</Tab>
+</Tabs>
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-post-navigation` |
+| `cardClass` | `.ghcn-post-navigation__link` |
+| `titleClass` | `.ghcn-post-navigation__title` |
+| `labelClass` | `.ghcn-post-navigation__label` |
+
+Styling parameters affect only elements that render. See [Style component instances](../../guides/styling.mdx) for specificity, dark mode, and preserving customizations.
+
+## Installed files
+
+- `partials/components/post-navigation.hbs`
+- `assets/css/components/post-navigation.css`
+
+[View the registry source](https://github.com/Geekbits-Org/ghost-ui/blob/f6a3a8850e8fb16341bab28f06c351e9e4e95aa4/registry/components/post-navigation.json)

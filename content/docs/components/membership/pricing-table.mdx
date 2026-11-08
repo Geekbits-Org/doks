@@ -1,0 +1,88 @@
+---
+title: "Pricing Table"
+description: "Live Ghost tiers, prices, currencies and benefits with tier-specific Portal checkout."
+---
+
+## Install
+
+```bash
+npx ghostcn@1.4.0 add pricing-table --skip-existing
+```
+
+## Usage
+
+Displays active public Ghost tiers with their actual prices, currencies, and benefits. Portal links use the configured tier and billing interval. It may render nothing depending on membership settings. Card text inherits the local foreground; pair custom light/dark backgrounds with readable text colors.
+
+```handlebars
+{{> "components/pricing-table"}}
+```
+
+## Customize this instance
+
+<Tabs items={['Tailwind CSS', 'Vanilla CSS']}>
+<Tab value="Tailwind CSS">
+
+```handlebars
+{{> "components/pricing-table"
+    class="mx-auto my-10 max-w-5xl"
+    cardClass="rounded-2xl bg-purple-50 text-purple-950 dark:bg-purple-950 dark:text-purple-50 p-8"
+}}
+```
+
+</Tab>
+<Tab value="Vanilla CSS">
+
+```handlebars
+{{> "components/pricing-table"
+    class="pricing-table-example"
+    cardClass="pricing-card-example"
+    buttonClass="pricing-button-example"
+}}
+```
+
+Add the rule to your theme-owned stylesheet after the default component styles:
+
+```css
+.pricing-table-example {
+  max-width: 60rem;
+  margin: 2.5rem auto;
+}
+
+.pricing-table-example .pricing-card-example {
+  background: var(--card);
+  color: var(--card-foreground);
+  border-radius: 1rem;
+  padding: 2rem;
+}
+
+.pricing-table-example .pricing-button-example {
+  background: #7e22ce;
+  color: white;
+}
+```
+
+</Tab>
+</Tabs>
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.gh-pricing` |
+| `titleClass` | `.gh-pricing-title` |
+| `gridClass` | `.gh-pricing-grid` |
+| `cardClass` | `.gh-pricing-card` |
+| `buttonClass` | `.ghcn-button` |
+| `cardTitleClass` | `.gh-pricing-card-title` |
+| `descriptionClass` | `.gh-pricing-description` |
+| `priceClass` | `.gh-pricing-price` |
+| `benefitsClass` | `.gh-pricing-benefits` |
+
+Styling parameters affect only elements that render. See [Style component instances](../../guides/styling.mdx) for specificity, dark mode, and preserving customizations.
+
+## Installed files
+
+- `partials/components/pricing-table.hbs`
+- `assets/css/components/pricing-table.css`
+
+[View the registry source](https://github.com/Geekbits-Org/ghost-ui/blob/f6a3a8850e8fb16341bab28f06c351e9e4e95aa4/registry/components/pricing-table.json)

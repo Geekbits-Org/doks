@@ -1,0 +1,74 @@
+---
+title: "Button"
+description: "A native button or link with variants, sizes and per-instance classes."
+---
+
+## Install
+
+```bash
+npx ghostcn@1.4.0 add button --skip-existing
+```
+
+## Usage
+
+Omit `href` for a native button; it defaults to `type="button"`. Use trusted URLs for links. A disabled link has no `href` or Portal action. Use `class` on the button itself; there is no `buttonClass` slot.
+
+```handlebars
+{{> "components/button" text="About the publication" href="/about/" variant="outline"}}
+```
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Visual treatment; unknown values fall back to default. Values: `default`, `secondary`, `outline`, `ghost`, `destructive`, `link`. Default: `default`. |
+| `size` | Component scale; unknown values fall back to default. Values: `sm`, `default`, `lg`. Default: `default`. |
+| `text` | Visible, escaped label. Default: `Button`. |
+| `href` | Trusted link URL. Omit to render a button. |
+| `type` | Button type (ignored for links). Values: `button`, `submit`, `reset`. Default: `button`. |
+| `disabled` | Boolean. Disables a button or removes navigation from a link. |
+| `ariaLabel` | Optional accessible name. |
+| `dataPortal` | Optional native Ghost Portal action for enabled links. |
+
+Use unquoted booleans, for example `true` and `false`, rather than strings.
+
+## Customize this instance
+
+<Tabs items={['Tailwind CSS', 'Vanilla CSS']}>
+<Tab value="Tailwind CSS">
+
+```handlebars
+{{> "components/button" text="About the publication" href="/about/" variant="outline" class="rounded-xl bg-purple-700 text-white hover:bg-purple-800"}}
+```
+
+</Tab>
+<Tab value="Vanilla CSS">
+
+```handlebars
+{{> "components/button" text="About the publication" href="/about/" variant="outline" class="button-example"}}
+```
+
+Add the rule to your theme-owned stylesheet after the default component styles:
+
+```css
+.button-example { margin-block: 1.5rem; }
+.button-example { background: #7e22ce; color: white; }
+```
+
+</Tab>
+</Tabs>
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-ui-button` |
+
+Styling parameters affect only elements that render. See [Style component instances](../../guides/styling.mdx) for specificity, dark mode, and preserving customizations.
+
+## Installed files
+
+- `partials/components/button.hbs`
+- `assets/css/components/button.css`
+
+[View the registry source](https://github.com/Geekbits-Org/ghost-ui/blob/f6a3a8850e8fb16341bab28f06c351e9e4e95aa4/registry/components/button.json)

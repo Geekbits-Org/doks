@@ -3,10 +3,8 @@
   "defaultOpen": true,
   "pages": [
     "overview",
-    "set-up-your-workspace",
-    "sandbox-vs-production",
-    "account-setup",
-    "key-features",
+    "create-a-theme",
+    "existing-theme",
     "..."
   ]
 }

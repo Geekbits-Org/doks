@@ -1,0 +1,69 @@
+---
+title: "Author Card"
+description: "Author bio box featuring avatar, biography, social links, and post counts."
+---
+
+## Install
+
+```bash
+npx ghostcn@1.4.0 add author-card --skip-existing
+```
+
+## Usage
+
+Pass an author context. In `post.hbs` you can use `{{#primary_author}}` as below; on an author archive use `{{#author}}`.
+
+```handlebars
+{{#primary_author}}
+    {{> "components/author-card"}}
+{{/primary_author}}
+```
+
+## Customize this instance
+
+<Tabs items={['Tailwind CSS', 'Vanilla CSS']}>
+<Tab value="Tailwind CSS">
+
+```handlebars
+{{#primary_author}}
+    {{> "components/author-card" class="my-6" titleClass="text-purple-700 dark:text-purple-300"}}
+{{/primary_author}}
+```
+
+</Tab>
+<Tab value="Vanilla CSS">
+
+```handlebars
+{{#primary_author}}
+    {{> "components/author-card" class="author-card-example"}}
+{{/primary_author}}
+```
+
+Add the rule to your theme-owned stylesheet after the default component styles:
+
+```css
+.author-card-example { margin-block: 1.5rem; }
+```
+
+</Tab>
+</Tabs>
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.gh-author-card` |
+| `avatarClass` | `.gh-author-avatar`, `.gh-author-avatar-fallback` |
+| `contentClass` | `.gh-author-details` |
+| `titleClass` | `.gh-author-name` |
+| `descriptionClass` | `.gh-author-bio` |
+| `metaClass` | `.gh-author-meta` |
+
+Styling parameters affect only elements that render. See [Style component instances](../../guides/styling.mdx) for specificity, dark mode, and preserving customizations.
+
+## Installed files
+
+- `partials/components/author-card.hbs`
+- `assets/css/components/author-card.css`
+
+[View the registry source](https://github.com/Geekbits-Org/ghost-ui/blob/f6a3a8850e8fb16341bab28f06c351e9e4e95aa4/registry/components/author-card.json)

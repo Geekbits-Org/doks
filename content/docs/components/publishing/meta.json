@@ -1,0 +1,20 @@
+{
+  "title": "Publishing",
+  "defaultOpen": false,
+  "pages": [
+    "index",
+    "featured-posts",
+    "post-grid",
+    "post-card",
+    "post-header",
+    "related-posts",
+    "post-navigation",
+    "table-of-contents",
+    "tag-list",
+    "author-list",
+    "author-card",
+    "tag-grid",
+    "archive-header",
+    "..."
+  ]
+}

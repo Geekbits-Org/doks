@@ -1,5 +1,20 @@
 # Authoring guide
 
+This checkout contains the Ghostcn documentation on the Doks template. Run
+`pnpm install --frozen-lockfile`, then `pnpm dev` to preview it. Run `pnpm build`
+before handing off changes.
+
+- **Getting started:** new and existing Ghost themes.
+- **Guides:** styling, composition, native Ghost behavior, the playground, and safe updates.
+- **Components:** Handlebars usage, options, styles, and installed files for all 23 components.
+- **Changelog:** published Ghostcn releases. See [npm](https://www.npmjs.com/package/ghostcn) for release versions.
+
+Component pages describe the released Ghostcn registry. Use the local Ghostcn
+playground for interactive previews; the docs site doesn't run the Ghost theme
+components. If you deploy later, set `NEXT_PUBLIC_SITE_URL` to the actual docs
+URL and `NEXT_PUBLIC_REPO_URL` to the repository hosting this docs checkout.
+The latter enables edit-page links. Neither is needed for local preview.
+
 All documentation content lives in `content/`. Folders define sections, MDX files define pages, and Fumadocs builds the sidebar from that tree. Content is stored in Git, so edit the files and commit them with the rest of your changes.
 
 ## Add a page

@@ -1,0 +1,61 @@
+---
+title: "Site Header"
+description: "Responsive Ghost navigation with search, member actions, and an accessible mobile menu."
+---
+
+## Install
+
+```bash
+npx ghostcn@1.4.0 add site-header --skip-existing
+```
+
+## Usage
+
+Place this once in your default layout. It uses Ghost’s primary navigation, site branding, search, and member actions. Ghost-owned search and Portal interiors are not affected by `buttonClass`.
+
+```handlebars
+{{> "components/site-header"}}
+```
+
+## Customize this instance
+
+<Tabs items={['Tailwind CSS', 'Vanilla CSS']}>
+<Tab value="Tailwind CSS">
+
+```handlebars
+{{> "components/site-header" class="rounded-xl" buttonClass="bg-purple-700 text-white hover:bg-purple-800"}}
+```
+
+</Tab>
+<Tab value="Vanilla CSS">
+
+```handlebars
+{{> "components/site-header" class="site-header-example"}}
+```
+
+Add the rule to your theme-owned stylesheet after the default component styles:
+
+```css
+.site-header-example { margin-block: 1.5rem; }
+```
+
+</Tab>
+</Tabs>
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-header` |
+| `innerClass` | `.ghcn-header__inner` |
+| `navClass` | `.ghcn-header__nav`, `.ghcn-header__mobile-nav` |
+| `buttonClass` | `.ghcn-button` |
+
+Styling parameters affect only elements that render. See [Style component instances](../../guides/styling.mdx) for specificity, dark mode, and preserving customizations.
+
+## Installed files
+
+- `partials/components/site-header.hbs`
+- `assets/css/components/site-header.css`
+
+[View the registry source](https://github.com/Geekbits-Org/ghost-ui/blob/f6a3a8850e8fb16341bab28f06c351e9e4e95aa4/registry/components/site-header.json)
