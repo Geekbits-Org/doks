@@ -1,6 +1,6 @@
 # Authoring guide
 
-This checkout contains the Ghostcn documentation on the Doks template. Run
+This checkout powers the [Ghostcn documentation](https://ghostcn.geekbits.dev) on the Doks template. Run
 `pnpm install --frozen-lockfile`, then `pnpm dev` to preview it. Run `pnpm build`
 before handing off changes.
 
@@ -11,9 +11,12 @@ before handing off changes.
 
 Component pages describe the released Ghostcn registry. Use the local Ghostcn
 playground for interactive previews; the docs site doesn't run the Ghost theme
-components. If you deploy later, set `NEXT_PUBLIC_SITE_URL` to the actual docs
-URL and `NEXT_PUBLIC_REPO_URL` to the repository hosting this docs checkout.
-The latter enables edit-page links. Neither is needed for local preview.
+components or ship with the npm package.
+
+For production, set `NEXT_PUBLIC_SITE_URL=https://ghostcn.geekbits.dev` in the
+hosting environment before building. The sitemap, social metadata, and
+machine-readable docs use that URL. Local development defaults to `http://localhost:3000`.
+Set `NEXT_PUBLIC_REPO_URL` to enable edit-page links to the repository’s `main` branch.
 
 All documentation content lives in `content/`. Folders define sections, MDX files define pages, and Fumadocs builds the sidebar from that tree. Content is stored in Git, so edit the files and commit them with the rest of your changes.
 
