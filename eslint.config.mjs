@@ -11,6 +11,7 @@ const eslintConfig = defineConfig([
     ".next/**",
     "out/**",
     "build/**",
+    "public/ghostcn-previews/**",
     "next-env.d.ts",
   ]),
 ]);

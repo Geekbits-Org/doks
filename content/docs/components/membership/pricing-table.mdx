@@ -3,10 +3,12 @@ title: "Pricing Table"
 description: "Live Ghost tiers, prices, currencies and benefits with tier-specific Portal checkout."
 ---
 
+<ComponentPreview name="pricing-table" title="Pricing Table" />
+
 ## Install
 
 ```bash
-npx ghostcn@1.4.0 add pricing-table --skip-existing
+npx ghostcn@1.5.0 add pricing-table --skip-existing
 ```
 
 ## Usage
@@ -16,6 +18,11 @@ Displays active public Ghost tiers with their actual prices, currencies, and ben
 ```handlebars
 {{> "components/pricing-table"}}
 ```
+
+The cards put each price above its benefits.
+When a tier offers both intervals, the monthly option is the main action and
+the yearly total and link remain visible. A yearly-only tier uses yearly
+checkout as its main action.
 
 ## Customize this instance
 
@@ -85,4 +92,4 @@ Styling parameters affect only elements that render. See [Style component instan
 - `partials/components/pricing-table.hbs`
 - `assets/css/components/pricing-table.css`
 
-[View the registry source](https://github.com/Geekbits-Org/ghost-ui/blob/f6a3a8850e8fb16341bab28f06c351e9e4e95aa4/registry/components/pricing-table.json)
+[View the registry source](https://github.com/Geekbits-Org/ghost-ui/blob/22157ccc8ed45a4f0159f4089b6a37755ae935d4/registry/components/pricing-table.json)

@@ -17,6 +17,8 @@
 
 # production
 /build
+/public/ghostcn-previews/
+/lib/generated/ghostcn-component-source.json
 
 # misc
 .DS_Store

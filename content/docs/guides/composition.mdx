@@ -7,7 +7,7 @@ icon: Layers
 From the theme directory, add the blocks you want:
 
 ```bash
-npx ghostcn@1.4.0 add card button post-grid author-list tag-grid archive-header --skip-existing
+npx ghostcn@1.5.0 add card button post-grid author-list tag-grid archive-header --skip-existing
 ```
 
 Ghostcn installs missing dependencies first and preserves existing dependency files, including when you explicitly overwrite the requested block. To replace a dependency, add it explicitly after reviewing its diff. Nested partial references follow your configured alias.
@@ -46,4 +46,4 @@ Post grids use the current collection; author and tag blocks use Ghost queries c
 
 ## Try the full showcase
 
-The [sample index template](https://github.com/Geekbits-Org/ghost-ui/blob/f6a3a8850e8fb16341bab28f06c351e9e4e95aa4/docs/examples/index-showcase.hbs) demonstrates all 23 components. Try it in a **disposable Tailwind starter**, not over an existing homepage. Install the components it references and use real sample posts, authors, public tags, and membership tiers to reveal conditional sections. Its membership actions are real when rendered by Ghost.
+The [sample index template](https://github.com/Geekbits-Org/ghost-ui/blob/22157ccc8ed45a4f0159f4089b6a37755ae935d4/docs/examples/index-showcase.hbs) demonstrates all 23 components. Try it in a **disposable Tailwind starter**, not over an existing homepage. Install the components it references and use real sample posts, authors, public tags, and membership tiers to reveal conditional sections. Its membership actions are real when rendered by Ghost.

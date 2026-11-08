@@ -11,10 +11,12 @@ icon: Rocket
 Run this from the `content/themes` directory of your local Ghost installation, or create the theme elsewhere and move it there before activation.
 
 ```bash
-npx ghostcn@1.4.0 create my-theme
+npx ghostcn@1.5.0 create my-theme
 ```
 
 Choose Tailwind CSS for utilities or vanilla CSS for standalone styles. The wizard also configures your palette, color mode, package manager, optional components, and dependency installation. If you skip dependency installation, install them before running the generated build.
+
+The default Doks preset uses warm surfaces, monochrome controls, and a 10px radius in both light and dark mode. Choose a different palette or the Ghost publication accent in the wizard if you prefer.
 </Step>
 <Step>
 ### Start the CSS watcher
@@ -37,7 +39,7 @@ If you don’t have Ghost locally, follow the [official local installation guide
 From the theme directory:
 
 ```bash
-npx ghostcn@1.4.0 add pricing-table --skip-existing
+npx ghostcn@1.5.0 add pricing-table --skip-existing
 ```
 
 Then add the partial to a theme template such as `index.hbs`:

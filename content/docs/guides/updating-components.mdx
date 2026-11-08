@@ -7,9 +7,9 @@ icon: GitCompare
 Updating the npm CLI does **not** rewrite copied components. Commit your theme, then review before re-adding:
 
 ```bash
-npx ghostcn@1.4.0 diff
-npx ghostcn@1.4.0 diff pricing-table --latest
-npx ghostcn@1.4.0 diff pricing-table --json
+npx ghostcn@1.5.0 diff
+npx ghostcn@1.5.0 diff pricing-table --latest
+npx ghostcn@1.5.0 diff pricing-table --json
 ```
 
 `diff` is read-only. It uses the bundled or configured registry by default. `--latest` explicitly checks the remote registry, which may be ahead of npm; it fails if the remote comparison is unavailable. JSON output includes installed, local, and incoming content for three-way review.
@@ -19,7 +19,7 @@ Files can be unchanged, upstream-changed, locally-modified, conflicted, missing,
 ## Choose how to reinstall
 
 ```bash
-npx ghostcn@1.4.0 add button card --skip-existing
+npx ghostcn@1.5.0 add button card --skip-existing
 ```
 
 - **Preserve existing files:** use `--skip-existing`. Ghostcn keeps existing files and installs what’s missing.

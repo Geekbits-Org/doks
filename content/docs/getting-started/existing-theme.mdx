@@ -7,9 +7,9 @@ icon: FolderOpen
 Commit or back up your theme first. From the theme folder, check that `package.json` declares `engines.ghost`, then run:
 
 ```bash
-npx ghostcn@1.4.0 init
-npx ghostcn@1.4.0 list
-npx ghostcn@1.4.0 add newsletter-form --skip-existing
+npx ghostcn@1.5.0 init
+npx ghostcn@1.5.0 list
+npx ghostcn@1.5.0 add newsletter-form --skip-existing
 ```
 
 `init` sets up `components.json`, design tokens, and the managed stylesheet block in `default.hbs`. If your theme uses a different layout, follow the CLI’s manual linking instructions. Partial aliases must stay under `partials/`; update the example calls to match your alias.
@@ -33,9 +33,9 @@ Component styles work without a utility compiler. Put overrides in a theme-owned
 ## Check and package
 
 ```bash
-npx ghostcn@1.4.0 doctor
+npx ghostcn@1.5.0 doctor
 # Run your existing build command first.
-npx ghostcn@1.4.0 pack
+npx ghostcn@1.5.0 pack
 ```
 
 `doctor` checks configuration, partials, built assets, stylesheet links, and Ghost hooks offline. `pack` bundles the built theme without running its build. Validate against your target Ghost version and test it in a running publication.

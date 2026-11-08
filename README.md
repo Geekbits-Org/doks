@@ -9,9 +9,9 @@ before handing off changes.
 - **Components:** Handlebars usage, options, styles, and installed files for all 23 components.
 - **Changelog:** published Ghostcn releases. See [npm](https://www.npmjs.com/package/ghostcn) for release versions.
 
-Component pages describe the released Ghostcn registry. Use the local Ghostcn
-playground for interactive previews; the docs site doesn't run the Ghost theme
-components or ship with the npm package.
+Component pages preview the released Ghostcn registry with sample content. The
+site isn't a running Ghost publication and doesn't ship in the npm package.
+Use the local Ghostcn playground to preview your own installed files.
 
 For production, set `NEXT_PUBLIC_SITE_URL=https://ghostcn.geekbits.dev` in the
 hosting environment before building. The sitemap, social metadata, and
@@ -81,6 +81,20 @@ The date controls newest-first ordering and month grouping on `/changelog`.
 - `Steps` and `Step`
 - `Accordions` and `Accordion`
 - Fenced code blocks, with an optional `title="file.ts"` label
+
+## Update a component preview
+
+Add a self-closing `<ComponentPreview name="button" title="Button" />` above
+**Install**. Keep `name` equal to the registry name and the page’s filename stem.
+The Handlebars example under **Usage** drives the live preview. **View Code**
+shows the full files from the same pinned Ghostcn registry, not the usage
+example. Update that dependency when moving the reference to a new version.
+
+`pnpm dev` and `pnpm build` generate previews automatically. After changing an
+example during development, run `pnpm previews:build` and reload the page.
+To review unreleased Ghostcn changes locally, build the CLI in its own checkout,
+then set `GHOSTCN_PREVIEW_PACKAGE` to that checkout’s `packages/cli` directory
+before starting Doks. Leave this unset on production so previews match npm.
 
 ## Rules and preview
 

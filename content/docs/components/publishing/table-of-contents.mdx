@@ -3,10 +3,12 @@ title: "Table Of Contents"
 description: "Progressively enhanced h2/h3 navigation with collision-safe anchors and keyboard focus."
 ---
 
+<ComponentPreview name="table-of-contents" title="Table Of Contents" />
+
 ## Install
 
 ```bash
-npx ghostcn@1.4.0 add table-of-contents --skip-existing
+npx ghostcn@1.5.0 add table-of-contents --skip-existing
 ```
 
 ## Usage
@@ -24,6 +26,12 @@ Ghostcn links its deferred script in `default.hbs`. If you use another layout, l
     {{> "components/table-of-contents"}}
 {{/post}}
 ```
+
+The reading rail marks the current heading as readers scroll. For a desktop
+sidebar, add `class="ghcn-toc--sticky"` and
+place the TOC beside the article in your layout. It stays inline on mobile.
+Set `--ghcn-toc-top` on the TOC to clear a fixed header, and
+`--ghcn-toc-offset` on the page to adjust the heading jump distance.
 
 ## Customize this instance
 
@@ -71,4 +79,4 @@ Styling parameters affect only elements that render. See [Style component instan
 - `assets/css/components/table-of-contents.css`
 - `assets/js/components/table-of-contents.js`
 
-[View the registry source](https://github.com/Geekbits-Org/ghost-ui/blob/f6a3a8850e8fb16341bab28f06c351e9e4e95aa4/registry/components/table-of-contents.json)
+[View the registry source](https://github.com/Geekbits-Org/ghost-ui/blob/22157ccc8ed45a4f0159f4089b6a37755ae935d4/registry/components/table-of-contents.json)
