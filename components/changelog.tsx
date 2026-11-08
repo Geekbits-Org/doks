@@ -53,7 +53,7 @@ export function ChangelogTimeline({
               </ul>
             )}
           </aside>
-          <div className="grid content-start gap-x-10 gap-y-5 md:grid-cols-[minmax(8rem,0.7fr)_minmax(0,1.5fr)] md:gap-y-8 [&_h2]:m-0 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_li]:pl-2 [&_li]:leading-7 [&_li::marker]:text-muted-foreground [&_ul]:m-0 [&_ul]:list-disc [&_ul]:space-y-3 [&_ul]:pl-5">
+          <div className="min-w-0 space-y-5 [&_h2]:mb-0 [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_h2:first-child]:mt-0 [&_li]:pl-2 [&_li]:leading-7 [&_li::marker]:text-muted-foreground [&_p]:leading-7 [&_ul]:my-0 [&_ul]:list-disc [&_ul]:space-y-3 [&_ul]:pl-5">
             {entry.body}
           </div>
         </article>
