@@ -1,5 +1,9 @@
 const feedback = document.getElementById('preview-feedback');
 
+function setFeedback(message) {
+  if (feedback) feedback.textContent = message;
+}
+
 function previewSubmit(form) {
   if (!form?.reportValidity()) return;
   const success = form.querySelector('[data-members-success]');
@@ -9,7 +13,7 @@ function previewSubmit(form) {
     form.classList.remove('error');
     form.classList.add('success');
   } else {
-    feedback.textContent = message;
+    setFeedback(message);
   }
 }
 
@@ -20,14 +24,14 @@ function handleAction(event) {
     // The installed TOC script handles same-document headings.
     if (event.type === 'click' && link.closest('[data-ghcn-toc]') && link.hash) return;
     event.preventDefault();
-    feedback.textContent = link.dataset.portal
+    setFeedback(link.dataset.portal
       ? 'Preview only. This action opens Portal on your Ghost site.'
-      : 'Preview only. This link uses your publication’s routes in Ghost.';
+      : 'Preview only. This link uses your publication’s routes in Ghost.');
   } else if (target?.closest('button[type="submit"]')) {
     event.preventDefault();
     previewSubmit(target.closest('form'));
-  } else if (target?.closest('button[aria-label="Search"]')) {
-    feedback.textContent = 'Preview only. Search runs on your Ghost site.';
+  } else if (target?.closest('button[aria-label="Search"], .gh-search-icon')) {
+    setFeedback('Preview only. Search runs on your Ghost site.');
   }
 }
 
@@ -45,23 +49,74 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-window.addEventListener('message', (event) => {
-  if (event.source !== window.parent || event.data?.type !== 'ghostcn-preview-theme') return;
-  const scheme = event.data.scheme;
+// Recalculate iframe height when mobile <details> menus toggle open/closed.
+document.addEventListener('toggle', () => {
+  requestAnimationFrame(reportSize);
+}, true);
+
+function applyScheme(scheme) {
   if (scheme === 'dark' || scheme === 'light') {
     document.documentElement.classList.remove('auto-color');
     document.documentElement.classList.toggle('dark-mode', scheme === 'dark');
-    document.documentElement.style.colorScheme = scheme;
   }
-  reportSize();
+}
+
+function applyVariant(variant) {
+  const panels = document.querySelectorAll('[data-variant-panel]');
+  if (panels.length && typeof variant === 'string') {
+    panels.forEach((panel) => {
+      panel.hidden = panel.dataset.variantPanel !== variant;
+    });
+    setFeedback('');
+  }
+}
+
+function applyStudioToken(attr, value, allowed) {
+  if (value === undefined) return;
+  if (!value || value === 'default' || !allowed.includes(value)) {
+    document.documentElement.removeAttribute(attr);
+  } else {
+    document.documentElement.setAttribute(attr, value);
+  }
+}
+
+window.addEventListener('message', (event) => {
+  if (event.source !== window.parent) return;
+  const data = event.data;
+  if (!data || typeof data !== 'object') return;
+
+  if (data.type === 'ghostcn-preview-theme') {
+    applyScheme(data.scheme);
+    reportSize();
+  } else if (data.type === 'ghostcn-preview-variant') {
+    applyVariant(data.variant);
+    reportSize();
+  } else if (data.type === 'ghostcn-preview-state') {
+    if (data.scheme) applyScheme(data.scheme);
+    if (data.variant) applyVariant(data.variant);
+    applyStudioToken('data-palette', data.palette, ['zinc', 'slate', 'stone']);
+    applyStudioToken('data-accent', data.accent, ['indigo', 'emerald', 'rose', 'blue', 'orange']);
+    applyStudioToken('data-radius', data.radius, ['none', 'sm', 'md', 'lg']);
+    reportSize();
+  }
 });
 
 function reportSize() {
+  let height = document.body.getBoundingClientRect().height;
+  // Include absolutely-positioned open panels (e.g., site-header mobile menu).
+  document.querySelectorAll('details[open] .ghcn-header__panel').forEach((panel) => {
+    const rect = panel.getBoundingClientRect();
+    if (rect.height > 0) height = Math.max(height, rect.bottom + 16);
+  });
   window.parent.postMessage({
     type: 'ghostcn-preview-size',
-    height: Math.ceil(document.body.getBoundingClientRect().height),
+    height: Math.ceil(height),
   }, '*');
 }
 
 new ResizeObserver(reportSize).observe(document.body);
-window.addEventListener('load', reportSize);
+window.addEventListener('load', () => {
+  window.parent.postMessage({ type: 'ghostcn-preview-ready' }, '*');
+  reportSize();
+});
+window.parent.postMessage({ type: 'ghostcn-preview-ready' }, '*');

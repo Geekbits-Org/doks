@@ -7,7 +7,8 @@ export function baseOptions(): BaseLayoutProps {
       url: '/',
     },
     links: [
-      { text: 'Docs', url: '/docs' },
+      { text: 'Docs', url: '/docs/getting-started/overview' },
+      { text: 'Components', url: '/docs/components' },
       { text: 'Changelog', url: '/changelog' },
     ],
   };

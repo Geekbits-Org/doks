@@ -1,0 +1,132 @@
+---
+title: "Accordion"
+description: "Zero-JS collapsible disclosure built on native details and summary elements."
+---
+
+<ComponentPreview name="accordion" title="Accordion" />
+
+## Install
+
+```bash
+npx ghostcn@latest add accordion --skip-existing
+```
+
+## Usage
+
+Uses native `<details>` and `<summary>` for keyboard-accessible disclosures with zero JavaScript. Pass `body` for plain text or call it as a Handlebars partial block (`{{#> "components/accordion"}}`) for rich content. Pass a shared `name` to make sibling accordions mutually exclusive.
+
+```handlebars
+{{> "components/accordion"
+    heading="How does membership work?"
+    body="Choose a free or paid tier in Ghost Portal to unlock member-only essays and newsletters."
+    open=true
+}}
+```
+
+## Variants
+
+<Tabs items={['All', 'Default', 'Secondary', 'Outline', 'Ghost', 'Sizes']}>
+<Tab value="All">
+
+```handlebars
+{{> "components/accordion"
+    name="faq-demo"
+    open=true
+    heading="How does membership work?"
+    body="Choose a free or paid tier in Ghost Portal to unlock member-only essays and newsletters."
+}}
+{{> "components/accordion"
+    name="faq-demo"
+    variant="secondary"
+    heading="Can I cancel anytime?"
+    body="Yes. Manage or cancel your subscription directly from your Ghost Portal account."
+}}
+{{> "components/accordion"
+    name="faq-demo"
+    variant="outline"
+    heading="Do you offer student discounts?"
+    body="Reply to any newsletter issue with your academic address and we will send a discount link."
+}}
+```
+
+</Tab>
+<Tab value="Default">
+
+```handlebars
+{{> "components/accordion"
+    open=true
+    heading="How does membership work?"
+    body="Choose a free or paid tier in Ghost Portal to unlock member-only essays and newsletters."
+}}
+```
+
+</Tab>
+<Tab value="Secondary">
+
+```handlebars
+{{> "components/accordion"
+    variant="secondary"
+    open=true
+    heading="Can I cancel anytime?"
+    body="Yes. Manage or cancel your subscription directly from your Ghost Portal account."
+}}
+```
+
+</Tab>
+<Tab value="Outline">
+
+```handlebars
+{{> "components/accordion"
+    variant="outline"
+    open=true
+    heading="Do you offer student discounts?"
+    body="Reply to any newsletter issue with your academic address and we will send a discount link."
+}}
+```
+
+</Tab>
+<Tab value="Ghost">
+
+```handlebars
+{{> "components/accordion"
+    variant="ghost"
+    open=true
+    heading="How often do you publish?"
+    body="New long-form essays every Thursday morning, plus weekend reading notes."
+}}
+```
+
+</Tab>
+<Tab value="Sizes">
+
+```handlebars
+{{> "components/accordion" size="sm" open=true heading="Small accordion" body="Compact spacing for sidebars and footnotes."}}
+{{> "components/accordion" size="lg" open=true heading="Large accordion" body="Generous padding for landing page FAQs."}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Surface style. Values: `default`, `secondary`, `outline`, `ghost`. Default: `default`. |
+| `size` | Component scale. Values: `sm`, `default`, `lg`. Default: `default`. |
+| `heading` | Visible summary label. Default: `More details`. |
+| `body` | Escaped text body when called as an ordinary partial. |
+| `open` | Boolean. Expand the disclosure initially. |
+| `name` | Optional shared `<details name="...">` group for native exclusive accordions. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-ui-accordion` |
+| `triggerClass` | `.ghcn-ui-accordion__trigger` |
+| `contentClass` | `.ghcn-ui-accordion__content` |
+
+## Installed files
+
+- `partials/components/accordion.hbs`
+- `assets/css/components/accordion.css`

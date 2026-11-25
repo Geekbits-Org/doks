@@ -9,11 +9,13 @@ export default function Layout({ children }: LayoutProps<'/docs'>) {
   return (
       <DocsLayout
         {...options}
+        links={[]}
         nav={{ ...options.nav, enabled: false }}
+        searchToggle={{ enabled: false }}
+        themeSwitch={{ enabled: false }}
         slots={{ container: DocsShellContainer }}
         tree={source.getPageTree()}
         containerProps={{
-          className: '[--fd-layout-width:100%]',
           style: {
             '--fd-layout-width': '100%',
             '--fd-banner-height': '120px',

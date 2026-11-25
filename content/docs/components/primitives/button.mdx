@@ -19,6 +19,82 @@ Omit `href` for a native button; it defaults to `type="button"`. Use trusted URL
 {{> "components/button" text="About the publication" href="/about/" variant="outline"}}
 ```
 
+## Variants
+
+<Tabs items={['All', 'Default', 'Secondary', 'Outline', 'Ghost', 'Destructive', 'Link', 'Sizes', 'Disabled']}>
+<Tab value="All">
+
+```handlebars
+{{> "components/button" text="Default"}}
+{{> "components/button" text="Secondary" variant="secondary"}}
+{{> "components/button" text="Outline" variant="outline"}}
+{{> "components/button" text="Ghost" variant="ghost"}}
+{{> "components/button" text="Destructive" variant="destructive"}}
+{{> "components/button" text="Link" href="/archive/" variant="link"}}
+```
+
+</Tab>
+<Tab value="Default">
+
+```handlebars
+{{> "components/button" text="Subscribe" href="#/portal/signup" dataPortal="signup"}}
+```
+
+</Tab>
+<Tab value="Secondary">
+
+```handlebars
+{{> "components/button" text="Read later" variant="secondary"}}
+```
+
+</Tab>
+<Tab value="Outline">
+
+```handlebars
+{{> "components/button" text="About the publication" href="/about/" variant="outline"}}
+```
+
+</Tab>
+<Tab value="Ghost">
+
+```handlebars
+{{> "components/button" text="Sign in" href="#/portal/signin" dataPortal="signin" variant="ghost"}}
+```
+
+</Tab>
+<Tab value="Destructive">
+
+```handlebars
+{{> "components/button" text="Cancel subscription" variant="destructive"}}
+```
+
+</Tab>
+<Tab value="Link">
+
+```handlebars
+{{> "components/button" text="View archive" href="/archive/" variant="link"}}
+```
+
+</Tab>
+<Tab value="Sizes">
+
+```handlebars
+{{> "components/button" text="Small" size="sm"}}
+{{> "components/button" text="Default" size="default"}}
+{{> "components/button" text="Large" size="lg"}}
+```
+
+</Tab>
+<Tab value="Disabled">
+
+```handlebars
+{{> "components/button" text="Disabled button" disabled=true}}
+{{> "components/button" text="Disabled link" href="/about/" variant="outline" disabled=true}}
+```
+
+</Tab>
+</Tabs>
+
 ## Component options
 
 | Parameter | Behavior |

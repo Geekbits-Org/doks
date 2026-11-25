@@ -1,10 +1,67 @@
 :root { --ghost-accent-color: #385bc6; }
 
+/* Base palette presets (CSP-safe: toggled via data-palette attribute, zero inline styles) */
+:root[data-palette="zinc"] {
+  --background: #ffffff; --foreground: #09090b; --card: #ffffff; --card-foreground: #09090b;
+  --popover: #ffffff; --popover-foreground: #09090b; --secondary: #f4f4f5; --secondary-foreground: #18181b;
+  --muted: #f4f4f5; --muted-foreground: #71717a; --accent: #f4f4f5; --accent-foreground: #18181b;
+  --border: #e4e4e7; --input: #e4e4e7; --ring: #18181b;
+}
+:root.dark-mode[data-palette="zinc"] {
+  --background: #09090b; --foreground: #fafafa; --card: #121215; --card-foreground: #fafafa;
+  --popover: #121215; --popover-foreground: #fafafa; --secondary: #27272a; --secondary-foreground: #fafafa;
+  --muted: #27272a; --muted-foreground: #a1a1aa; --accent: #27272a; --accent-foreground: #fafafa;
+  --border: #27272a; --input: #3f3f46; --ring: #d4d4d8;
+}
+:root[data-palette="slate"] {
+  --background: #ffffff; --foreground: #020817; --card: #ffffff; --card-foreground: #020817;
+  --popover: #ffffff; --popover-foreground: #020817; --secondary: #f1f5f9; --secondary-foreground: #0f172a;
+  --muted: #f1f5f9; --muted-foreground: #64748b; --accent: #f1f5f9; --accent-foreground: #0f172a;
+  --border: #e2e8f0; --input: #cbd5e1; --ring: #0f172a;
+}
+:root.dark-mode[data-palette="slate"] {
+  --background: #020817; --foreground: #f8fafc; --card: #0f172a; --card-foreground: #f8fafc;
+  --popover: #0f172a; --popover-foreground: #f8fafc; --secondary: #1e293b; --secondary-foreground: #f8fafc;
+  --muted: #1e293b; --muted-foreground: #94a3b8; --accent: #1e293b; --accent-foreground: #f8fafc;
+  --border: #1e293b; --input: #334155; --ring: #cbd5e1;
+}
+:root[data-palette="stone"] {
+  --background: #fafaf9; --foreground: #0c0a09; --card: #ffffff; --card-foreground: #0c0a09;
+  --popover: #ffffff; --popover-foreground: #0c0a09; --secondary: #f5f5f4; --secondary-foreground: #1c1917;
+  --muted: #f5f5f4; --muted-foreground: #78716c; --accent: #f5f5f4; --accent-foreground: #1c1917;
+  --border: #e7e5e4; --input: #d6d3d1; --ring: #1c1917;
+}
+:root.dark-mode[data-palette="stone"] {
+  --background: #0c0a09; --foreground: #fafaf9; --card: #1c1917; --card-foreground: #fafaf9;
+  --popover: #1c1917; --popover-foreground: #fafaf9; --secondary: #292524; --secondary-foreground: #fafaf9;
+  --muted: #292524; --muted-foreground: #a8a29e; --accent: #292524; --accent-foreground: #fafaf9;
+  --border: #292524; --input: #44403c; --ring: #d6d3d1;
+}
+
+/* Accent presets (WCAG AA+ contrast in light & dark modes) */
+:root[data-accent="indigo"] { --primary: #4f46e5; --primary-foreground: #ffffff; --ring: #4f46e5; --ghost-accent-color: #4f46e5; }
+:root.dark-mode[data-accent="indigo"] { --primary: #818cf8; --primary-foreground: #1e1b4b; --ring: #818cf8; --ghost-accent-color: #818cf8; }
+:root[data-accent="emerald"] { --primary: #047857; --primary-foreground: #ffffff; --ring: #047857; --ghost-accent-color: #047857; }
+:root.dark-mode[data-accent="emerald"] { --primary: #34d399; --primary-foreground: #022c22; --ring: #34d399; --ghost-accent-color: #34d399; }
+:root[data-accent="rose"] { --primary: #be123c; --primary-foreground: #ffffff; --ring: #be123c; --ghost-accent-color: #be123c; }
+:root.dark-mode[data-accent="rose"] { --primary: #fb7185; --primary-foreground: #4c0519; --ring: #fb7185; --ghost-accent-color: #fb7185; }
+:root[data-accent="blue"] { --primary: #2563eb; --primary-foreground: #ffffff; --ring: #2563eb; --ghost-accent-color: #2563eb; }
+:root.dark-mode[data-accent="blue"] { --primary: #60a5fa; --primary-foreground: #0f172a; --ring: #60a5fa; --ghost-accent-color: #60a5fa; }
+:root[data-accent="orange"] { --primary: #c2410c; --primary-foreground: #ffffff; --ring: #c2410c; --ghost-accent-color: #c2410c; }
+:root.dark-mode[data-accent="orange"] { --primary: #fb923c; --primary-foreground: #431407; --ring: #fb923c; --ghost-accent-color: #fb923c; }
+
+/* Radius presets */
+:root[data-radius="none"] { --radius: 0px; --ghcn-panel-radius: 0px; --ghcn-control-radius: 0px; }
+:root[data-radius="sm"] { --radius: 0.25rem; --ghcn-panel-radius: 4px; --ghcn-control-radius: 4px; }
+:root[data-radius="md"] { --radius: 0.625rem; --ghcn-panel-radius: 10px; --ghcn-control-radius: 8px; }
+:root[data-radius="lg"] { --radius: 1rem; --ghcn-panel-radius: 16px; --ghcn-control-radius: 12px; }
+
 body {
   margin: 0;
   color: var(--foreground);
   background: var(--background);
-  font: 16px/1.5 system-ui, sans-serif;
+  font: 16px/1.5 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  transition: background-color 150ms ease, color 150ms ease;
 }
 
 .preview-canvas {
@@ -18,9 +75,19 @@ body {
 }
 
 .preview-sample { min-inline-size: 0; }
+.preview-sample[hidden] { display: none !important; }
 .preview-canvas[data-layout="inline"] { min-block-size: 11rem; }
-.preview-canvas[data-layout="inline"] .preview-sample { justify-self: center; }
+.preview-canvas[data-layout="inline"] .preview-sample {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  justify-self: center;
+}
 .preview-canvas[data-layout="compact"] .preview-sample {
+  display: grid;
+  gap: 1rem;
   inline-size: min(100%, 30rem);
   justify-self: center;
 }
@@ -48,3 +115,7 @@ body {
 }
 
 #preview-feedback:empty { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  body { transition: none; }
+}

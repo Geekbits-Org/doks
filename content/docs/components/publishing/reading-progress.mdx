@@ -1,0 +1,78 @@
+---
+title: "Reading Progress"
+description: "Thin scroll-linked reading progress bar tracking article scroll depth."
+---
+
+<ComponentPreview name="reading-progress" title="Reading Progress" />
+
+## Install
+
+```bash
+npx ghostcn@latest add reading-progress --skip-existing
+```
+
+## Usage
+
+Place near the top of `post.hbs`. The deferred script tracks `.ghcn-article-content` by default (pass `contentSelector=".your-content"` for existing themes) and updates a native `<progress>` element with zero inline styles.
+
+```handlebars
+{{> "components/reading-progress" initialValue="58"}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Subtle', 'Gradient', 'Sizes']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/reading-progress" initialValue="58"}}
+```
+
+</Tab>
+<Tab value="Subtle">
+
+```handlebars
+{{> "components/reading-progress" variant="subtle" initialValue="58"}}
+```
+
+</Tab>
+<Tab value="Gradient">
+
+```handlebars
+{{> "components/reading-progress" variant="gradient" initialValue="72"}}
+```
+
+</Tab>
+<Tab value="Sizes">
+
+```handlebars
+{{> "components/reading-progress" size="sm" initialValue="45"}}
+{{> "components/reading-progress" size="default" initialValue="60"}}
+{{> "components/reading-progress" size="lg" initialValue="75"}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Bar fill treatment. Values: `default`, `subtle`, `gradient`. Default: `default`. |
+| `size` | Bar thickness (`2px`, `3px`, `5px`). Values: `sm`, `default`, `lg`. Default: `default`. |
+| `contentSelector` | CSS selector for the article element to track. Default: `.ghcn-article-content`. |
+| `ariaLabel` | Accessible label for the progress bar. Default: `Reading progress`. |
+| `initialValue` | Optional initial percentage (`0`-`100`). Default: `0`. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-reading-progress` |
+| `barClass` | `.ghcn-reading-progress__bar` |
+
+## Installed files
+
+- `partials/components/reading-progress.hbs`
+- `assets/css/components/reading-progress.css`
+- `assets/js/components/reading-progress.js`

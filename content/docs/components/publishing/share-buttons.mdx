@@ -1,0 +1,89 @@
+---
+title: "Share Buttons"
+description: "Accessible article share links (Copy link, Bluesky, X, LinkedIn, Email, and native Web Share)."
+---
+
+<ComponentPreview name="share-buttons" title="Share Buttons" />
+
+## Install
+
+```bash
+npx ghostcn@latest add share-buttons --skip-existing
+```
+
+## Usage
+
+Use inside `{{#post}}`. Uses Ghost's native `{{url absolute="true"}}` and `{{encode title}}` helpers for share intents, plus progressive Clipboard copy feedback and native Web Share on supported devices.
+
+```handlebars
+{{#post}}
+    {{> "components/share-buttons" heading="Share"}}
+{{/post}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Icon only', 'Ghost', 'Sizes']}>
+<Tab value="Default">
+
+```handlebars
+{{#post}}
+    {{> "components/share-buttons" heading="Share"}}
+{{/post}}
+```
+
+</Tab>
+<Tab value="Icon only">
+
+```handlebars
+{{#post}}
+    {{> "components/share-buttons" variant="icon" heading="Share"}}
+{{/post}}
+```
+
+</Tab>
+<Tab value="Ghost">
+
+```handlebars
+{{#post}}
+    {{> "components/share-buttons" variant="ghost"}}
+{{/post}}
+```
+
+</Tab>
+<Tab value="Sizes">
+
+```handlebars
+{{#post}}
+    {{> "components/share-buttons" size="sm"}}
+    {{> "components/share-buttons" size="lg"}}
+{{/post}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Button layout (`default` icon + label, `icon` square buttons, or `ghost` borderless). Default: `default`. |
+| `size` | Button scale. Values: `sm`, `default`, `lg`. Default: `default`. |
+| `heading` | Optional label rendered before the share buttons. |
+| `shareUrl` | Optional URL override; defaults to current post absolute URL. |
+| `shareTitle` | Optional title override; defaults to current post title. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-share` |
+| `titleClass` | `.ghcn-share__title` |
+| `listClass` | `.ghcn-share__list` |
+| `buttonClass` | `.ghcn-share__btn` |
+
+## Installed files
+
+- `partials/components/share-buttons.hbs`
+- `assets/css/components/share-buttons.css`
+- `assets/js/components/share-buttons.js`

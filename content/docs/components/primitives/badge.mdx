@@ -19,6 +19,58 @@ This badge is a label, not an interactive control. Use Button for an action or l
 {{> "components/badge" text="Featured"}}
 ```
 
+## Variants
+
+<Tabs items={['All', 'Default', 'Secondary', 'Outline', 'Destructive', 'Sizes']}>
+<Tab value="All">
+
+```handlebars
+{{> "components/badge" text="Default"}}
+{{> "components/badge" text="Secondary" variant="secondary"}}
+{{> "components/badge" text="Outline" variant="outline"}}
+{{> "components/badge" text="Destructive" variant="destructive"}}
+```
+
+</Tab>
+<Tab value="Default">
+
+```handlebars
+{{> "components/badge" text="Featured"}}
+```
+
+</Tab>
+<Tab value="Secondary">
+
+```handlebars
+{{> "components/badge" text="Members only" variant="secondary"}}
+```
+
+</Tab>
+<Tab value="Outline">
+
+```handlebars
+{{> "components/badge" text="Newsletter" variant="outline"}}
+```
+
+</Tab>
+<Tab value="Destructive">
+
+```handlebars
+{{> "components/badge" text="Archived" variant="destructive"}}
+```
+
+</Tab>
+<Tab value="Sizes">
+
+```handlebars
+{{> "components/badge" text="Small" size="sm"}}
+{{> "components/badge" text="Default" size="default"}}
+{{> "components/badge" text="Large" size="lg"}}
+```
+
+</Tab>
+</Tabs>
+
 ## Component options
 
 | Parameter | Behavior |

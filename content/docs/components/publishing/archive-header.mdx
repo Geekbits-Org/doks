@@ -23,6 +23,38 @@ Use inside `{{#tag}}` or `{{#author}}` to inherit the archive’s name. Pass `de
 {{/tag}}
 ```
 
+## Variants
+
+<Tabs items={['With image', 'Minimal', 'Author']}>
+<Tab value="With image">
+
+```handlebars
+{{#tag}}
+    {{> "components/archive-header" eyebrow="Topic" description=description archiveImage=feature_image}}
+{{/tag}}
+```
+
+</Tab>
+<Tab value="Minimal">
+
+```handlebars
+{{#tag}}
+    {{> "components/archive-header" eyebrow="Topic" description=description}}
+{{/tag}}
+```
+
+</Tab>
+<Tab value="Author">
+
+```handlebars
+{{#primary_author}}
+    {{> "components/archive-header" eyebrow="Author"}}
+{{/primary_author}}
+```
+
+</Tab>
+</Tabs>
+
 ## Component options
 
 | Parameter | Behavior |

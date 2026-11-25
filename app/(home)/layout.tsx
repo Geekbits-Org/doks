@@ -1,4 +1,5 @@
 import { HomeLayout } from 'fumadocs-ui/layouts/home';
+import { SiteFooter } from '@/components/site-footer';
 import { HomeSiteHeader } from '@/components/site-header';
 import { baseOptions } from '@/lib/layout.shared';
 
@@ -10,6 +11,7 @@ export default function Layout({ children }: LayoutProps<'/'>) {
       {...baseOptions()}
     >
       {children}
+      <SiteFooter />
     </HomeLayout>
   );
 }

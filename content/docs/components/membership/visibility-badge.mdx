@@ -1,0 +1,93 @@
+---
+title: "Visibility Badge"
+description: "Ghost-native access indicator pill for members-only, paid-only, tier-restricted, or public posts."
+---
+
+<ComponentPreview name="visibility-badge" title="Visibility Badge" />
+
+## Install
+
+```bash
+npx ghostcn@latest add visibility-badge --skip-existing
+```
+
+## Usage
+
+Use inside `{{#post}}` or `{{#foreach posts}}`. Reads Ghost's native `{{visibility}}` property (`public`, `members`, `paid`, `tiers`). Public posts stay clean by default unless you pass `showPublic=true`.
+
+```handlebars
+{{#post}}
+    {{> "components/visibility-badge"}}
+{{/post}}
+```
+
+## Variants
+
+<Tabs items={['All', 'Default', 'Outline', 'Subtle', 'Sizes']}>
+<Tab value="All">
+
+```handlebars
+{{> "components/visibility-badge" visibility="members"}}
+{{> "components/visibility-badge" visibility="paid"}}
+{{> "components/visibility-badge" visibility="tiers"}}
+{{> "components/visibility-badge" visibility="public" showPublic=true}}
+```
+
+</Tab>
+<Tab value="Default">
+
+```handlebars
+{{> "components/visibility-badge" visibility="members"}}
+{{> "components/visibility-badge" visibility="paid"}}
+```
+
+</Tab>
+<Tab value="Outline">
+
+```handlebars
+{{> "components/visibility-badge" visibility="members" variant="outline"}}
+{{> "components/visibility-badge" visibility="paid" variant="outline"}}
+```
+
+</Tab>
+<Tab value="Subtle">
+
+```handlebars
+{{> "components/visibility-badge" visibility="members" variant="subtle"}}
+{{> "components/visibility-badge" visibility="paid" variant="subtle"}}
+```
+
+</Tab>
+<Tab value="Sizes">
+
+```handlebars
+{{> "components/visibility-badge" visibility="paid" size="sm"}}
+{{> "components/visibility-badge" visibility="paid" size="default"}}
+{{> "components/visibility-badge" visibility="paid" size="lg"}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Visual treatment. Values: `default`, `outline`, `subtle`. Default: `default`. |
+| `size` | Badge scale. Values: `sm`, `default`, `lg`. Default: `default`. |
+| `showPublic` | Boolean. Also render a `Public` pill on public posts (hidden by default). |
+| `membersLabel` | Custom label for members-only posts. Default: `Members only`. |
+| `paidLabel` | Custom label for paid-only posts. Default: `Paid only`. |
+| `tiersLabel` | Custom label for specific-tier posts. Default: `Specific tiers`. |
+| `publicLabel` | Custom label for public posts when `showPublic=true`. Default: `Public`. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-visibility-badge` |
+
+## Installed files
+
+- `partials/components/visibility-badge.hbs`
+- `assets/css/components/visibility-badge.css`

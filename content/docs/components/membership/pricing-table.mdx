@@ -19,10 +19,14 @@ Displays active public Ghost tiers with their actual prices, currencies, and ben
 {{> "components/pricing-table"}}
 ```
 
-The cards put each price above its benefits.
-When a tier offers both intervals, the monthly option is the main action and
-the yearly total and link remain visible. A yearly-only tier uses yearly
-checkout as its main action.
+The cards put each price above its benefits. When a tier offers both monthly and yearly billing, the progressive `pricing-table.js` script enables a **Monthly / Yearly** toggle with an automatic savings badge — while degrading cleanly with both links visible if JavaScript is disabled. Pass `defaultBilling="yearly"` to start on annual billing.
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `title` | Optional section heading override. Default: `Choose your membership`. |
+| `defaultBilling` | Initial billing interval when the toggle activates. Values: `monthly`, `yearly`. Default: `monthly`. |
 
 ## Customize this instance
 
@@ -91,5 +95,6 @@ Styling parameters affect only elements that render. See [Style component instan
 
 - `partials/components/pricing-table.hbs`
 - `assets/css/components/pricing-table.css`
+- `assets/js/components/pricing-table.js`
 
 [View the registry source](https://github.com/Geekbits-Org/ghost-ui/blob/22157ccc8ed45a4f0159f4089b6a37755ae935d4/registry/components/pricing-table.json)

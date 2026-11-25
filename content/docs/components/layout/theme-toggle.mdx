@@ -1,0 +1,85 @@
+---
+title: "Theme Toggle"
+description: "Light, dark, and system theme switcher syncing .dark-mode and .auto-color with localStorage persistence."
+---
+
+<ComponentPreview name="theme-toggle" title="Theme Toggle" />
+
+## Install
+
+```bash
+npx ghostcn@latest add theme-toggle --skip-existing
+```
+
+## Usage
+
+Place in your header or footer. Ghostcn links its deferred script automatically in `default.hbs`. Clicking a mode updates `.dark-mode`, `.dark`, `.auto-color`, and `data-theme` on `<html>` and saves the reader's preference to `localStorage`.
+
+```handlebars
+{{> "components/theme-toggle"}}
+```
+
+## Variants
+
+<Tabs items={['All', 'Default', 'Compact', 'Outline', 'Sizes']}>
+<Tab value="All">
+
+```handlebars
+{{> "components/theme-toggle"}}
+{{> "components/theme-toggle" variant="compact"}}
+{{> "components/theme-toggle" variant="outline"}}
+```
+
+</Tab>
+<Tab value="Default">
+
+```handlebars
+{{> "components/theme-toggle"}}
+```
+
+</Tab>
+<Tab value="Compact">
+
+```handlebars
+{{> "components/theme-toggle" variant="compact"}}
+```
+
+</Tab>
+<Tab value="Outline">
+
+```handlebars
+{{> "components/theme-toggle" variant="outline"}}
+```
+
+</Tab>
+<Tab value="Sizes">
+
+```handlebars
+{{> "components/theme-toggle" size="sm"}}
+{{> "components/theme-toggle" size="default"}}
+{{> "components/theme-toggle" size="lg"}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Segmented 3-way pill (`default`), compact icon (`compact`), or labeled button (`outline`). Default: `default`. |
+| `size` | Control scale. Values: `sm`, `default`, `lg`. Default: `default`. |
+| `ariaLabel` | Accessible group label. Default: `Color theme`. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-theme-toggle` |
+| `buttonClass` | `.ghcn-theme-toggle__btn` |
+
+## Installed files
+
+- `partials/components/theme-toggle.hbs`
+- `assets/css/components/theme-toggle.css`
+- `assets/js/components/theme-toggle.js`

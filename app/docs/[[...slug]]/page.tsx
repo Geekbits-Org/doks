@@ -9,6 +9,8 @@ import {
 } from "fumadocs-ui/layouts/docs/page"
 import { getMDXComponents } from "@/components/mdx"
 import { Feedback } from "@/components/feedback"
+import { PageActions } from "@/components/page-actions"
+import { docsRepoUrl } from "@/lib/site"
 import { source } from "@/lib/source"
 import { submitPageFeedback } from "../actions"
 
@@ -18,16 +20,19 @@ export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
   if (!page) notFound()
 
   const MDX = page.data.body
-  const repoUrl = process.env.NEXT_PUBLIC_REPO_URL?.replace(/\/$/, "")
+  const markdown = await page.data.getText("processed")
 
   return (
     <DocsPage
       toc={page.data.toc}
       full={page.data.full}
+      breadcrumb={{ enabled: true }}
+      tableOfContent={{ style: "clerk" }}
       className="mx-auto w-full max-w-5xl"
     >
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription>{page.data.description}</DocsDescription>
+      <PageActions markdown={`# ${page.data.title}\n\n${markdown}`} />
       <DocsBody>
         <MDX
           components={getMDXComponents({
@@ -35,9 +40,9 @@ export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
           })}
         />
       </DocsBody>
-      {repoUrl && (
+      {docsRepoUrl && (
         <a
-          href={`${repoUrl}/blob/main/content/docs/${page.path}`}
+          href={`${docsRepoUrl}/blob/main/content/docs/${page.path}`}
           target="_blank"
           rel="noreferrer noopener"
           className="mt-8 inline-block text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
@@ -45,7 +50,11 @@ export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
           Edit this page on GitHub
         </a>
       )}
-      <Feedback pagePath={page.path} onSendAction={submitPageFeedback} />
+      <Feedback
+        key={page.path}
+        pagePath={page.path}
+        onSendAction={submitPageFeedback}
+      />
     </DocsPage>
   )
 }

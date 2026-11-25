@@ -1,19 +1,21 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, LifeBuoy, MessagesSquare } from 'lucide-react';
+import { CliCopyPill } from '@/components/cli-copy-pill';
 import { HomeSearch } from '@/components/home-search';
+import { GHOSTCN_VERSION, githubRepoUrl } from '@/lib/site';
 
 const categories = [
   {
     title: 'Documentation',
     description: 'Create a Ghost theme or add Ghostcn to one you already own.',
     image: '/docs.avif',
-    href: '/docs',
+    href: '/docs/getting-started/overview',
     action: 'Get started',
   },
   {
     title: 'Component Reference',
-    description: 'Explore Ghost-native partials, examples, and styling options.',
+    description: 'Explore 31 Ghost-native partials with interactive previews, variants, and theme controls.',
     image: '/api.avif',
     href: '/docs/components',
     action: 'Browse components',
@@ -25,6 +27,15 @@ const categories = [
     href: '/changelog',
     action: 'View changelog',
   },
+];
+
+const shortcuts = [
+  { label: 'Create a theme', href: '/docs/getting-started/create-a-theme' },
+  { label: 'Components', href: '/docs/components' },
+  { label: 'Button', href: '/docs/components/primitives/button' },
+  { label: 'Pricing Table', href: '/docs/components/membership/pricing-table' },
+  { label: 'Styling', href: '/docs/guides/styling' },
+  { label: 'Playground', href: '/docs/guides/playground' },
 ];
 
 export default function HomePage() {
@@ -46,24 +57,24 @@ export default function HomePage() {
         <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground md:text-lg md:leading-8">
           Build a Ghost theme with Handlebars components you own.
           <br className="hidden sm:block" />
-          Get started, browse components, or learn how to style them.
+          Get started, preview 31 interactive components, or customize them with Tailwind and CSS.
         </p>
-        <div className="mt-10 w-full max-w-xl">
+        <div className="mt-7">
+          <CliCopyPill command={`npx ghostcn@${GHOSTCN_VERSION} create my-theme`} />
+        </div>
+        <div className="mt-8 w-full max-w-xl">
           <HomeSearch />
           <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-sm text-muted-foreground">
-            <span className="mr-1">Search shortcuts:</span>
-            <Link
-              href="/docs/getting-started/overview"
-              className="rounded-full bg-secondary px-3 py-1.5 transition-colors hover:text-foreground"
-            >
-              Introduction
-            </Link>
-            <Link
-              href="/docs/getting-started/create-a-theme"
-              className="rounded-full bg-secondary px-3 py-1.5 transition-colors hover:text-foreground"
-            >
-              Create a theme
-            </Link>
+            <span className="mr-1">Popular:</span>
+            {shortcuts.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="rounded-full bg-secondary px-3 py-1.5 transition-colors hover:text-foreground"
+              >
+                {item.label}
+              </Link>
+            ))}
           </div>
         </div>
       </section>
@@ -117,7 +128,7 @@ export default function HomePage() {
         </h2>
         <div className="grid gap-4 md:grid-cols-2 md:gap-5">
           <a
-            href="https://github.com/Geekbits-Org/ghost-ui"
+            href={githubRepoUrl}
             target="_blank"
             rel="noreferrer noopener"
             className="group flex items-center gap-4 rounded-[1.75rem] border bg-card p-5 transition-colors hover:border-foreground/20 md:p-6"
@@ -136,7 +147,7 @@ export default function HomePage() {
             </span>
           </a>
           <a
-            href="https://github.com/Geekbits-Org/ghost-ui/issues"
+            href={`${githubRepoUrl}/issues`}
             target="_blank"
             rel="noreferrer noopener"
             className="group flex items-center gap-4 rounded-[1.75rem] border bg-card p-5 transition-colors hover:border-foreground/20 md:p-6"

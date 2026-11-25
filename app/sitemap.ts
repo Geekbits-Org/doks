@@ -1,15 +1,16 @@
 import type { MetadataRoute } from 'next';
-import { source } from '@/lib/source';
-
-const base = (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(
-  /\/$/,
-  '',
-);
+import { siteUrl } from '@/lib/site';
+import { changelogSource, source } from '@/lib/source';
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const latestReleaseDate = changelogSource
+    .getPages()
+    .map((page) => page.data.date)
+    .sort((a, b) => b.getTime() - a.getTime())[0];
+
   return [
-    { url: base },
-    ...source.getPages().map((page) => ({ url: `${base}${page.url}` })),
-    { url: `${base}/changelog` },
+    { url: siteUrl, lastModified: latestReleaseDate },
+    ...source.getPages().map((page) => ({ url: `${siteUrl}${page.url}` })),
+    { url: `${siteUrl}/changelog`, lastModified: latestReleaseDate },
   ];
 }

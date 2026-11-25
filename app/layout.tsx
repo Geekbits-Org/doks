@@ -4,6 +4,7 @@ import type { Metadata } from "next"
 
 import "./globals.css"
 import { RootProvider } from "fumadocs-ui/provider/next"
+import { siteUrl } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
 const satoshi = localFont({
@@ -47,7 +48,7 @@ const splineSansMono = Spline_Sans_Mono({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Ghostcn Documentation",
     template: "%s | Ghostcn",
@@ -81,7 +82,7 @@ export default function RootLayout({
         "font-sans",
       )}
     >
-      <body className="flex min-h-screen flex-col">
+      <body suppressHydrationWarning className="flex min-h-screen flex-col">
         <RootProvider>{children}</RootProvider>
       </body>
     </html>

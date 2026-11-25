@@ -19,6 +19,8 @@ export async function GET(
       title: page.data.title,
       description: page.data.description,
       site: 'Ghostcn',
+      primaryColor: '#f6f4f0',
+      primaryTextColor: '#171614',
       width: 1200,
       height: 630,
     });
@@ -27,8 +29,10 @@ export async function GET(
   if (kind === 'changelog') {
     return generateOGImage({
       title: 'Changelog',
-      description: 'New features, improvements, and fixes.',
+      description: 'Published Ghostcn CLI, component registry, and theme starter releases.',
       site: 'Ghostcn',
+      primaryColor: '#f6f4f0',
+      primaryTextColor: '#171614',
       width: 1200,
       height: 630,
     });
@@ -39,6 +43,8 @@ export async function GET(
       title: 'Ghostcn Documentation',
       description: 'Guides and component reference for building Ghost themes with Ghostcn.',
       site: 'Ghostcn',
+      primaryColor: '#f6f4f0',
+      primaryTextColor: '#171614',
       width: 1200,
       height: 630,
     });

@@ -16,7 +16,7 @@ Use the local Ghostcn playground to preview your own installed files.
 For production, set `NEXT_PUBLIC_SITE_URL=https://ghostcn.geekbits.dev` in the
 hosting environment before building. The sitemap, social metadata, and
 machine-readable docs use that URL. Local development defaults to `http://localhost:3000`.
-Set `NEXT_PUBLIC_REPO_URL` to enable edit-page links to the repository’s `main` branch.
+Set `NEXT_PUBLIC_DOCS_REPO_URL` (or `NEXT_PUBLIC_REPO_URL`) to enable edit-page links to the documentation repository’s `main` branch, and optionally `NEXT_PUBLIC_GITHUB_URL` for the header’s Ghostcn repository link.
 
 All documentation content lives in `content/`. Folders define sections, MDX files define pages, and Fumadocs builds the sidebar from that tree. Content is stored in Git, so edit the files and commit them with the rest of your changes.
 
@@ -86,9 +86,11 @@ The date controls newest-first ordering and month grouping on `/changelog`.
 
 Add a self-closing `<ComponentPreview name="button" title="Button" />` above
 **Install**. Keep `name` equal to the registry name and the page’s filename stem.
-The Handlebars example under **Usage** drives the live preview. **View Code**
-shows the full files from the same pinned Ghostcn registry, not the usage
-example. Update that dependency when moving the reference to a new version.
+The Handlebars example under **Usage** drives the live preview, and any `<Tab>`
+Handlebars examples under **Variants** populate the interactive variant tabs
+(alongside built-in Ghost membership state previews for membership components).
+**View Code** shows the full files from the same pinned Ghostcn registry, not the
+usage example. Update that dependency when moving the reference to a new version.
 
 `pnpm dev` and `pnpm build` generate previews automatically. After changing an
 example during development, run `pnpm previews:build` and reload the page.

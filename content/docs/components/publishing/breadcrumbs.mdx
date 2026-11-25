@@ -1,0 +1,76 @@
+---
+title: "Breadcrumbs"
+description: "Accessible breadcrumb navigation with Schema.org BreadcrumbList microdata for posts, tags, and authors."
+---
+
+<ComponentPreview name="breadcrumbs" title="Breadcrumbs" />
+
+## Install
+
+```bash
+npx ghostcn@latest add breadcrumbs --skip-existing
+```
+
+## Usage
+
+Use inside `{{#post}}`, `{{#tag}}`, or `{{#author}}`. Automatically links **Home**, the post's **primary tag** (when present), and marks the current page with `aria-current="page"` and Schema.org `BreadcrumbList` microdata.
+
+```handlebars
+{{#post}}
+    {{> "components/breadcrumbs"}}
+{{/post}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Chevron', 'Pill']}>
+<Tab value="Default">
+
+```handlebars
+{{#post}}
+    {{> "components/breadcrumbs"}}
+{{/post}}
+```
+
+</Tab>
+<Tab value="Chevron">
+
+```handlebars
+{{#post}}
+    {{> "components/breadcrumbs" variant="chevron"}}
+{{/post}}
+```
+
+</Tab>
+<Tab value="Pill">
+
+```handlebars
+{{#post}}
+    {{> "components/breadcrumbs" variant="pill"}}
+{{/post}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Separator and container treatment. Values: `default`, `chevron`, `pill`. Default: `default`. |
+| `homeLabel` | Label for the first breadcrumb link. Default: `Home`. |
+| `current` | Optional override for the current page title. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-breadcrumbs` |
+| `listClass` | `.ghcn-breadcrumbs__list` |
+| `linkClass` | `.ghcn-breadcrumbs__link` |
+| `currentClass` | `.ghcn-breadcrumbs__current` |
+
+## Installed files
+
+- `partials/components/breadcrumbs.hbs`
+- `assets/css/components/breadcrumbs.css`

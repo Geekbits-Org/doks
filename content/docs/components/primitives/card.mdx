@@ -23,6 +23,99 @@ Use `body` for escaped text, or a trusted Handlebars partial block for rich temp
 }}
 ```
 
+## Variants
+
+<Tabs items={['All', 'Default', 'Secondary', 'Outline', 'Sizes', 'With action']}>
+<Tab value="All">
+
+```handlebars
+{{> "components/card"
+    heading="Default card"
+    description="Standard bordered surface."
+    body="Thanks for reading this issue."
+}}
+{{> "components/card"
+    variant="secondary"
+    heading="Secondary card"
+    description="Muted background surface for callouts."
+    body="New essays are published every Thursday."
+}}
+{{> "components/card"
+    variant="outline"
+    heading="Outline card"
+    description="Transparent surface with border."
+    body="Browse the complete archive by topic."
+}}
+```
+
+</Tab>
+<Tab value="Default">
+
+```handlebars
+{{> "components/card"
+    heading="From the editor"
+    description="A note about this issue."
+    body="Thanks for reading."
+    footer="Updated weekly"
+}}
+```
+
+</Tab>
+<Tab value="Secondary">
+
+```handlebars
+{{> "components/card"
+    variant="secondary"
+    heading="Behind the story"
+    description="Field notes from our reporting."
+    body="Members receive the full research notes alongside each essay."
+}}
+```
+
+</Tab>
+<Tab value="Outline">
+
+```handlebars
+{{> "components/card"
+    variant="outline"
+    heading="Submission guidelines"
+    description="Pitching guest essays and letters."
+    body="Send a brief outline and two writing samples to the editorial desk."
+}}
+```
+
+</Tab>
+<Tab value="Sizes">
+
+```handlebars
+{{> "components/card"
+    size="sm"
+    heading="Small card"
+    description="Compact padding and type scale."
+}}
+{{> "components/card"
+    size="lg"
+    heading="Large card"
+    description="Generous padding and larger type scale."
+    body="Ideal for featured callouts and landing sections."
+}}
+```
+
+</Tab>
+<Tab value="With action">
+
+```handlebars
+{{#> "components/card"
+    heading="Support independent writing"
+    description="Reader memberships keep our archive open."
+}}
+    {{> "components/button" text="View plans" href="#/portal/signup" dataPortal="signup" size="sm"}}
+{{/components/card}}
+```
+
+</Tab>
+</Tabs>
+
 ## Component options
 
 | Parameter | Behavior |

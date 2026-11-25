@@ -5,6 +5,7 @@ import { lucideIconsPlugin } from 'fumadocs-core/source/plugins/lucide-icons';
 import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
 import { z } from 'zod';
 import { NavLabel } from '@/components/nav-label';
+import { siteUrl } from '@/lib/site';
 
 export const docs = defineDocs({
   dir: 'content/docs',
@@ -64,11 +65,6 @@ export const changelogSource = loader({
   baseUrl: '/changelog',
   source: changelog.toFumadocsSource(),
 });
-
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(
-  /\/$/,
-  '',
-);
 
 export const docsLlms = llms(source, {
   renderUrl: (item) => `${siteUrl}${item.url}`,

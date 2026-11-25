@@ -19,6 +19,57 @@ The default status region is appropriate for nonurgent updates. Use `urgent=true
 {{> "components/alert" heading="You are all set" description="Your theme is ready to customize."}}
 ```
 
+## Variants
+
+<Tabs items={['All', 'Default', 'Secondary', 'Outline', 'Destructive', 'Sizes']}>
+<Tab value="All">
+
+```handlebars
+{{> "components/alert" heading="You are all set" description="Your theme is ready to customize."}}
+{{> "components/alert" variant="secondary" heading="Editor's note" description="This essay was updated with archival sources."}}
+{{> "components/alert" variant="outline" heading="Series archive" description="Part two of a three-part series on independent publishing."}}
+{{> "components/alert" variant="destructive" urgent=true heading="Delivery issue" description="We could not verify the email address on your account."}}
+```
+
+</Tab>
+<Tab value="Default">
+
+```handlebars
+{{> "components/alert" heading="You are all set" description="Your theme is ready to customize."}}
+```
+
+</Tab>
+<Tab value="Secondary">
+
+```handlebars
+{{> "components/alert" variant="secondary" heading="Editor's note" description="This essay was updated with archival sources."}}
+```
+
+</Tab>
+<Tab value="Outline">
+
+```handlebars
+{{> "components/alert" variant="outline" heading="Series archive" description="Part two of a three-part series on independent publishing."}}
+```
+
+</Tab>
+<Tab value="Destructive">
+
+```handlebars
+{{> "components/alert" variant="destructive" urgent=true heading="Delivery issue" description="We could not verify the email address on your account."}}
+```
+
+</Tab>
+<Tab value="Sizes">
+
+```handlebars
+{{> "components/alert" size="sm" heading="Compact notice" description="A smaller status callout."}}
+{{> "components/alert" size="lg" heading="Featured announcement" description="A larger callout for prominent publication updates."}}
+```
+
+</Tab>
+</Tabs>
+
 ## Component options
 
 | Parameter | Behavior |

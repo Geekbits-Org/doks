@@ -19,6 +19,28 @@ Uses native member-form submission. Signed-in members don’t see another signup
 {{> "components/newsletter-form"}}
 ```
 
+## Variants
+
+<Tabs items={['Default', 'Custom copy']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/newsletter-form"}}
+```
+
+</Tab>
+<Tab value="Custom copy">
+
+```handlebars
+{{> "components/newsletter-form"
+    title="The Sunday Dispatch"
+    description="One thoughtful essay every Sunday morning. Unsubscribe anytime."
+}}
+```
+
+</Tab>
+</Tabs>
+
 ## Customize this instance
 
 <Tabs items={['Tailwind CSS', 'Vanilla CSS']}>

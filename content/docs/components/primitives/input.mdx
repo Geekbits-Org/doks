@@ -25,6 +25,98 @@ Place this field inside your own form. When supplying `hint`, provide a unique `
 }}
 ```
 
+## Variants
+
+<Tabs items={['All', 'Default', 'Filled', 'Sizes', 'Invalid', 'Disabled']}>
+<Tab value="All">
+
+```handlebars
+{{> "components/input"
+    label="Default input"
+    type="email"
+    name="email-default"
+    placeholder="you@example.com"
+    hint="Standard bordered input field."
+    hintId="all-default-hint"
+}}
+{{> "components/input"
+    variant="filled"
+    label="Filled input"
+    type="text"
+    name="name-filled"
+    placeholder="Alex Reader"
+    hint="Muted background fill."
+    hintId="all-filled-hint"
+}}
+```
+
+</Tab>
+<Tab value="Default">
+
+```handlebars
+{{> "components/input"
+    label="Email address"
+    type="email"
+    name="email"
+    placeholder="you@example.com"
+    hint="We will keep your email private."
+    hintId="contact-email-hint"
+}}
+```
+
+</Tab>
+<Tab value="Filled">
+
+```handlebars
+{{> "components/input"
+    variant="filled"
+    label="Search the archive"
+    type="search"
+    name="q"
+    placeholder="Search essays and notes..."
+}}
+```
+
+</Tab>
+<Tab value="Sizes">
+
+```handlebars
+{{> "components/input" size="sm" label="Small field" placeholder="Compact input"}}
+{{> "components/input" size="default" label="Default field" placeholder="Standard input"}}
+{{> "components/input" size="lg" label="Large field" placeholder="Prominent input"}}
+```
+
+</Tab>
+<Tab value="Invalid">
+
+```handlebars
+{{> "components/input"
+    label="Email address"
+    type="email"
+    name="email"
+    value="not-an-email"
+    invalid=true
+    required=true
+    hint="Enter a valid email address."
+    hintId="invalid-email-hint"
+}}
+```
+
+</Tab>
+<Tab value="Disabled">
+
+```handlebars
+{{> "components/input"
+    label="Publication domain"
+    type="url"
+    value="https://ghostcn.geekbits.dev"
+    disabled=true
+}}
+```
+
+</Tab>
+</Tabs>
+
 ## Component options
 
 | Parameter | Behavior |

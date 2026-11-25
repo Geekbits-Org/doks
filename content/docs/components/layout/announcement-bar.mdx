@@ -1,0 +1,106 @@
+---
+title: "Announcement Bar"
+description: "Dismissible top publication announcement bar with optional link and session persistence."
+---
+
+<ComponentPreview name="announcement-bar" title="Announcement Bar" />
+
+## Install
+
+```bash
+npx ghostcn@latest add announcement-bar --skip-existing
+```
+
+## Usage
+
+Place above `site-header` in `default.hbs`. Readers can dismiss the banner for the current browser session; change `storageKey` when publishing a new announcement so returning readers see it.
+
+```handlebars
+{{> "components/announcement-bar"
+    text="Issue 14 is live — read our spring editorial report."
+    linkText="Read issue"
+    href="/archive/"
+    storageKey="issue-14"
+}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Secondary', 'Outline', 'Non-dismissible']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/announcement-bar"
+    text="Issue 14 is live — read our spring editorial report."
+    linkText="Read issue"
+    href="/archive/"
+    storageKey="demo-default"
+}}
+```
+
+</Tab>
+<Tab value="Secondary">
+
+```handlebars
+{{> "components/announcement-bar"
+    variant="secondary"
+    text="Annual memberships are 20% off through Friday."
+    linkText="View plans"
+    href="#/portal/signup"
+    dataPortal="signup"
+    storageKey="demo-secondary"
+}}
+```
+
+</Tab>
+<Tab value="Outline">
+
+```handlebars
+{{> "components/announcement-bar"
+    variant="outline"
+    text="Submissions for the autumn print edition are now open."
+    linkText="Guidelines"
+    href="/about/"
+    storageKey="demo-outline"
+}}
+```
+
+</Tab>
+<Tab value="Non-dismissible">
+
+```handlebars
+{{> "components/announcement-bar"
+    text="Live coverage: follow updates from the conference floor."
+    hideDismiss=true
+}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Surface style. Values: `default`, `secondary`, `outline`. Default: `default`. |
+| `text` | Escaped announcement copy. |
+| `linkText` | Optional call-to-action link label. Default: `Learn more`. |
+| `href` | Optional trusted URL for the link. |
+| `dataPortal` | Optional native Ghost Portal trigger for the link. |
+| `storageKey` | Session key used for dismissal state. Default: `default`. |
+| `hideDismiss` | Boolean. Hides the dismiss button when `true`. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-announcement` |
+| `contentClass` | `.ghcn-announcement__content` |
+| `linkClass` | `.ghcn-announcement__link` |
+| `buttonClass` | `.ghcn-announcement__dismiss` |
+
+## Installed files
+
+- `partials/components/announcement-bar.hbs`
+- `assets/css/components/announcement-bar.css`
+- `assets/js/components/announcement-bar.js`

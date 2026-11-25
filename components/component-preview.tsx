@@ -5,7 +5,10 @@ import {
   CodeBlockTabsTrigger,
 } from "fumadocs-ui/components/codeblock"
 import { ServerCodeBlock } from "fumadocs-ui/components/codeblock.rsc"
-import { ComponentPreviewFrame } from "@/components/component-preview-frame"
+import {
+  ComponentPreviewFrame,
+  type PreviewVariant,
+} from "@/components/component-preview-frame"
 import componentSource from "@/lib/generated/ghostcn-component-source.json"
 
 type SourceFile = {
@@ -15,7 +18,13 @@ type SourceFile = {
   content: string
 }
 
-const sources: Record<string, SourceFile[]> = componentSource
+type ComponentSourceEntry = {
+  files: SourceFile[]
+  usage?: string
+  variants?: PreviewVariant[]
+}
+
+const sources = componentSource as Record<string, ComponentSourceEntry>
 
 function language(file: SourceFile) {
   if (file.type === "partial") return "handlebars"
@@ -31,17 +40,25 @@ export function ComponentPreview({
   name: string
   title: string
 }) {
-  const files = Object.hasOwn(sources, name) ? sources[name] : undefined
-  if (!files?.length) throw new Error(`Missing Ghostcn source files for ${name}.`)
+  const entry = Object.hasOwn(sources, name) ? sources[name] : undefined
+  if (!entry?.files?.length) {
+    throw new Error(`Missing Ghostcn source files for ${name}.`)
+  }
+  const files = entry.files
 
   const excerpt = files[0].content.trimStart().split("\n", 4)
 
   return (
     <section
       aria-label={`${title} preview and source`}
-      className="not-prose my-6 min-w-0 overflow-hidden rounded-xl border bg-fd-card"
+      className="not-prose my-6 min-w-0 overflow-hidden rounded-xl border bg-fd-card shadow-xs"
     >
-      <ComponentPreviewFrame name={name} title={title} />
+      <ComponentPreviewFrame
+        name={name}
+        title={title}
+        usage={entry.usage}
+        variants={entry.variants}
+      />
       <p className="m-0 border-t px-4 py-2 text-xs text-fd-muted-foreground">
         Sample content. Links and forms don’t connect to a live site.
       </p>
