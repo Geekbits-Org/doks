@@ -1,0 +1,109 @@
+---
+title: "Social Links"
+description: "Accessible social channel bar reading Ghost site accounts with optional Bluesky, GitHub, LinkedIn, YouTube, Instagram, email, and RSS links."
+---
+
+<ComponentPreview name="social-links" title="Social Links" />
+
+## Install
+
+```bash
+npx ghostcn@latest add social-links --skip-existing
+```
+
+## Usage
+
+Automatically reads `@site.twitter` and `@site.facebook` via Ghost's native `social_url` helper and includes your `/rss/` feed by default. Pass optional URLs for modern channels like Bluesky, GitHub, LinkedIn, YouTube, Instagram, or `email`.
+
+```handlebars
+{{> "components/social-links"
+    github="https://github.com/ghostcn"
+    bluesky="https://bsky.app/profile/ghostcn.dev"
+    email="hello@example.com"
+}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Outline', 'Ghost', 'Pill', 'Sizes']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/social-links"
+    variant="default"
+    github="https://github.com/ghostcn"
+    bluesky="https://bsky.app/profile/ghostcn.dev"
+    email="hello@example.com"
+}}
+```
+
+</Tab>
+<Tab value="Outline">
+
+```handlebars
+{{> "components/social-links"
+    variant="outline"
+    github="https://github.com/ghostcn"
+    bluesky="https://bsky.app/profile/ghostcn.dev"
+    linkedin="https://linkedin.com"
+}}
+```
+
+</Tab>
+<Tab value="Ghost">
+
+```handlebars
+{{> "components/social-links"
+    variant="ghost"
+    github="https://github.com/ghostcn"
+    youtube="https://youtube.com"
+    instagram="https://instagram.com"
+}}
+```
+
+</Tab>
+<Tab value="Pill">
+
+```handlebars
+{{> "components/social-links"
+    variant="pill"
+    github="https://github.com/ghostcn"
+    bluesky="https://bsky.app/profile/ghostcn.dev"
+    email="hello@example.com"
+}}
+```
+
+</Tab>
+<Tab value="Sizes">
+
+```handlebars
+{{> "components/social-links" size="sm" variant="outline" github="https://github.com/ghostcn"}}
+{{> "components/social-links" size="lg" variant="outline" github="https://github.com/ghostcn"}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Button presentation. Values: `default`, `outline`, `ghost`, `pill`. Default: `default`. |
+| `size` | Icon button size. Values: `sm`, `default`, `lg`. Default: `default`. |
+| `ariaLabel` | Accessible `<nav>` label. Default: `Social links`. |
+| `bluesky` / `github` / `linkedin` / `youtube` / `instagram` | Optional external profile URLs. |
+| `email` | Optional email address (rendered as a `mailto:` link). |
+| `rssUrl` | Optional RSS URL override. Default: `/rss/`. |
+| `hideRss` | Boolean. Hides the RSS icon when `true`. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-social-links` |
+| `linkClass` | `.ghcn-social-links__link` |
+
+## Installed files
+
+- `partials/components/social-links.hbs`
+- `assets/css/components/social-links.css`

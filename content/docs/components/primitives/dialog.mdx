@@ -1,0 +1,106 @@
+---
+title: "Dialog"
+description: "Accessible modal dialog built on the native HTML dialog element with backdrop blur, focus return, and Ghost Portal support."
+---
+
+<ComponentPreview name="dialog" title="Dialog" />
+
+## Install
+
+```bash
+npx ghostcn@latest add dialog --skip-existing
+```
+
+## Usage
+
+Uses the native HTML `<dialog>` element (`showModal()`) for focus trapping, Escape dismissal, and backdrop clicks. Pass `dataPortal="signup"` on the action button to link straight into Ghost Portal.
+
+```handlebars
+{{> "components/dialog"
+    triggerText="Open dialog"
+    heading="Stay in the loop"
+    description="Get weekly essays and theme updates straight to your inbox."
+    body="Press Escape or click outside to close. Powered by the native HTML dialog element."
+    actionText="Subscribe"
+    dataPortal="signup"
+}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Centered', 'Sheet']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/dialog"
+    variant="default"
+    triggerText="Open modal"
+    heading="Stay in the loop"
+    description="Get weekly essays and theme updates."
+    body="A standard left-aligned modal dialog with clean header, body, and footer actions."
+    actionText="Subscribe"
+    dataPortal="signup"
+}}
+```
+
+</Tab>
+<Tab value="Centered">
+
+```handlebars
+{{> "components/dialog"
+    variant="centered"
+    triggerText="Open centered dialog"
+    heading="Welcome to the journal"
+    description="Independent stories for curious readers."
+    body="Centered typography works well for membership welcomes and quick confirmations."
+    actionText="Explore archive"
+    actionHref="/archive/"
+}}
+```
+
+</Tab>
+<Tab value="Sheet">
+
+```handlebars
+{{> "components/dialog"
+    variant="sheet"
+    triggerText="Open sheet"
+    heading="Reading preferences"
+    description="Customize how stories appear."
+    body="Slide-up bottom sheet presentation ideal for mobile drawers and compact menus."
+    actionText="Done"
+    actionHref="/"
+}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Dialog layout. Values: `default`, `centered`, `sheet`. Default: `default`. |
+| `triggerText` | Text for the button that opens the dialog. Default: `Open dialog`. |
+| `heading` | Modal title. |
+| `description` | Optional muted subtitle below the title. |
+| `body` | Escaped text body when not invoked as a partial block. |
+| `actionText` | Optional primary footer action label. |
+| `actionHref` | Optional URL for the primary footer action. |
+| `dataPortal` | Optional Ghost Portal route (e.g. `signup`, `signin`, `account`). |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-dialog` |
+| `triggerClass` | `.ghcn-dialog__trigger` |
+| `surfaceClass` | `.ghcn-dialog__surface` |
+| `titleClass` | `.ghcn-dialog__title` |
+| `contentClass` | `.ghcn-dialog__body` |
+
+## Installed files
+
+- `partials/components/dialog.hbs`
+- `assets/css/components/dialog.css`
+- `assets/js/components/dialog.js`

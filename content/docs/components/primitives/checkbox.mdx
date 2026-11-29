@@ -1,0 +1,108 @@
+---
+title: "Checkbox"
+description: "Accessible styled checkbox with custom checkmark indicator, optional description, and selectable card mode."
+---
+
+<ComponentPreview name="checkbox" title="Checkbox" />
+
+## Install
+
+```bash
+npx ghostcn@latest add checkbox --skip-existing
+```
+
+## Usage
+
+Clean native `<input type="checkbox">` paired with an inline SVG check indicator. Use the `card` variant for newsletter preferences or consent toggles where a larger clickable target feels right.
+
+```handlebars
+{{> "components/checkbox"
+    label="Send weekly editorial digest"
+    description="One curated summary every Sunday morning. Unsubscribe anytime."
+    name="digest"
+    checked=true
+}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Card', 'Disabled', 'Sizes']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/checkbox"
+    variant="default"
+    label="Send weekly editorial digest"
+    description="One curated summary every Sunday morning. Unsubscribe anytime."
+    name="digest"
+    checked=true
+}}
+```
+
+</Tab>
+<Tab value="Card">
+
+```handlebars
+{{> "components/checkbox"
+    variant="card"
+    label="Members-only audio editions"
+    description="Receive narrated versions of long-form essays in your podcast feed."
+    name="audio"
+    checked=true
+}}
+{{> "components/checkbox"
+    variant="card"
+    label="Community discussion digests"
+    description="Highlights from reader replies once a week."
+    name="community"
+}}
+```
+
+</Tab>
+<Tab value="Disabled">
+
+```handlebars
+{{> "components/checkbox"
+    label="Account security notifications"
+    description="Required for sign-in links and billing receipts."
+    name="security"
+    checked=true
+    disabled=true
+}}
+```
+
+</Tab>
+<Tab value="Sizes">
+
+```handlebars
+{{> "components/checkbox" size="sm" label="Compact checkbox" name="sm-cb" checked=true}}
+{{> "components/checkbox" size="lg" label="Large checkbox" name="lg-cb" checked=true}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Presentation. Values: `default`, `card`. Default: `default`. |
+| `size` | Control scale. Values: `sm`, `default`, `lg`. Default: `default`. |
+| `label` | Primary checkbox label text. |
+| `description` | Optional muted helper line beneath the label. |
+| `name` / `value` | Native input `name` and `value` attributes. |
+| `checked` / `required` / `disabled` | Boolean input states. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-ui-checkbox` |
+| `inputClass` | `.ghcn-ui-checkbox__input` |
+| `labelClass` | `.ghcn-ui-checkbox__label` |
+| `descriptionClass` | `.ghcn-ui-checkbox__description` |
+
+## Installed files
+
+- `partials/components/checkbox.hbs`
+- `assets/css/components/checkbox.css`

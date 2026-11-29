@@ -1,0 +1,92 @@
+---
+title: "Subscribe Bar"
+description: "Compact single-row native Ghost members email capture bar for headers, heroes, and footers."
+---
+
+<ComponentPreview name="subscribe-bar" title="Subscribe Bar" />
+
+## Install
+
+```bash
+npx ghostcn@latest add subscribe-bar --skip-existing
+```
+
+## Usage
+
+A slim inline alternative to `newsletter-form`. Uses Ghost's native `data-members-form="subscribe"` with built-in loading, success, and error states, hides automatically for signed-in members or disabled/invite-only sites, and falls back to Ghost Portal when a signup checkbox is required.
+
+```handlebars
+{{> "components/subscribe-bar"
+    placeholder="you@example.com"
+    buttonText="Subscribe"
+}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Outline', 'Filled', 'Sizes']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/subscribe-bar"
+    variant="default"
+    placeholder="you@example.com"
+    buttonText="Subscribe"
+}}
+```
+
+</Tab>
+<Tab value="Outline">
+
+```handlebars
+{{> "components/subscribe-bar"
+    variant="outline"
+    placeholder="Enter your email"
+    buttonText="Join free"
+}}
+```
+
+</Tab>
+<Tab value="Filled">
+
+```handlebars
+{{> "components/subscribe-bar"
+    variant="filled"
+    placeholder="you@example.com"
+    buttonText="Subscribe"
+}}
+```
+
+</Tab>
+<Tab value="Sizes">
+
+```handlebars
+{{> "components/subscribe-bar" size="sm" placeholder="Compact bar..." buttonText="Join"}}
+{{> "components/subscribe-bar" size="lg" placeholder="Large hero subscribe bar..." buttonText="Get updates"}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Surface style. Values: `default`, `outline`, `filled`. Default: `default`. |
+| `size` | Control height scale. Values: `sm`, `default`, `lg`. Default: `default`. |
+| `placeholder` | Email input placeholder. Default: `you@example.com`. |
+| `buttonText` | Submit button label. Default: `Subscribe`. |
+| `ariaLabel` | Accessible input label. Default: `Email address`. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-subscribe-bar` |
+| `inputClass` | `.ghcn-subscribe-bar__input` |
+| `buttonClass` | `.ghcn-subscribe-bar__button` |
+
+## Installed files
+
+- `partials/components/subscribe-bar.hbs`
+- `assets/css/components/subscribe-bar.css`

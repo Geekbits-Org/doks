@@ -1,0 +1,86 @@
+---
+title: "Author Stack"
+description: "Multi-author overlapping avatar stack with linked bylines, publication date, and reading time."
+---
+
+<ComponentPreview name="author-stack" title="Author Stack" />
+
+## Install
+
+```bash
+npx ghostcn@latest add author-stack --skip-existing
+```
+
+## Usage
+
+Render co-authored Ghost posts cleanly inside `{{#post}}` or post loops. Iterates Ghost's native `authors` list with overlapping circular avatars (falling back to crisp initials when no profile photo is set), linked author names, and reading time.
+
+```handlebars
+{{#post}}
+{{> "components/author-stack"}}
+{{/post}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Compact', 'Without Meta', 'Sizes']}>
+<Tab value="Default">
+
+```handlebars
+{{#post}}
+{{> "components/author-stack" variant="default"}}
+{{/post}}
+```
+
+</Tab>
+<Tab value="Compact">
+
+```handlebars
+{{#post}}
+{{> "components/author-stack" variant="compact"}}
+{{/post}}
+```
+
+</Tab>
+<Tab value="Without Meta">
+
+```handlebars
+{{#post}}
+{{> "components/author-stack" hideMeta=true}}
+{{/post}}
+```
+
+</Tab>
+<Tab value="Sizes">
+
+```handlebars
+{{#post}}
+{{> "components/author-stack" size="sm"}}
+{{> "components/author-stack" size="lg"}}
+{{/post}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Layout density. Values: `default`, `compact`. Default: `default`. |
+| `size` | Avatar and text scale. Values: `sm`, `default`, `lg`. Default: `default`. |
+| `hideMeta` | Boolean. Hides the published date and reading time line when `true`. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-author-stack` |
+| `avatarClass` | `.ghcn-author-stack__avatar` |
+| `namesClass` | `.ghcn-author-stack__names` |
+| `metaClass` | `.ghcn-author-stack__meta` |
+
+## Installed files
+
+- `partials/components/author-stack.hbs`
+- `assets/css/components/author-stack.css`

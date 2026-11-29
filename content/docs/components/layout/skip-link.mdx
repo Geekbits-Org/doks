@@ -1,0 +1,73 @@
+---
+title: "Skip Link"
+description: "WCAG keyboard-accessible Skip to content link hidden visually until focused via Tab."
+---
+
+<ComponentPreview name="skip-link" title="Skip Link" />
+
+## Install
+
+```bash
+npx ghostcn@latest add skip-link --skip-existing
+```
+
+## Usage
+
+Place as the very first element inside `<body>` in `default.hbs`, pointing to your `<main id="main-content">` landmark. It stays off-screen until a keyboard user presses `Tab`, then slides smoothly into view with a high-contrast focus ring. Set `alwaysVisible=true` only when previewing its visual style.
+
+```handlebars
+{{> "components/skip-link"
+    href="#main-content"
+    label="Skip to main content"
+    alwaysVisible=true
+}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Pill']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/skip-link"
+    variant="default"
+    href="#main-content"
+    label="Skip to main content"
+    alwaysVisible=true
+}}
+```
+
+</Tab>
+<Tab value="Pill">
+
+```handlebars
+{{> "components/skip-link"
+    variant="pill"
+    href="#main-content"
+    label="Skip to main content"
+    alwaysVisible=true
+}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Button shape. Values: `default`, `pill`. Default: `default`. |
+| `href` | Target landmark anchor id. Default: `#main-content`. |
+| `label` | Link text. Default: `Skip to main content`. |
+| `alwaysVisible` | Boolean. Renders inline without hiding off-screen (helpful for previews). |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-skip-link` |
+
+## Installed files
+
+- `partials/components/skip-link.hbs`
+- `assets/css/components/skip-link.css`

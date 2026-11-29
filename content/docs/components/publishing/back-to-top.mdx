@@ -1,0 +1,78 @@
+---
+title: "Back to Top"
+description: "Scroll-aware floating return-to-top button with smooth scroll, reduced-motion respect, and zero inline styles."
+---
+
+<ComponentPreview name="back-to-top" title="Back to Top" />
+
+## Install
+
+```bash
+npx ghostcn@latest add back-to-top --skip-existing
+```
+
+## Usage
+
+Include once in `default.hbs` or `post.hbs`. The button stays hidden at the top of the page and fades cleanly into view once the reader scrolls past `threshold` pixels (`360` by default). Set `alwaysVisible=true` when embedding it inline inside a footer.
+
+```handlebars
+{{> "components/back-to-top" label="Back to top" alwaysVisible=true}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Outline', 'Pill', 'Sizes']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/back-to-top" variant="default" alwaysVisible=true}}
+```
+
+</Tab>
+<Tab value="Outline">
+
+```handlebars
+{{> "components/back-to-top" variant="outline" alwaysVisible=true}}
+```
+
+</Tab>
+<Tab value="Pill">
+
+```handlebars
+{{> "components/back-to-top" variant="pill" label="Back to top" showLabel=true alwaysVisible=true}}
+```
+
+</Tab>
+<Tab value="Sizes">
+
+```handlebars
+{{> "components/back-to-top" size="sm" alwaysVisible=true}}
+{{> "components/back-to-top" size="default" alwaysVisible=true}}
+{{> "components/back-to-top" size="lg" alwaysVisible=true}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Button presentation. Values: `default`, `outline`, `pill`. Default: `default`. |
+| `size` | Control scale. Values: `sm`, `default`, `lg`. Default: `default`. |
+| `label` | Accessible label (and visible label when `showLabel=true`). Default: `Back to top`. |
+| `showLabel` | Boolean. Displays the text label beside the upward arrow icon. |
+| `threshold` | Vertical scroll offset in pixels before the floating button appears. Default: `360`. |
+| `alwaysVisible` | Boolean. Keeps the button visible inline without scroll gating. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-back-to-top` |
+
+## Installed files
+
+- `partials/components/back-to-top.hbs`
+- `assets/css/components/back-to-top.css`
+- `assets/js/components/back-to-top.js`

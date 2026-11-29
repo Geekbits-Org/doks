@@ -1,0 +1,100 @@
+---
+title: "Post List"
+description: "Scannable editorial feed of Ghost posts with default, compact, bordered, and minimal list layouts."
+---
+
+<ComponentPreview name="post-list" title="Post List" />
+
+## Install
+
+```bash
+npx ghostcn@latest add post-list --skip-existing
+```
+
+## Usage
+
+An editorial alternative to card grids for essay archives, changelogs, and digest-style homepages. Renders the current Ghost `posts` collection with dates, reading time, primary tags, and optional thumbnails.
+
+```handlebars
+{{> "components/post-list" heading="Recent dispatches"}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'With Thumbnails', 'Compact', 'Bordered', 'Minimal']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/post-list"
+    variant="default"
+    heading="Recent dispatches"
+}}
+```
+
+</Tab>
+<Tab value="With Thumbnails">
+
+```handlebars
+{{> "components/post-list"
+    variant="default"
+    heading="Latest stories"
+    showImage=true
+}}
+```
+
+</Tab>
+<Tab value="Compact">
+
+```handlebars
+{{> "components/post-list"
+    variant="compact"
+    heading="Archive index"
+}}
+```
+
+</Tab>
+<Tab value="Bordered">
+
+```handlebars
+{{> "components/post-list"
+    variant="bordered"
+    heading="Selected essays"
+    showImage=true
+}}
+```
+
+</Tab>
+<Tab value="Minimal">
+
+```handlebars
+{{> "components/post-list"
+    variant="minimal"
+    heading="Reading notes"
+}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Row layout style. Values: `default`, `compact`, `bordered`, `minimal`. Default: `default`. |
+| `heading` | Optional section heading above the feed. |
+| `showImage` | Boolean. Displays a crisp 16:10 thumbnail when `feature_image` is available. |
+| `emptyText` | Optional fallback message when `posts` is empty; renders nothing if omitted. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-post-list` |
+| `titleClass` | `.ghcn-post-list__heading` |
+| `itemClass` | `.ghcn-post-list__item` |
+| `postTitleClass` | `.ghcn-post-list__title` |
+
+## Installed files
+
+- `partials/components/post-list.hbs`
+- `assets/css/components/post-list.css`

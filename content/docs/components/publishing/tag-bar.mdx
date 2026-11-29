@@ -1,0 +1,76 @@
+---
+title: "Tag Bar"
+description: "Horizontal snap-scrolling topic bar populated from public Ghost tags for quick category browsing."
+---
+
+<ComponentPreview name="tag-bar" title="Tag Bar" />
+
+## Install
+
+```bash
+npx ghostcn@latest add tag-bar --skip-existing
+```
+
+## Usage
+
+Place directly above your homepage or archive feed so readers can jump between public Ghost topics in one tap. Automatically hides internal tags (`visibility="public"`) and scrolls smoothly on mobile.
+
+```handlebars
+{{> "components/tag-bar" allLabel="All stories" showCounts=true}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Outline', 'Underline', 'Without Counts']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/tag-bar" variant="default" allLabel="All stories" showCounts=true}}
+```
+
+</Tab>
+<Tab value="Outline">
+
+```handlebars
+{{> "components/tag-bar" variant="outline" allLabel="All stories" showCounts=true}}
+```
+
+</Tab>
+<Tab value="Underline">
+
+```handlebars
+{{> "components/tag-bar" variant="underline" allLabel="All stories" showCounts=true}}
+```
+
+</Tab>
+<Tab value="Without Counts">
+
+```handlebars
+{{> "components/tag-bar" variant="default" allLabel="Everything"}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Bar style. Values: `default`, `outline`, `underline`. Default: `default`. |
+| `allLabel` | Label for the leading "All stories" link. Default: `All stories`. |
+| `hideAll` | Boolean. Omits the leading "All stories" link when `true`. |
+| `showCounts` | Boolean. Displays post counts next to each topic pill when `true`. |
+| `ariaLabel` | Accessible `<nav>` label. Default: `Browse topics`. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-tag-bar` |
+| `listClass` | `.ghcn-tag-bar__list` |
+| `linkClass` | `.ghcn-tag-bar__link` |
+
+## Installed files
+
+- `partials/components/tag-bar.hbs`
+- `assets/css/components/tag-bar.css`

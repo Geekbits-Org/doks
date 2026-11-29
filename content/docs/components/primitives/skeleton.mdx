@@ -1,0 +1,71 @@
+---
+title: "Skeleton"
+description: "Accessible shimmer loading placeholder presets (card, post, avatar, text) with reduced-motion support."
+---
+
+<ComponentPreview name="skeleton" title="Skeleton" />
+
+## Install
+
+```bash
+npx ghostcn@latest add skeleton --skip-existing
+```
+
+## Usage
+
+Display calm loading placeholders for dynamic Ghost Content API fetches, client-side tag filters, or infinite scroll loaders. Respects `prefers-reduced-motion` and exposes `role="status"` + `aria-busy="true"`.
+
+```handlebars
+{{> "components/skeleton" variant="card" label="Loading story card"}}
+```
+
+## Variants
+
+<Tabs items={['Card', 'Post Row', 'Avatar', 'Text']}>
+<Tab value="Card">
+
+```handlebars
+{{> "components/skeleton" variant="card"}}
+```
+
+</Tab>
+<Tab value="Post Row">
+
+```handlebars
+{{> "components/skeleton" variant="post"}}
+```
+
+</Tab>
+<Tab value="Avatar">
+
+```handlebars
+{{> "components/skeleton" variant="avatar"}}
+```
+
+</Tab>
+<Tab value="Text">
+
+```handlebars
+{{> "components/skeleton" variant="text"}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Placeholder preset. Values: `card`, `post`, `avatar`, `text`. Default: `card`. |
+| `label` | Accessible status text. Default: `Loading content`. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-skeleton` |
+
+## Installed files
+
+- `partials/components/skeleton.hbs`
+- `assets/css/components/skeleton.css`

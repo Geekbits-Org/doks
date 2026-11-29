@@ -1,0 +1,67 @@
+---
+title: "Reader Controls"
+description: "Compact reading comfort toolbar letting readers adjust article font size and serif/sans typeface with localStorage persistence."
+---
+
+<ComponentPreview name="reader-controls" title="Reader Controls" />
+
+## Install
+
+```bash
+npx ghostcn@latest add reader-controls --skip-existing
+```
+
+## Usage
+
+Include in `post.hbs` above your article body (`.ghcn-article-content`). Readers can step text size (`A-`, `A`, `A+`) and switch between Sans and Serif typography; choices persist in `localStorage` via CSP-safe `data-*` attributes. Try clicking the buttons in the preview above.
+
+```handlebars
+{{> "components/reader-controls"}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Outline', 'Compact']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/reader-controls" variant="default"}}
+```
+
+</Tab>
+<Tab value="Outline">
+
+```handlebars
+{{> "components/reader-controls" variant="outline"}}
+```
+
+</Tab>
+<Tab value="Compact">
+
+```handlebars
+{{> "components/reader-controls" variant="compact"}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Toolbar framing. Values: `default`, `outline`, `compact`. Default: `default`. |
+| `contentSelector` | CSS selector of the article content element to style. Default: `.ghcn-article-content`. |
+| `ariaLabel` | Accessible toolbar label. Default: `Reading display preferences`. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-reader-controls` |
+| `buttonClass` | `.ghcn-reader-controls__btn` |
+
+## Installed files
+
+- `partials/components/reader-controls.hbs`
+- `assets/css/components/reader-controls.css`
+- `assets/js/components/reader-controls.js`

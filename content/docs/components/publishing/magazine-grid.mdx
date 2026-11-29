@@ -1,0 +1,86 @@
+---
+title: "Magazine Grid"
+description: "Editorial newsroom grid pairing a large featured lead story with a stacked right-hand dispatch rail."
+---
+
+<ComponentPreview name="magazine-grid" title="Magazine Grid" />
+
+## Install
+
+```bash
+npx ghostcn@latest add magazine-grid --skip-existing
+```
+
+## Usage
+
+Create an editorial magazine homepage using your existing `posts` loop or a Ghost `{{#get "posts"}}` block. Highlights the first story with a large 16:10 cover and stacks the next stories cleanly beside it with subtle thumbnails.
+
+```handlebars
+{{> "components/magazine-grid"
+    heading="Top stories"
+    actionText="View archive"
+    actionHref="/archive/"
+}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Reversed', 'Compact']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/magazine-grid"
+    variant="default"
+    heading="Top stories"
+    actionText="View archive"
+    actionHref="/archive/"
+}}
+```
+
+</Tab>
+<Tab value="Reversed">
+
+```handlebars
+{{> "components/magazine-grid"
+    variant="reversed"
+    heading="Editor's picks"
+    actionText="All stories"
+    actionHref="/archive/"
+}}
+```
+
+</Tab>
+<Tab value="Compact">
+
+```handlebars
+{{> "components/magazine-grid"
+    variant="compact"
+    heading="Latest dispatches"
+}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Layout mode. Values: `default`, `reversed`, `compact`. Default: `default`. |
+| `heading` | Optional section heading above the grid. |
+| `actionText` | Optional right-hand header link text. Default: `View all`. |
+| `actionHref` | Optional URL for the header link. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-magazine` |
+| `titleClass` | `.ghcn-magazine__heading` |
+| `gridClass` | `.ghcn-magazine__grid` |
+| `itemClass` | `.ghcn-magazine__item` |
+
+## Installed files
+
+- `partials/components/magazine-grid.hbs`
+- `assets/css/components/magazine-grid.css`

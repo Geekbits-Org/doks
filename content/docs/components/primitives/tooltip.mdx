@@ -1,0 +1,92 @@
+---
+title: "Tooltip"
+description: "Pure CSS hover and keyboard-focus tooltip for metadata hints, icons, and badges."
+---
+
+<ComponentPreview name="tooltip" title="Tooltip" />
+
+## Install
+
+```bash
+npx ghostcn@latest add tooltip --skip-existing
+```
+
+## Usage
+
+Zero-JS CSS tooltip triggered on both mouse hover and keyboard `:focus-within`. Pass `label` for quick text triggers or invoke it as a partial block (`{{#> "components/tooltip"}}`) to wrap an icon or custom badge. Hover or focus the button in the preview above.
+
+```handlebars
+{{> "components/tooltip"
+    label="Hover or focus me"
+    content="Pure CSS tooltip — accessible via keyboard focus and hover."
+}}
+```
+
+## Variants
+
+<Tabs items={['Top', 'Bottom', 'Light Surface', 'Left & Right']}>
+<Tab value="Top">
+
+```handlebars
+{{> "components/tooltip"
+    placement="top"
+    label="Top tooltip"
+    content="Appears cleanly above the trigger."
+}}
+```
+
+</Tab>
+<Tab value="Bottom">
+
+```handlebars
+{{> "components/tooltip"
+    placement="bottom"
+    label="Bottom tooltip"
+    content="Ideal inside sticky site headers."
+}}
+```
+
+</Tab>
+<Tab value="Light Surface">
+
+```handlebars
+{{> "components/tooltip"
+    variant="light"
+    placement="top"
+    label="Light surface"
+    content="Subtle bordered popover surface using your active palette."
+}}
+```
+
+</Tab>
+<Tab value="Left & Right">
+
+```handlebars
+{{> "components/tooltip" placement="left" label="Left" content="Anchored to the left side."}}
+{{> "components/tooltip" placement="right" label="Right" content="Anchored to the right side."}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `placement` | Bubble position. Values: `top`, `bottom`, `left`, `right`. Default: `top`. |
+| `variant` | Surface contrast. Values: `default` (inverted), `light` (popover card). Default: `default`. |
+| `label` | Trigger button text when not invoked as a partial block. |
+| `content` | Tooltip hint text. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-ui-tooltip` |
+| `triggerClass` | `.ghcn-ui-tooltip__trigger` |
+| `bubbleClass` | `.ghcn-ui-tooltip__bubble` |
+
+## Installed files
+
+- `partials/components/tooltip.hbs`
+- `assets/css/components/tooltip.css`

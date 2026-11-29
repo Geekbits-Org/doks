@@ -1,0 +1,99 @@
+---
+title: "Radio Group"
+description: "Accessible native radio button group with default and selectable card styles."
+---
+
+<ComponentPreview name="radio-group" title="Radio Group" />
+
+## Install
+
+```bash
+npx ghostcn@latest add radio-group --skip-existing
+```
+
+## Usage
+
+Semantic `<fieldset>` and `<legend>` wrapping native radio inputs for full keyboard arrow support. Pairs cleanly with `checkbox`, `switch`, `select`, `input`, and `textarea`.
+
+```handlebars
+{{> "components/radio-group"
+    legend="Email cadence"
+    name="cadence"
+    option1="Every new post"
+    option1Desc="Delivered immediately when published."
+    option2="Weekly Sunday digest"
+    option2Desc="A calm single summary once a week."
+    option3="Monthly highlights"
+    option3Desc="Only our flagship long-form essays."
+}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Card', 'Sizes']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/radio-group"
+    variant="default"
+    legend="Email cadence"
+    name="cadence-default"
+    option1="Every new post"
+    option1Desc="Delivered immediately when published."
+    option2="Weekly Sunday digest"
+    option2Desc="A calm single summary once a week."
+    option3="Monthly highlights"
+    option3Desc="Only our flagship long-form essays."
+}}
+```
+
+</Tab>
+<Tab value="Card">
+
+```handlebars
+{{> "components/radio-group"
+    variant="card"
+    legend="Choose billing interval"
+    name="cadence-card"
+    option1="Monthly — $5/month"
+    option1Desc="Flexible month-to-month support."
+    option2="Yearly — $50/year (save 17%)"
+    option2Desc="Two months free with annual billing."
+}}
+```
+
+</Tab>
+<Tab value="Sizes">
+
+```handlebars
+{{> "components/radio-group" size="sm" legend="Compact" name="rg-sm" option1="Option A" option2="Option B"}}
+{{> "components/radio-group" size="lg" legend="Large" name="rg-lg" option1="Option A" option2="Option B"}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Presentation. Values: `default`, `card`. Default: `default`. |
+| `size` | Control scale. Values: `sm`, `default`, `lg`. Default: `default`. |
+| `legend` | Visible `<legend>` label. Default: `Delivery frequency`. |
+| `name` | Shared radio `name` attribute. Default: `ghcn-radio`. |
+| `option1` / `option1Desc` / `option1Value` | First radio option (checked initially). |
+| `option2` / `option2Desc` / `option2Value` | Second radio option. |
+| `option3` / `option3Desc` / `option3Value` | Optional third radio option. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-ui-radio` |
+| `legendClass` | `.ghcn-ui-radio__legend` |
+| `optionClass` | `.ghcn-ui-radio__option` |
+
+## Installed files
+
+- `partials/components/radio-group.hbs`
+- `assets/css/components/radio-group.css`

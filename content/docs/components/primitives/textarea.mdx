@@ -1,0 +1,109 @@
+---
+title: "Textarea"
+description: "Accessible multi-line form input with label, helper hint, invalid state, and default/filled styles."
+---
+
+<ComponentPreview name="textarea" title="Textarea" />
+
+## Install
+
+```bash
+npx ghostcn@latest add textarea --skip-existing
+```
+
+## Usage
+
+Use for contact forms, reader feedback, or story pitches. Pairs cleanly with `input`, `select`, and `checkbox` using identical design tokens and focus rings.
+
+```handlebars
+{{> "components/textarea"
+    label="Your message"
+    name="message"
+    placeholder="Share feedback or pitch a story..."
+    hint="We read every note from subscribers."
+    hintId="demo-message-hint"
+}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Filled', 'Invalid', 'Sizes']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/textarea"
+    variant="default"
+    label="Your message"
+    name="message"
+    placeholder="Share feedback or pitch a story..."
+    hint="We read every note from subscribers."
+    hintId="ta-default-hint"
+}}
+```
+
+</Tab>
+<Tab value="Filled">
+
+```handlebars
+{{> "components/textarea"
+    variant="filled"
+    label="Reader note"
+    name="note"
+    placeholder="Add a brief note..."
+    hint="Soft secondary surface that brightens on focus."
+    hintId="ta-filled-hint"
+}}
+```
+
+</Tab>
+<Tab value="Invalid">
+
+```handlebars
+{{> "components/textarea"
+    label="Story pitch"
+    name="pitch"
+    required=true
+    invalid=true
+    placeholder="Tell us about your essay idea..."
+    hint="Please include at least a short summary before submitting."
+    hintId="ta-invalid-hint"
+}}
+```
+
+</Tab>
+<Tab value="Sizes">
+
+```handlebars
+{{> "components/textarea" size="sm" label="Compact" name="sm-note" placeholder="Compact size" rows="2"}}
+{{> "components/textarea" size="lg" label="Large" name="lg-note" placeholder="Spacious writing area" rows="4"}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Surface style. Values: `default`, `filled`. Default: `default`. |
+| `size` | Text and padding scale. Values: `sm`, `default`, `lg`. Default: `default`. |
+| `label` | Visible field label. |
+| `name` / `id` | Form field name and optional element id. |
+| `rows` | Visible textarea rows. Default: `4`. |
+| `value` / `placeholder` | Optional initial value and placeholder text. |
+| `hint` / `hintId` | Helper or validation text and its `aria-describedby` id. |
+| `invalid` / `required` / `disabled` | Boolean form states. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-ui-textarea` |
+| `labelClass` | `.ghcn-ui-textarea__label` |
+| `inputClass` | `.ghcn-ui-textarea__control` |
+| `descriptionClass` | `.ghcn-ui-textarea__hint` |
+
+## Installed files
+
+- `partials/components/textarea.hbs`
+- `assets/css/components/textarea.css`

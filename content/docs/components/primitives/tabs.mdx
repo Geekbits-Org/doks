@@ -1,0 +1,103 @@
+---
+title: "Tabs"
+description: "Accessible WAI-ARIA tabbed content switcher with underline, pill, and boxed styles and keyboard arrow navigation."
+---
+
+<ComponentPreview name="tabs" title="Tabs" />
+
+## Install
+
+```bash
+npx ghostcn@latest add tabs --skip-existing
+```
+
+## Usage
+
+Organize related sections, membership explanations, or code examples into a clean keyboard-accessible tab group. Supports Left/Right arrow keys, Home, and End navigation with zero dependencies.
+
+```handlebars
+{{> "components/tabs"
+    ariaLabel="Theme overview"
+    tab1Label="Overview"
+    tab1Body="Add Ghost-native Handlebars partials straight to your theme with zero runtime lock-in."
+    tab2Label="Styling"
+    tab2Body="Override tokens in ghostcn.css or pass call-site classes via class and slot parameters."
+    tab3Label="Members"
+    tab3Body="Native Portal links and data-members-form states work out of the box."
+}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Pills', 'Boxed']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/tabs"
+    variant="default"
+    tab1Label="Overview"
+    tab1Body="Add Ghost-native Handlebars partials straight to your theme with zero runtime lock-in."
+    tab2Label="Styling"
+    tab2Body="Override tokens in ghostcn.css or pass call-site classes via class and slot parameters."
+    tab3Label="Members"
+    tab3Body="Native Portal links and data-members-form states work out of the box."
+}}
+```
+
+</Tab>
+<Tab value="Pills">
+
+```handlebars
+{{> "components/tabs"
+    variant="pills"
+    tab1Label="Overview"
+    tab1Body="Clean pill triggers suited for feature highlights and publication guides."
+    tab2Label="Styling"
+    tab2Body="Adapts automatically to your active palette, accent color, and border radius."
+    tab3Label="Members"
+    tab3Body="Supports keyboard navigation with Left, Right, Home, and End keys."
+}}
+```
+
+</Tab>
+<Tab value="Boxed">
+
+```handlebars
+{{> "components/tabs"
+    variant="boxed"
+    tab1Label="Overview"
+    tab1Body="Segmented control styling inside a compact muted rail."
+    tab2Label="Styling"
+    tab2Body="Each tab panel toggles via the native hidden attribute — CSP-safe with no inline styles."
+    tab3Label="Members"
+    tab3Body="Pass up to three tabs directly or customize the copied partial for more."
+}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Tab strip presentation. Values: `default`, `pills`, `boxed`. Default: `default`. |
+| `ariaLabel` | Accessible label for the tablist. Default: `Tabs`. |
+| `tab1Label` / `tab1Body` | Label and content for the first tab. |
+| `tab2Label` / `tab2Body` | Optional second tab label and content. |
+| `tab3Label` / `tab3Body` | Optional third tab label and content. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-tabs` |
+| `listClass` | `.ghcn-tabs__list` |
+| `triggerClass` | `.ghcn-tabs__trigger` |
+| `panelClass` | `.ghcn-tabs__panel` |
+
+## Installed files
+
+- `partials/components/tabs.hbs`
+- `assets/css/components/tabs.css`
+- `assets/js/components/tabs.js`

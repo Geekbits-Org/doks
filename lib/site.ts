@@ -13,4 +13,4 @@ export const docsRepoUrl = (
   ''
 ).replace(/\/$/, '');
 
-export const GHOSTCN_VERSION = '1.6.0';
+export const GHOSTCN_VERSION = '1.7.0';

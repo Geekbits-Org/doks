@@ -1,0 +1,92 @@
+---
+title: "Series Nav"
+description: "Numbered multi-part series box grouping chronological Ghost posts under a shared tag and highlighting the active installment."
+---
+
+<ComponentPreview name="series-nav" title="Series Nav" />
+
+## Install
+
+```bash
+npx ghostcn@latest add series-nav --skip-existing
+```
+
+## Usage
+
+Drop inside `{{#post}}` for multi-part essays, serialized newsletters, or tutorial guides. Queries Ghost posts sharing `seriesSlug` (or the current post's `primary_tag.slug`) ordered chronologically (`published_at asc`) and highlights the active post automatically.
+
+```handlebars
+{{#post}}
+{{> "components/series-nav"
+    eyebrow="Series"
+    heading="Building an Independent Publication"
+}}
+{{/post}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Outline', 'Compact']}>
+<Tab value="Default">
+
+```handlebars
+{{#post}}
+{{> "components/series-nav"
+    variant="default"
+    eyebrow="Series"
+    heading="Building an Independent Publication"
+}}
+{{/post}}
+```
+
+</Tab>
+<Tab value="Outline">
+
+```handlebars
+{{#post}}
+{{> "components/series-nav"
+    variant="outline"
+    eyebrow="3-Part Guide"
+    heading="Building an Independent Publication"
+}}
+{{/post}}
+```
+
+</Tab>
+<Tab value="Compact">
+
+```handlebars
+{{#post}}
+{{> "components/series-nav"
+    variant="compact"
+    eyebrow="Series"
+    heading="Building an Independent Publication"
+}}
+{{/post}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Box presentation. Values: `default`, `outline`, `compact`. Default: `default`. |
+| `seriesSlug` | Optional Ghost tag slug to query. Falls back to `primary_tag.slug`. |
+| `eyebrow` | Small uppercase label above the title. Default: `Series`. |
+| `heading` | Optional series title override. Falls back to `primary_tag.name`. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-series-nav` |
+| `titleClass` | `.ghcn-series-nav__title` |
+| `listClass` | `.ghcn-series-nav__list` |
+| `linkClass` | `.ghcn-series-nav__link` |
+
+## Installed files
+
+- `partials/components/series-nav.hbs`
+- `assets/css/components/series-nav.css`

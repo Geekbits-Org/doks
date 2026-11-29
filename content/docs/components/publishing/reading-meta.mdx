@@ -1,0 +1,73 @@
+---
+title: "Reading Meta"
+description: "Compact article byline strip combining author avatar, publication date, reading time, primary tag, and Ghost comment count."
+---
+
+<ComponentPreview name="reading-meta" title="Reading Meta" />
+
+## Install
+
+```bash
+npx ghostcn@latest add reading-meta --skip-existing
+```
+
+## Usage
+
+Place directly beneath a post title inside `{{#post}}`. Pulls native Ghost `primary_author`, `date`, `reading_time`, `primary_tag`, and optional `comment_count` (when Ghost native comments are enabled on the site and post).
+
+```handlebars
+{{#post}}
+{{> "components/reading-meta"}}
+{{/post}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Compact', 'Pill']}>
+<Tab value="Default">
+
+```handlebars
+{{#post}}
+{{> "components/reading-meta" variant="default"}}
+{{/post}}
+```
+
+</Tab>
+<Tab value="Compact">
+
+```handlebars
+{{#post}}
+{{> "components/reading-meta" variant="compact"}}
+{{/post}}
+```
+
+</Tab>
+<Tab value="Pill">
+
+```handlebars
+{{#post}}
+{{> "components/reading-meta" variant="pill"}}
+{{/post}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Presentation style. Values: `default`, `compact`, `pill`. Default: `default`. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-reading-meta` |
+| `authorClass` | `.ghcn-reading-meta__author` |
+| `tagClass` | `.ghcn-reading-meta__tag` |
+
+## Installed files
+
+- `partials/components/reading-meta.hbs`
+- `assets/css/components/reading-meta.css`

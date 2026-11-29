@@ -1,0 +1,38 @@
+---
+title: "Image Lightbox"
+description: "Accessible click-to-zoom lightbox viewer for Ghost Koenig image and gallery cards using the native HTML dialog element."
+---
+
+<ComponentPreview name="image-lightbox" title="Image Lightbox" />
+
+## Install
+
+```bash
+npx ghostcn@latest add image-lightbox --skip-existing
+```
+
+## Usage
+
+Drop once into `post.hbs` or `page.hbs`. Automatically enhances images inside Ghost Koenig `.kg-image-card` and `.kg-gallery-card` figures with click-to-zoom, captions, image counter, backdrop click dismissal, and `Escape` / Left / Right keyboard navigation. Try clicking either image in the preview above.
+
+```handlebars
+{{> "components/image-lightbox"}}
+```
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `contentSelector` | CSS selector for the Ghost article body container. Default: `.ghcn-article-content`. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-lightbox` |
+
+## Installed files
+
+- `partials/components/image-lightbox.hbs`
+- `assets/css/components/image-lightbox.css`
+- `assets/js/components/image-lightbox.js`

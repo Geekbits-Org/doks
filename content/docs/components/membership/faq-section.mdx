@@ -1,0 +1,87 @@
+---
+title: "FAQ Section"
+description: "Zero-JS membership FAQ block with native details disclosures and Schema.org FAQPage microdata."
+---
+
+<ComponentPreview name="faq-section" title="FAQ Section" />
+
+## Install
+
+```bash
+npx ghostcn@latest add faq-section --skip-existing
+```
+
+## Usage
+
+Place right below `pricing-table` or `tier-comparison` to answer billing, cancellation, and newsletter delivery questions. Uses native `<details>`/`<summary>` with zero JavaScript and includes `Schema.org FAQPage` microdata for search engines.
+
+```handlebars
+{{> "components/faq-section"
+    eyebrow="Membership FAQ"
+    heading="Frequently asked questions"
+    description="Everything you need to know about free and paid subscriptions."
+}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Bordered', 'Split']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/faq-section"
+    variant="default"
+    eyebrow="Membership FAQ"
+    heading="Frequently asked questions"
+    description="Everything you need to know about free and paid subscriptions."
+}}
+```
+
+</Tab>
+<Tab value="Bordered">
+
+```handlebars
+{{> "components/faq-section"
+    variant="bordered"
+    heading="Common questions"
+    description="Hairline rules keep editorial landing pages clean and scannable."
+}}
+```
+
+</Tab>
+<Tab value="Split">
+
+```handlebars
+{{> "components/faq-section"
+    variant="split"
+    eyebrow="Support"
+    heading="Questions about membership?"
+    description="Two-column desktop layout pairing the intro beside the expandable answers."
+}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Layout style. Values: `default`, `bordered`, `split`. Default: `default`. |
+| `eyebrow` | Optional uppercase label above the title. |
+| `heading` | Section heading. Default: `Frequently asked questions`. |
+| `description` | Optional introductory copy. |
+| `q1` / `a1` … `q4` / `a4` | Question and answer pairs (items 1–3 provide sensible membership defaults if omitted). |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-faq` |
+| `titleClass` | `.ghcn-faq__title` |
+| `itemClass` | `.ghcn-faq__item` |
+
+## Installed files
+
+- `partials/components/faq-section.hbs`
+- `assets/css/components/faq-section.css`

@@ -6,8 +6,13 @@
     "site-header",
     "site-footer",
     "pagination",
+    "search-trigger",
+    "social-links",
     "theme-toggle",
     "announcement-bar",
+    "mobile-dock",
+    "error-card",
+    "skip-link",
     "..."
   ]
 }

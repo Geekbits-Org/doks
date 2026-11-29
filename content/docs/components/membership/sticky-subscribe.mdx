@@ -1,0 +1,93 @@
+---
+title: "Sticky Subscribe"
+description: "Scroll-triggered, session-dismissible native Ghost subscribe prompt that hides automatically for signed-in members."
+---
+
+<ComponentPreview name="sticky-subscribe" title="Sticky Subscribe" />
+
+## Install
+
+```bash
+npx ghostcn@latest add sticky-subscribe --skip-existing
+```
+
+## Usage
+
+Drop once into `post.hbs` or `default.hbs`. On live posts, it stays hidden until the reader scrolls past `threshold`% of the article (`35` by default), hides automatically for signed-in `@member`s or closed sites, and remembers dismissals for the session in `sessionStorage`. Pass `alwaysVisible=true` to render it inline.
+
+```handlebars
+{{> "components/sticky-subscribe"
+    heading="Enjoying this story?"
+    description="Get new essays delivered straight to your inbox."
+    alwaysVisible=true
+}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Bottom Bar', 'Minimal Pill']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/sticky-subscribe"
+    variant="default"
+    heading="Enjoying this story?"
+    description="Get new essays delivered straight to your inbox."
+    alwaysVisible=true
+}}
+```
+
+</Tab>
+<Tab value="Bottom Bar">
+
+```handlebars
+{{> "components/sticky-subscribe"
+    variant="bar"
+    heading="Never miss an issue"
+    description="One thoughtful essay every Thursday."
+    alwaysVisible=true
+}}
+```
+
+</Tab>
+<Tab value="Minimal Pill">
+
+```handlebars
+{{> "components/sticky-subscribe"
+    variant="minimal"
+    heading="Subscribe free"
+    placeholder="you@example.com"
+    buttonText="Join"
+    alwaysVisible=true
+}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Presentation style. Values: `default` (floating card), `bar` (bottom banner), `minimal` (pill). Default: `default`. |
+| `heading` | Short conversion headline. Default: `Enjoying this story?`. |
+| `description` | Optional supporting copy. |
+| `placeholder` | Email input placeholder. Default: `you@example.com`. |
+| `buttonText` | Submit button label. Default: `Subscribe`. |
+| `threshold` | Scroll depth percentage (`5`–`95`) before revealing. Default: `35`. |
+| `dismissKey` | Session storage key suffix so multiple prompts can dismiss independently. |
+| `alwaysVisible` | Boolean. Renders inline without scroll gating when `true`. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-sticky-sub` |
+| `titleClass` | `.ghcn-sticky-sub__title` |
+| `buttonClass` | `.ghcn-sticky-sub__btn` |
+
+## Installed files
+
+- `partials/components/sticky-subscribe.hbs`
+- `assets/css/components/sticky-subscribe.css`
+- `assets/js/components/sticky-subscribe.js`

@@ -30,8 +30,12 @@ function handleAction(event) {
   } else if (target?.closest('button[type="submit"]')) {
     event.preventDefault();
     previewSubmit(target.closest('form'));
-  } else if (target?.closest('button[aria-label="Search"], .gh-search-icon')) {
+  } else if (target?.closest('[data-ghost-search], button[aria-label="Search"], .gh-search-icon')) {
     setFeedback('Preview only. Search runs on your Ghost site.');
+  } else if (target?.closest('[data-members-signout]')) {
+    setFeedback('Preview only. Sign out runs on your Ghost site.');
+  } else if (target?.closest('[data-ghcn-dropdown-trigger], [data-ghcn-dropdown]')) {
+    requestAnimationFrame(reportSize);
   }
 }
 
@@ -103,8 +107,8 @@ window.addEventListener('message', (event) => {
 
 function reportSize() {
   let height = document.body.getBoundingClientRect().height;
-  // Include absolutely-positioned open panels (e.g., site-header mobile menu).
-  document.querySelectorAll('details[open] .ghcn-header__panel').forEach((panel) => {
+  // Include absolutely-positioned open panels (e.g., site-header mobile menu, dropdown menus).
+  document.querySelectorAll('details[open] .ghcn-header__panel, [data-ghcn-dropdown-menu]:not([hidden])').forEach((panel) => {
     const rect = panel.getBoundingClientRect();
     if (rect.height > 0) height = Math.max(height, rect.bottom + 16);
   });

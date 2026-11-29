@@ -41,6 +41,11 @@ const previewPattern = /^<ComponentPreview name="([a-z0-9-]+)" title="([^"\n]+)"
 const usagePattern = /^```handlebars\n([\s\S]+?)\n```$/gm;
 const tabPattern = /<Tab value="([^"\n]+)">\s*```handlebars\n([\s\S]+?)\n```\s*<\/Tab>/g;
 const stateVariants = {
+  'account-card': [
+    { id: 'free-member', label: 'Free member', state: 'free' },
+    { id: 'paid-member', label: 'Paid member', state: 'paid' },
+    { id: 'visitor', label: 'Signed-out visitor', state: 'visitor' },
+  ],
   'member-cta': [
     { id: 'visitor', label: 'Visitor', state: 'visitor', access: true },
     { id: 'members-paywall', label: 'Members paywall', state: 'visitor', access: false },
@@ -85,13 +90,53 @@ for (const file of files.filter((file) => file.endsWith('.mdx') && path.basename
   docs.set(name, { title, source, variants });
 }
 
-const centered = new Set(['avatar', 'badge', 'breadcrumbs', 'button', 'share-buttons', 'tag-list', 'theme-toggle', 'visibility-badge']);
-const compact = new Set(['accordion', 'alert', 'author-card', 'card', 'input', 'post-card']);
+const centered = new Set([
+  'author-stack', 'avatar', 'back-to-top', 'badge', 'breadcrumbs', 'button',
+  'dialog', 'dropdown', 'reading-meta', 'search-trigger', 'share-buttons',
+  'skip-link', 'social-links', 'tag-list', 'theme-toggle', 'tooltip',
+  'visibility-badge',
+]);
+const compact = new Set([
+  'accordion', 'account-card', 'alert', 'author-card', 'callout', 'card',
+  'checkbox', 'empty-state', 'input', 'mobile-dock', 'post-card', 'pull-quote',
+  'radio-group', 'reader-controls', 'select', 'separator', 'series-nav',
+  'skeleton', 'sticky-subscribe', 'subscribe-bar', 'switch', 'tabs',
+  'textarea', 'timeline',
+]);
 const article = `<article class="ghcn-article-content preview-article">
   <h2>Start with your story</h2><p>Give readers a clear way into a longer article.</p>
   <h3>Make room for details</h3><p>Subheadings keep the reading hierarchy intact.</p>
   <h2>Keep it yours</h2><p>The links are built from your actual article headings.</p>
 </article>`;
+const codeSample = `<article class="ghcn-article-content preview-article">
+  <pre><code class="language-handlebars">{{&gt; &quot;components/callout&quot;
+    variant=&quot;tip&quot;
+    heading=&quot;Out-of-the-box craft&quot;
+    body=&quot;Click Copy to copy this Ghost Handlebars snippet.&quot;
+}}</code></pre>
+</article>`;
+const gallerySample = `<article class="ghcn-article-content preview-article preview-gallery-demo">
+  <figure class="kg-card kg-image-card">
+    <img src="${escape(demoImage)}" alt="Abstract folded paper editorial illustration" />
+    <figcaption>Click any image to inspect it in the native dialog lightbox.</figcaption>
+  </figure>
+  <figure class="kg-card kg-image-card">
+    <img src="${escape(previewDemoContext.posts[1]?.feature_image || demoImage)}" alt="Abstract intersecting circles editorial illustration" />
+    <figcaption>Use Left/Right arrow keys or Escape to navigate and dismiss.</figcaption>
+  </figure>
+</article>`;
+
+const readerSample = `<article class="ghcn-article-content preview-article">
+  <p>Good stories deserve comfortable typography. Click <strong>A- / A / A+</strong> or toggle <strong>Sans / Serif</strong> above to preview live reader controls.</p>
+</article>`;
+
+function demoAppendix(name) {
+  if (name === 'table-of-contents') return article;
+  if (name === 'code-copy') return codeSample;
+  if (name === 'image-lightbox') return gallerySample;
+  if (name === 'reader-controls') return readerSample;
+  return '';
+}
 
 function renderSample(name, root, source, baseContext, { state = 'visitor', access } = {}) {
   const context = access === undefined ? baseContext : { ...baseContext, access };
@@ -116,12 +161,13 @@ function renderDocument(manifest, example) {
     tag: { ...previewDemoContext.primary_tag, description: 'Stories about independent publishing.', feature_image: demoImage },
   };
   const root = styleSlots.class[0];
+  const appendix = demoAppendix(name);
   const samples = example.variants.length
     ? example.variants.map((variant, index) => {
         const html = renderSample(name, root, variant.source, context, variant);
-        return `<div class="preview-sample" data-variant-panel="${escape(variant.id)}"${index === 0 ? '' : ' hidden'}>${html}</div>`;
+        return `<div class="preview-sample" data-variant-panel="${escape(variant.id)}"${index === 0 ? '' : ' hidden'}>${html}${appendix}</div>`;
       }).join('\n    ')
-    : `<div class="preview-sample">${renderSample(name, root, example.source, context)}${name === 'table-of-contents' ? article : ''}</div>`;
+    : `<div class="preview-sample">${renderSample(name, root, example.source, context)}${appendix}</div>`;
   const layout = name === 'table-of-contents' ? 'toc' : centered.has(name) ? 'inline' : compact.has(name) ? 'compact' : 'wide';
   const scripts = files.filter(({ type }) => type === 'js').map(({ name }) =>
     `<script defer src="./${escape(name)}"></script>`).join('');

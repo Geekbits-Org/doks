@@ -7,9 +7,23 @@
     "card",
     "badge",
     "input",
+    "textarea",
+    "select",
+    "checkbox",
+    "switch",
+    "radio-group",
     "alert",
+    "callout",
     "avatar",
     "accordion",
+    "tabs",
+    "dialog",
+    "dropdown",
+    "tooltip",
+    "separator",
+    "timeline",
+    "skeleton",
+    "empty-state",
     "..."
   ]
 }

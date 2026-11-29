@@ -1,0 +1,94 @@
+---
+title: "Search Trigger"
+description: "Keyboard-hinted search trigger wired directly to Ghost native Sodo Search (data-ghost-search)."
+---
+
+<ComponentPreview name="search-trigger" title="Search Trigger" />
+
+## Install
+
+```bash
+npx ghostcn@latest add search-trigger --skip-existing
+```
+
+## Usage
+
+Connects directly to Ghost's built-in Sodo Search via `data-ghost-search`. The optional helper script also opens Ghost search when readers press `⌘K` / `Ctrl+K` or `/` outside form inputs.
+
+```handlebars
+{{> "components/search-trigger"
+    label="Search posts..."
+    shortcut="⌘K"
+}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Button', 'Icon', 'Sizes']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/search-trigger"
+    variant="default"
+    label="Search posts..."
+    shortcut="⌘K"
+}}
+```
+
+</Tab>
+<Tab value="Button">
+
+```handlebars
+{{> "components/search-trigger"
+    variant="button"
+    label="Search"
+    shortcut="/"
+}}
+```
+
+</Tab>
+<Tab value="Icon">
+
+```handlebars
+{{> "components/search-trigger"
+    variant="icon"
+    ariaLabel="Search posts"
+}}
+```
+
+</Tab>
+<Tab value="Sizes">
+
+```handlebars
+{{> "components/search-trigger" size="sm" label="Search..." shortcut="⌘K"}}
+{{> "components/search-trigger" size="default" label="Search posts..." shortcut="⌘K"}}
+{{> "components/search-trigger" size="lg" label="Search archive..." shortcut="⌘K"}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Presentation style. Values: `default` (search bar), `button`, `icon`. Default: `default`. |
+| `size` | Control scale. Values: `sm`, `default`, `lg`. Default: `default`. |
+| `label` | Visible placeholder or button label. Default: `Search posts...`. |
+| `shortcut` | Keyboard hint badge text. Default: `⌘K`. |
+| `hideShortcut` | Boolean. Hides the `<kbd>` shortcut chip when `true`. |
+| `ariaLabel` | Accessible label override (especially helpful in `icon` mode). |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-search-trigger` |
+| `labelClass` | `.ghcn-search-trigger__label` |
+| `kbdClass` | `.ghcn-search-trigger__kbd` |
+
+## Installed files
+
+- `partials/components/search-trigger.hbs`
+- `assets/css/components/search-trigger.css`
+- `assets/js/components/search-trigger.js`

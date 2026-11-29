@@ -1,0 +1,109 @@
+---
+title: "Switch"
+description: "Accessible zero-JS native toggle switch (role=switch) with default and selectable card styles."
+---
+
+<ComponentPreview name="switch" title="Switch" />
+
+## Install
+
+```bash
+npx ghostcn@latest add switch --skip-existing
+```
+
+## Usage
+
+Built on a native `<input type="checkbox" role="switch">` with pure CSS thumb transitions and focus rings — zero JavaScript required. Use `variant="card"` for preference rows.
+
+```handlebars
+{{> "components/switch"
+    label="Weekly editorial digest"
+    description="Receive one curated roundup every Sunday morning."
+    name="digest"
+    checked=true
+}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Card', 'Disabled', 'Sizes']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/switch"
+    variant="default"
+    label="Weekly editorial digest"
+    description="Receive one curated roundup every Sunday morning."
+    name="digest-default"
+    checked=true
+}}
+```
+
+</Tab>
+<Tab value="Card">
+
+```handlebars
+{{> "components/switch"
+    variant="card"
+    label="Weekly editorial digest"
+    description="Receive one curated roundup every Sunday morning."
+    name="digest-card"
+    checked=true
+}}
+{{> "components/switch"
+    variant="card"
+    label="Breaking dispatches"
+    description="Immediate alerts when flagship investigations go live."
+    name="breaking-card"
+}}
+```
+
+</Tab>
+<Tab value="Disabled">
+
+```handlebars
+{{> "components/switch"
+    variant="card"
+    label="Billing & sign-in emails"
+    description="Required for magic login links and membership receipts."
+    name="security-switch"
+    checked=true
+    disabled=true
+}}
+```
+
+</Tab>
+<Tab value="Sizes">
+
+```handlebars
+{{> "components/switch" size="sm" label="Compact switch" checked=true}}
+{{> "components/switch" size="default" label="Default switch" checked=true}}
+{{> "components/switch" size="lg" label="Large switch" checked=true}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Presentation. Values: `default`, `card`. Default: `default`. |
+| `size` | Control scale. Values: `sm`, `default`, `lg`. Default: `default`. |
+| `label` | Primary switch label. Default: `Weekly digest email`. |
+| `description` | Optional helper text beneath the label. |
+| `name` / `value` | Optional native form attributes. |
+| `checked` / `disabled` | Boolean input states. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-ui-switch` |
+| `inputClass` | `.ghcn-ui-switch__input` |
+| `labelClass` | `.ghcn-ui-switch__label` |
+
+## Installed files
+
+- `partials/components/switch.hbs`
+- `assets/css/components/switch.css`

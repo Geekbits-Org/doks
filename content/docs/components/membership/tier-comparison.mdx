@@ -1,0 +1,83 @@
+---
+title: "Tier Comparison"
+description: "Responsive Ghost membership tier comparison matrix displaying live monthly/yearly prices, benefits, and Portal CTAs."
+---
+
+<ComponentPreview name="tier-comparison" title="Tier Comparison" />
+
+## Install
+
+```bash
+npx ghostcn@latest add tier-comparison --skip-existing
+```
+
+## Usage
+
+Queries Ghost's public active membership tiers via `{{#get "tiers" filter="visibility:public+active:true" include="monthly_price,yearly_price,benefits"}}` and compares monthly rates, yearly rates, included benefits, and direct Ghost Portal checkout links in an accessible horizontally scrollable table.
+
+```handlebars
+{{> "components/tier-comparison"
+    heading="Compare membership plans"
+    description="Choose the level of access that fits how you read."
+}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Striped', 'Bordered']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/tier-comparison"
+    variant="default"
+    heading="Compare membership plans"
+    description="Choose the level of access that fits how you read."
+}}
+```
+
+</Tab>
+<Tab value="Striped">
+
+```handlebars
+{{> "components/tier-comparison"
+    variant="striped"
+    heading="Compare membership plans"
+    description="Subtle alternating row tinting improves scanability across multiple tiers."
+}}
+```
+
+</Tab>
+<Tab value="Bordered">
+
+```handlebars
+{{> "components/tier-comparison"
+    variant="bordered"
+    heading="Compare membership plans"
+    description="Crisp vertical column rules for structured pricing matrices."
+}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Table framing style. Values: `default`, `striped`, `bordered`. Default: `default`. |
+| `heading` | Section heading text. Default: `Compare membership plans`. |
+| `description` | Optional subheading description below the heading. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-tier-compare` |
+| `titleClass` | `.ghcn-tier-compare__title` |
+| `tableClass` | `.ghcn-tier-compare__table` |
+| `buttonClass` | `.ghcn-tier-compare__cta` |
+
+## Installed files
+
+- `partials/components/tier-comparison.hbs`
+- `assets/css/components/tier-comparison.css`

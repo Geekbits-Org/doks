@@ -4,7 +4,13 @@
   "pages": [
     "index",
     "newsletter-form",
+    "subscribe-bar",
+    "sticky-subscribe",
     "pricing-table",
+    "tier-comparison",
+    "account-card",
+    "faq-section",
+    "stat-strip",
     "member-cta",
     "visibility-badge",
     "..."

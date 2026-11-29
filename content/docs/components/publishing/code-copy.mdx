@@ -1,0 +1,58 @@
+---
+title: "Code Copy"
+description: "Progressively enhanced copy button and language label automatically injected onto Ghost article code blocks."
+---
+
+<ComponentPreview name="code-copy" title="Code Copy" />
+
+## Install
+
+```bash
+npx ghostcn@latest add code-copy --skip-existing
+```
+
+## Usage
+
+Include once inside your `post.hbs` template alongside your article body (`.ghcn-article-content` by default). The lightweight script detects every `<pre><code>` block rendered by Ghost's Koenig editor, wraps it in a clean header bar with the language badge, and attaches a one-click clipboard copy button with live confirmation.
+
+```handlebars
+{{> "components/code-copy"}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Minimal']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/code-copy" variant="default"}}
+```
+
+</Tab>
+<Tab value="Minimal">
+
+```handlebars
+{{> "components/code-copy" variant="minimal"}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Chrome style. `default` adds a header strip with language label + Copy button; `minimal` floats a compact Copy button in the top-right corner. |
+| `contentSelector` | CSS selector of the article body container to enhance. Default: `.ghcn-article-content`. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Hook element — `.ghcn-code-copy-hook` |
+
+## Installed files
+
+- `partials/components/code-copy.hbs`
+- `assets/css/components/code-copy.css`
+- `assets/js/components/code-copy.js`

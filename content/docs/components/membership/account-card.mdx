@@ -1,0 +1,44 @@
+---
+title: "Account Card"
+description: "Signed-in Ghost member profile panel with tier badge, Portal management links, sign-out action, and visitor sign-in fallback."
+---
+
+<ComponentPreview name="account-card" title="Account Card" />
+
+## Install
+
+```bash
+npx ghostcn@latest add account-card --skip-existing
+```
+
+## Usage
+
+Place on a custom `/account/` page or member sidebar. Reads `@member.name`, `@member.email`, `@member.avatar_image`, and `@member.paid` to display the member's active status, Portal plan/settings links, and native `data-members-signout` button — or a clean sign-in prompt for signed-out visitors.
+
+```handlebars
+{{> "components/account-card"
+    heading="Sign in to your account"
+    description="Manage your newsletter preferences, billing plan, and member-only access."
+}}
+```
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Surface framing. Values: `default`, `compact`, `minimal`. Default: `default`. |
+| `heading` | Fallback heading shown to signed-out visitors. Default: `Sign in to your account`. |
+| `description` | Fallback description shown to signed-out visitors. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-account-card` |
+| `titleClass` | `.ghcn-account-card__name` |
+| `buttonClass` | `.ghcn-account-card__btn` |
+
+## Installed files
+
+- `partials/components/account-card.hbs`
+- `assets/css/components/account-card.css`

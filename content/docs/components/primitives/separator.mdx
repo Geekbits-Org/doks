@@ -1,0 +1,81 @@
+---
+title: "Separator"
+description: "Editorial horizontal divider with solid, dashed, ornament, and centered label modes."
+---
+
+<ComponentPreview name="separator" title="Separator" />
+
+## Install
+
+```bash
+npx ghostcn@latest add separator --skip-existing
+```
+
+## Usage
+
+Create clear visual breaks between article sections, author notes, or footer blocks. Omit `label` to render a semantic `<hr>` rule, or pass `label` for a centered section divider.
+
+```handlebars
+{{> "components/separator" label="Continue reading"}}
+```
+
+## Variants
+
+<Tabs items={['All', 'Labeled', 'Solid', 'Dashed', 'Ornament']}>
+<Tab value="All">
+
+```handlebars
+{{> "components/separator"}}
+{{> "components/separator" variant="dashed"}}
+{{> "components/separator" variant="ornament"}}
+{{> "components/separator" label="Continue reading"}}
+```
+
+</Tab>
+<Tab value="Labeled">
+
+```handlebars
+{{> "components/separator" label="Continue reading"}}
+```
+
+</Tab>
+<Tab value="Solid">
+
+```handlebars
+{{> "components/separator" variant="default"}}
+```
+
+</Tab>
+<Tab value="Dashed">
+
+```handlebars
+{{> "components/separator" variant="dashed"}}
+```
+
+</Tab>
+<Tab value="Ornament">
+
+```handlebars
+{{> "components/separator" variant="ornament"}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Rule style when `label` is omitted. Values: `default`, `dashed`, `ornament`. Default: `default`. |
+| `label` | Optional centered text label placed between two hairline rules. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-separator` |
+
+## Installed files
+
+- `partials/components/separator.hbs`
+- `assets/css/components/separator.css`

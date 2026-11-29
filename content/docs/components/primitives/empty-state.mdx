@@ -1,0 +1,91 @@
+---
+title: "Empty State"
+description: "Reusable empty state block with icon badge, heading, message, and optional call-to-action link."
+---
+
+<ComponentPreview name="empty-state" title="Empty State" />
+
+## Install
+
+```bash
+npx ghostcn@latest add empty-state --skip-existing
+```
+
+## Usage
+
+Present a calm, helpful message when a tag archive, author page, or search result has no matching posts yet.
+
+```handlebars
+{{> "components/empty-state"
+    heading="No stories here yet"
+    description="New essays will appear here as soon as they are published."
+    actionText="Browse all stories"
+    actionHref="/archive/"
+}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Dashed', 'Minimal']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/empty-state"
+    variant="default"
+    heading="No stories here yet"
+    description="New essays will appear here as soon as they are published."
+    actionText="Browse all stories"
+    actionHref="/archive/"
+}}
+```
+
+</Tab>
+<Tab value="Dashed">
+
+```handlebars
+{{> "components/empty-state"
+    variant="dashed"
+    heading="Your reading list is empty"
+    description="Explore topics across the archive to find stories worth saving."
+    actionText="Explore topics"
+    actionHref="/tags/"
+}}
+```
+
+</Tab>
+<Tab value="Minimal">
+
+```handlebars
+{{> "components/empty-state"
+    variant="minimal"
+    heading="Nothing matching that tag"
+    description="Check back soon or return to the homepage."
+}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Surface framing. Values: `default`, `dashed`, `minimal`. Default: `default`. |
+| `heading` | Primary heading text. Default: `Nothing here yet`. |
+| `description` | Supporting helper message. |
+| `actionText` | Optional CTA button text. |
+| `actionHref` | Optional URL for the CTA button. Defaults to `{{@site.url}}`. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-empty-state` |
+| `titleClass` | `.ghcn-empty-state__title` |
+| `descriptionClass` | `.ghcn-empty-state__description` |
+| `buttonClass` | `.ghcn-button` |
+
+## Installed files
+
+- `partials/components/empty-state.hbs`
+- `assets/css/components/empty-state.css`

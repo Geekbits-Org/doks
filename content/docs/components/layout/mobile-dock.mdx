@@ -1,0 +1,67 @@
+---
+title: "Mobile Dock"
+description: "Thumb-friendly mobile bottom navigation bar with Home, Ghost Search, Member Portal, and Top actions."
+---
+
+<ComponentPreview name="mobile-dock" title="Mobile Dock" />
+
+## Install
+
+```bash
+npx ghostcn@latest add mobile-dock --skip-existing
+```
+
+## Usage
+
+Drop once into `default.hbs` to give mobile readers effortless thumb-reach access to Home, native Ghost Search (`data-ghost-search`), Member Subscribe/Account (`data-portal`), and Back to Top. Automatically hides above `768px` on desktop unless `alwaysVisible=true` is passed.
+
+```handlebars
+{{> "components/mobile-dock" alwaysVisible=true}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Floating Pill', 'Minimal']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/mobile-dock" variant="default" alwaysVisible=true}}
+```
+
+</Tab>
+<Tab value="Floating Pill">
+
+```handlebars
+{{> "components/mobile-dock" variant="floating" alwaysVisible=true}}
+```
+
+</Tab>
+<Tab value="Minimal">
+
+```handlebars
+{{> "components/mobile-dock" variant="minimal" alwaysVisible=true}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Bar style. Values: `default` (frosted bottom bar), `floating` (rounded pill), `minimal` (solid surface). Default: `default`. |
+| `ariaLabel` | Accessible `<nav>` label. Default: `Mobile navigation`. |
+| `homeLabel` / `searchLabel` / `subscribeLabel` / `topLabel` | Optional item label overrides. |
+| `alwaysVisible` | Boolean. Renders inline at all screen widths (useful for previews). |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-mobile-dock` |
+| `linkClass` | `.ghcn-mobile-dock__item` |
+
+## Installed files
+
+- `partials/components/mobile-dock.hbs`
+- `assets/css/components/mobile-dock.css`

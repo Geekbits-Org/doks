@@ -1,0 +1,89 @@
+---
+title: "Comments Section"
+description: "Styled surface container wrapping Ghost native comments with heading and live comment count badge."
+---
+
+<ComponentPreview name="comments-section" title="Comments Section" />
+
+## Install
+
+```bash
+npx ghostcn@latest add comments-section --skip-existing
+```
+
+## Usage
+
+Place inside `{{#post}}` at the bottom of `post.hbs`. Automatically renders only when Ghost native comments are enabled (`{{#if comments}}`), framing the `{{comments}}` embed with a consistent heading, live `{{comment_count}}` pill, and theme tokens.
+
+```handlebars
+{{#post}}
+{{> "components/comments-section"
+    heading="Discussion"
+    description="Share your perspective with fellow subscribers."
+}}
+{{/post}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Minimal', 'Muted']}>
+<Tab value="Default">
+
+```handlebars
+{{#post}}
+{{> "components/comments-section"
+    variant="default"
+    heading="Discussion"
+    description="Share your perspective with fellow subscribers."
+}}
+{{/post}}
+```
+
+</Tab>
+<Tab value="Minimal">
+
+```handlebars
+{{#post}}
+{{> "components/comments-section"
+    variant="minimal"
+    heading="Reader replies"
+}}
+{{/post}}
+```
+
+</Tab>
+<Tab value="Muted">
+
+```handlebars
+{{#post}}
+{{> "components/comments-section"
+    variant="muted"
+    heading="Community discussion"
+    description="Members can join the conversation below."
+}}
+{{/post}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Surface framing. Values: `default`, `minimal`, `muted`. Default: `default`. |
+| `heading` | Section heading text. Default: `Discussion`. |
+| `description` | Optional short prompt above the comment widget. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-comments` |
+| `titleClass` | `.ghcn-comments__title` |
+| `countClass` | `.ghcn-comments__count` |
+
+## Installed files
+
+- `partials/components/comments-section.hbs`
+- `assets/css/components/comments-section.css`

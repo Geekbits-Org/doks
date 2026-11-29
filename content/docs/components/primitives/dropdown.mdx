@@ -1,0 +1,119 @@
+---
+title: "Dropdown"
+description: "Accessible action and navigation dropdown menu with keyboard Escape, click-outside dismissal, and start/end alignment."
+---
+
+<ComponentPreview name="dropdown" title="Dropdown" />
+
+## Install
+
+```bash
+npx ghostcn@latest add dropdown --skip-existing
+```
+
+## Usage
+
+Compact floating menu for secondary links, member account actions, or topic shortcuts. Dismisses cleanly on `Escape` or outside clicks and returns focus to the trigger button.
+
+```handlebars
+{{> "components/dropdown"
+    label="More actions"
+    item1Label="Latest issues"
+    item1Href="/archive/"
+    item2Label="About the journal"
+    item2Href="/about/"
+    item3Label="Manage membership"
+    item3Href="#/portal/account"
+}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Outline', 'Ghost', 'End Aligned']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/dropdown"
+    variant="default"
+    label="More actions"
+    item1Label="Latest issues"
+    item1Href="/archive/"
+    item2Label="About the journal"
+    item2Href="/about/"
+    item3Label="Manage membership"
+    item3Href="#/portal/account"
+}}
+```
+
+</Tab>
+<Tab value="Outline">
+
+```handlebars
+{{> "components/dropdown"
+    variant="outline"
+    label="Sections"
+    item1Label="Essays"
+    item1Href="/tag/essays/"
+    item2Label="Design"
+    item2Href="/tag/design/"
+    item3Label="Archive"
+    item3Href="/archive/"
+}}
+```
+
+</Tab>
+<Tab value="Ghost">
+
+```handlebars
+{{> "components/dropdown"
+    variant="ghost"
+    label="Account"
+    item1Label="Profile"
+    item1Href="#/portal/account"
+    item2Label="Manage plan"
+    item2Href="#/portal/account/plans"
+}}
+```
+
+</Tab>
+<Tab value="End Aligned">
+
+```handlebars
+{{> "components/dropdown"
+    variant="outline"
+    align="end"
+    label="Right aligned"
+    item1Label="Latest issues"
+    item1Href="/archive/"
+    item2Label="About"
+    item2Href="/about/"
+}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Trigger button style. Values: `default`, `outline`, `ghost`. Default: `default`. |
+| `align` | Menu alignment relative to trigger. Values: `start`, `end`. Default: `start`. |
+| `label` | Trigger button label. Default: `Menu`. |
+| `item1Label` / `item1Href` | Label and URL for menu item 1. |
+| `item2Label` / `item2Href` | Optional menu item 2. |
+| `item3Label` / `item3Href` | Optional menu item 3. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-dropdown` |
+| `triggerClass` | `.ghcn-dropdown__trigger` |
+| `menuClass` | `.ghcn-dropdown__menu` |
+
+## Installed files
+
+- `partials/components/dropdown.hbs`
+- `assets/css/components/dropdown.css`
+- `assets/js/components/dropdown.js`

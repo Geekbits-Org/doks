@@ -1,0 +1,104 @@
+---
+title: "Error Card"
+description: "Drop-in 404/500 error page block for Ghost error.hbs with status code, native search trigger, and home CTA."
+---
+
+<ComponentPreview name="error-card" title="Error Card" />
+
+## Install
+
+```bash
+npx ghostcn@latest add error-card --skip-existing
+```
+
+## Usage
+
+Drop straight into your Ghost theme's `error.hbs` template and pass Ghost's built-in `statusCode` and `message` fields. Includes a primary link back to `{{@site.url}}` and a native `data-ghost-search` trigger so lost readers can find what they need immediately.
+
+```handlebars
+{{> "components/error-card"
+    statusCode="404"
+    heading="Page not found"
+    description="The page you are looking for may have been moved, renamed, or unpublished."
+}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Minimal', 'Bordered', '500 Error']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/error-card"
+    variant="default"
+    statusCode="404"
+    heading="Page not found"
+    description="The page you are looking for may have been moved, renamed, or unpublished."
+}}
+```
+
+</Tab>
+<Tab value="Minimal">
+
+```handlebars
+{{> "components/error-card"
+    variant="minimal"
+    statusCode="404"
+    heading="We couldn't find that story"
+    description="Try searching the archive or head back to the front page."
+}}
+```
+
+</Tab>
+<Tab value="Bordered">
+
+```handlebars
+{{> "components/error-card"
+    variant="bordered"
+    statusCode="404"
+    heading="Nothing at this address"
+    description="Use search below to jump straight to any essay or topic."
+}}
+```
+
+</Tab>
+<Tab value="500 Error">
+
+```handlebars
+{{> "components/error-card"
+    variant="default"
+    statusCode="500"
+    heading="Something went wrong"
+    description="Our publication hit a temporary snag. Please refresh or return home."
+    hideSearch=true
+}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Surface framing. Values: `default`, `minimal`, `bordered`. Default: `default`. |
+| `statusCode` | HTTP status code (pass Ghost's `statusCode` in `error.hbs`). Default: `404`. |
+| `heading` | Primary error heading. Default: `Page not found`. |
+| `description` | Helpful recovery copy. |
+| `homeLabel` | Primary homepage button text. Default: `Back to homepage`. |
+| `searchLabel` | Native search button text. Default: `Search stories`. |
+| `hideSearch` | Boolean. Hides the native `data-ghost-search` button when `true`. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-error-card` |
+| `codeClass` | `.ghcn-error-card__code` |
+| `titleClass` | `.ghcn-error-card__title` |
+| `buttonClass` | `.ghcn-error-card__btn` |
+
+## Installed files
+
+- `partials/components/error-card.hbs`
+- `assets/css/components/error-card.css`

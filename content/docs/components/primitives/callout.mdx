@@ -1,0 +1,104 @@
+---
+title: "Callout"
+description: "Editorial callout banner with note, tip, warning, and danger variants and inline SVG icons."
+---
+
+<ComponentPreview name="callout" title="Callout" />
+
+## Install
+
+```bash
+npx ghostcn@latest add callout --skip-existing
+```
+
+## Usage
+
+Highlight editorial notes, reader tips, or important warnings inside essays and documentation. Pass `body` for escaped text or invoke it as a Handlebars partial block (`{{#> "components/callout"}}`) for rich nested HTML.
+
+```handlebars
+{{> "components/callout"
+    variant="note"
+    heading="Editorial note"
+    body="Ghost partials inherit your active accent color, border radius, and color scheme automatically."
+}}
+```
+
+## Variants
+
+<Tabs items={['All', 'Note', 'Tip', 'Warning', 'Danger']}>
+<Tab value="All">
+
+```handlebars
+{{> "components/callout" variant="note" heading="Note" body="Keep your theme tokens in ghostcn.css so every component stays visually aligned."}}
+{{> "components/callout" variant="tip" heading="Tip" body="Use --skip-existing when re-running ghostcn add to preserve local customizations."}}
+{{> "components/callout" variant="warning" heading="Heads up" body="Remember to re-run your theme stylesheet build after editing custom CSS."}}
+{{> "components/callout" variant="danger" heading="Breaking change" body="Deleting a required Ghost helper such as ghost_head breaks Portal and search."}}
+```
+
+</Tab>
+<Tab value="Note">
+
+```handlebars
+{{> "components/callout"
+    variant="note"
+    heading="Editorial note"
+    body="Ghost partials inherit your active accent color, border radius, and color scheme automatically."
+}}
+```
+
+</Tab>
+<Tab value="Tip">
+
+```handlebars
+{{> "components/callout"
+    variant="tip"
+    heading="Pro tip"
+    body="Use --skip-existing when re-running ghostcn add so your local theme edits stay untouched."
+}}
+```
+
+</Tab>
+<Tab value="Warning">
+
+```handlebars
+{{> "components/callout"
+    variant="warning"
+    heading="Before deploying"
+    body="Run ghostcn doctor before zipping your theme to verify Ghost helpers and assets."
+}}
+```
+
+</Tab>
+<Tab value="Danger">
+
+```handlebars
+{{> "components/callout"
+    variant="danger"
+    heading="Caution"
+    body="Removing ghost_head or ghost_foot disables Ghost Portal, comments, and native search."
+}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Visual tone and icon. Values: `note`, `tip`, `warning`, `danger`. Default: `note`. |
+| `heading` | Optional bold callout title. |
+| `body` | Escaped body copy when used as a regular partial. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-callout` |
+| `titleClass` | `.ghcn-callout__title` |
+| `contentClass` | `.ghcn-callout__content` |
+
+## Installed files
+
+- `partials/components/callout.hbs`
+- `assets/css/components/callout.css`

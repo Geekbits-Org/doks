@@ -1,0 +1,116 @@
+---
+title: "Stat Strip"
+description: "Editorial social-proof and publication metrics strip for About and Subscribe landing pages."
+---
+
+<ComponentPreview name="stat-strip" title="Stat Strip" />
+
+## Install
+
+```bash
+npx ghostcn@latest add stat-strip --skip-existing
+```
+
+## Usage
+
+Highlight subscriber reach, issue count, or open rates directly beneath `hero` or above `pricing-table`. Rendered as a semantic `<dl>` with tabular numerals (`font-variant-numeric: tabular-nums`).
+
+```handlebars
+{{> "components/stat-strip"
+    stat1Value="14,200+"
+    stat1Label="Active readers"
+    stat2Value="180+"
+    stat2Label="Published issues"
+    stat3Value="54%"
+    stat3Label="Average open rate"
+}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Cards', 'Minimal', '4 Columns']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/stat-strip"
+    variant="default"
+    stat1Value="14,200+"
+    stat1Label="Active readers"
+    stat2Value="180+"
+    stat2Label="Published issues"
+    stat3Value="54%"
+    stat3Label="Average open rate"
+}}
+```
+
+</Tab>
+<Tab value="Cards">
+
+```handlebars
+{{> "components/stat-strip"
+    variant="cards"
+    stat1Value="14,200+"
+    stat1Label="Active readers"
+    stat2Value="180+"
+    stat2Label="Published issues"
+    stat3Value="54%"
+    stat3Label="Average open rate"
+}}
+```
+
+</Tab>
+<Tab value="Minimal">
+
+```handlebars
+{{> "components/stat-strip"
+    variant="minimal"
+    stat1Value="14,200+"
+    stat1Label="Active readers"
+    stat2Value="180+"
+    stat2Label="Published issues"
+    stat3Value="54%"
+    stat3Label="Average open rate"
+}}
+```
+
+</Tab>
+<Tab value="4 Columns">
+
+```handlebars
+{{> "components/stat-strip"
+    variant="default"
+    stat1Value="14,200+"
+    stat1Label="Active readers"
+    stat2Value="180+"
+    stat2Label="Published issues"
+    stat3Value="54%"
+    stat3Label="Open rate"
+    stat4Value="Weekly"
+    stat4Label="Delivery cadence"
+}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Presentation style. Values: `default`, `cards`, `minimal`. Default: `default`. |
+| `heading` | Optional visible heading above the metrics. |
+| `stat1Value` / `stat1Label` … `stat4Value` / `stat4Label` | Metric value and label pairs (stats 1–3 include defaults; stat 4 is optional). |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-stat-strip` |
+| `itemClass` | `.ghcn-stat-strip__item` |
+| `valueClass` | `.ghcn-stat-strip__value` |
+| `labelClass` | `.ghcn-stat-strip__label` |
+
+## Installed files
+
+- `partials/components/stat-strip.hbs`
+- `assets/css/components/stat-strip.css`

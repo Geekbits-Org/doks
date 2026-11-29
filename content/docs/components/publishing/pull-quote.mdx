@@ -1,0 +1,97 @@
+---
+title: "Pull Quote"
+description: "Editorial pull quote and reader testimonial block with accent rule, optional avatar, and centered/card variants."
+---
+
+<ComponentPreview name="pull-quote" title="Pull Quote" />
+
+## Install
+
+```bash
+npx ghostcn@latest add pull-quote --skip-existing
+```
+
+## Usage
+
+Highlight memorable lines in long-form stories or showcase reader testimonials on membership pages. Pass `quote` for escaped text or invoke it as a partial block (`{{#> "components/pull-quote"}}`) for formatted paragraphs.
+
+```handlebars
+{{> "components/pull-quote"
+    quote="Independent publishing works best when the design gets out of the way and lets ideas breathe."
+    attribution="Alex Reader"
+    role="Editor, Ghostcn Journal"
+}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Centered', 'Card', 'Sizes']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/pull-quote"
+    variant="default"
+    quote="Independent publishing works best when the design gets out of the way and lets ideas breathe."
+    attribution="Alex Reader"
+    role="Editor, Ghostcn Journal"
+}}
+```
+
+</Tab>
+<Tab value="Centered">
+
+```handlebars
+{{> "components/pull-quote"
+    variant="centered"
+    quote="A calm, focused reading experience makes subscribers look forward to every new issue."
+    attribution="Jordan Lee"
+    role="Editorial Designer"
+}}
+```
+
+</Tab>
+<Tab value="Card">
+
+```handlebars
+{{> "components/pull-quote"
+    variant="card"
+    quote="Switching our Ghost publication to Ghostcn components cut our theme build time from weeks to an afternoon."
+    attribution="Sam Rivera"
+    role="Paid Subscriber"
+}}
+```
+
+</Tab>
+<Tab value="Sizes">
+
+```handlebars
+{{> "components/pull-quote" size="sm" quote="Compact pull quote for sidebars and footnotes." attribution="Alex Reader"}}
+{{> "components/pull-quote" size="lg" quote="Display-scale quote for flagship interviews and landing pages." attribution="Alex Reader"}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Layout framing. Values: `default`, `centered`, `card`. Default: `default`. |
+| `size` | Typography scale. Values: `sm`, `default`, `lg`. Default: `default`. |
+| `quote` | Escaped quote copy (or pass rich HTML as a partial block). |
+| `attribution` | Attribution name. |
+| `role` | Optional publication, role, or source line. |
+| `avatar` | Optional author avatar image URL. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-pull-quote` |
+| `quoteClass` | `.ghcn-pull-quote__text` |
+| `citeClass` | `.ghcn-pull-quote__cite` |
+
+## Installed files
+
+- `partials/components/pull-quote.hbs`
+- `assets/css/components/pull-quote.css`

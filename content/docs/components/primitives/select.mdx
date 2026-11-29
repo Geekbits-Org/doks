@@ -1,0 +1,117 @@
+---
+title: "Select"
+description: "Accessible native dropdown select with custom chevron icon, helper text, and default/filled styles."
+---
+
+<ComponentPreview name="select" title="Select" />
+
+## Install
+
+```bash
+npx ghostcn@latest add select --skip-existing
+```
+
+## Usage
+
+Built on the native `<select>` element for full mobile picker and screen-reader support, styled with a crisp custom chevron SVG and consistent Ghostcn tokens.
+
+```handlebars
+{{> "components/select"
+    label="Topic"
+    name="topic"
+    placeholder="Choose a topic"
+    option1="Editorial & essays"
+    option2="Design systems"
+    option3="Membership strategy"
+    hint="Filter stories by section."
+    hintId="demo-topic-hint"
+}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Filled', 'Invalid', 'Sizes']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/select"
+    variant="default"
+    label="Topic"
+    name="topic"
+    placeholder="Choose a topic"
+    option1="Editorial & essays"
+    option2="Design systems"
+    option3="Membership strategy"
+    hint="Filter stories by section."
+    hintId="sel-default-hint"
+}}
+```
+
+</Tab>
+<Tab value="Filled">
+
+```handlebars
+{{> "components/select"
+    variant="filled"
+    label="Newsletter cadence"
+    name="cadence"
+    option1="Weekly digest"
+    option2="Every new post"
+    option3="Monthly roundup"
+}}
+```
+
+</Tab>
+<Tab value="Invalid">
+
+```handlebars
+{{> "components/select"
+    label="Inquiry type"
+    name="inquiry"
+    required=true
+    invalid=true
+    placeholder="Select an option"
+    option1="Press & interviews"
+    option2="Sponsorships"
+    hint="Please choose an inquiry type."
+    hintId="sel-invalid-hint"
+}}
+```
+
+</Tab>
+<Tab value="Sizes">
+
+```handlebars
+{{> "components/select" size="sm" label="Small" name="sm-sel" option1="Option one" option2="Option two"}}
+{{> "components/select" size="lg" label="Large" name="lg-sel" option1="Option one" option2="Option two"}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Surface style. Values: `default`, `filled`. Default: `default`. |
+| `size` | Control height and scale. Values: `sm`, `default`, `lg`. Default: `default`. |
+| `label` | Visible field label. |
+| `name` | Native `<select name="...">` attribute. |
+| `placeholder` | Optional disabled placeholder option. |
+| `option1` / `option2` / `option3` | Built-in options (or pass custom `<option>` tags as a partial block). |
+| `hint` / `hintId` | Helper or validation text and its `aria-describedby` id. |
+| `invalid` / `required` / `disabled` | Boolean form states. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-ui-select` |
+| `labelClass` | `.ghcn-ui-select__label` |
+| `inputClass` | `.ghcn-ui-select__control` |
+| `descriptionClass` | `.ghcn-ui-select__hint` |
+
+## Installed files
+
+- `partials/components/select.hbs`
+- `assets/css/components/select.css`

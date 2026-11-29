@@ -1,0 +1,144 @@
+---
+title: "Hero"
+description: "Publication homepage hero section with centered, split-media, editorial, and cover-overlay layouts plus optional inline Ghost subscribe."
+---
+
+<ComponentPreview name="hero" title="Hero" />
+
+## Install
+
+```bash
+npx ghostcn@latest add hero --skip-existing
+```
+
+## Usage
+
+Anchor your Ghost homepage (`home.hbs` or `index.hbs`) with an unmistakable opening banner. Defaults gracefully to `@site.title`, `@site.description`, and `@site.cover_image`, and supports an optional inline native Ghost subscribe form (`showSubscribe=true`).
+
+```handlebars
+{{> "components/hero"
+    eyebrow="Independent Publishing"
+    heading="Stories worth reading slowly"
+    description="Essays on design, craft, and building a lasting publication around your readers."
+    primaryText="Subscribe free"
+    primaryPortal="signup"
+    secondaryText="Browse archive"
+    secondaryHref="/archive/"
+}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Split', 'Editorial', 'Cover', 'With Subscribe']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/hero"
+    variant="default"
+    eyebrow="Independent Publishing"
+    heading="Stories worth reading slowly"
+    description="Essays on design, craft, and building a lasting publication around your readers."
+    primaryText="Subscribe free"
+    primaryPortal="signup"
+    secondaryText="Browse archive"
+    secondaryHref="/archive/"
+}}
+```
+
+</Tab>
+<Tab value="Split">
+
+```handlebars
+{{#post}}
+{{> "components/hero"
+    variant="split"
+    eyebrow="Issue 14"
+    heading="Stories worth reading slowly"
+    description="Pair your publication pitch with a crisp 16:10 featured cover illustration."
+    primaryText="Start reading"
+    primaryHref="/archive/"
+    secondaryText="Join members"
+    secondaryHref="#/portal/signup"
+    coverImage=feature_image
+    imageAlt=feature_image_alt
+}}
+{{/post}}
+```
+
+</Tab>
+<Tab value="Editorial">
+
+```handlebars
+{{> "components/hero"
+    variant="editorial"
+    eyebrow="Dispatch"
+    heading="Thoughtful reporting for an independent web"
+    description="Left-aligned editorial typography with a crisp bottom rule that flows straight into your post feed."
+    primaryText="Subscribe"
+    primaryPortal="signup"
+    secondaryText="About us"
+    secondaryHref="/about/"
+}}
+```
+
+</Tab>
+<Tab value="Cover">
+
+```handlebars
+{{#post}}
+{{> "components/hero"
+    variant="cover"
+    eyebrow="Featured Issue"
+    heading="A home for independent ideas"
+    description="Full-bleed publication cover with an automatic contrast scrim so headline copy stays legible."
+    primaryText="Read the issue"
+    primaryHref="/archive/"
+    coverImage=feature_image
+    imageAlt=feature_image_alt
+}}
+{{/post}}
+```
+
+</Tab>
+<Tab value="With Subscribe">
+
+```handlebars
+{{> "components/hero"
+    variant="default"
+    eyebrow="Weekly Newsletter"
+    heading="Ideas delivered straight to your inbox"
+    description="Join 12,000+ readers receiving one long-form essay every Thursday."
+    showSubscribe=true
+}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Layout style. Values: `default`, `split`, `editorial`, `cover`. Default: `default`. |
+| `eyebrow` | Optional uppercase eyebrow label above the headline. |
+| `heading` | Hero headline. Falls back to `{{@site.title}}`. |
+| `description` | Supporting lead paragraph. Falls back to `{{@site.description}}`. |
+| `primaryText` / `primaryHref` / `primaryPortal` | Primary button label, link URL, or Ghost `data-portal` route. |
+| `secondaryText` / `secondaryHref` | Optional secondary outline action link. |
+| `showSubscribe` | Boolean. Renders an inline native Ghost `data-members-form="subscribe"` form when memberships are open. |
+| `coverImage` / `imageAlt` | Cover artwork used by `split` and `cover` layouts. Falls back to `@site.cover_image`. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-hero` |
+| `titleClass` | `.ghcn-hero__title` |
+| `descriptionClass` | `.ghcn-hero__description` |
+| `buttonClass` | `.ghcn-hero__primary` |
+| `imageClass` | `.ghcn-hero__image` |
+
+## Installed files
+
+- `partials/components/hero.hbs`
+- `assets/css/components/hero.css`
