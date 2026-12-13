@@ -35,21 +35,48 @@ Present release notes, editorial history, or author career milestones as a seman
 <Tab value="Default">
 
 ```handlebars
-{{> "components/timeline" variant="default"}}
+{{> "components/timeline"
+    variant="default"
+    item1Date="Nov 2026"
+    item1Title="Launched Ghostcn 1.8"
+    item1Body="Expanded the native Handlebars library with 83 production-hardened blocks."
+    item2Date="Aug 2026"
+    item2Title="Reached 10,000 readers"
+    item2Body="Introduced paid supporter tiers and member-only weekly dispatches."
+    item3Date="Jan 2026"
+    item3Title="Published Issue #1"
+    item3Body="Started an independent Ghost publication focused on thoughtful craft."
+}}
 ```
 
 </Tab>
 <Tab value="Card">
 
 ```handlebars
-{{> "components/timeline" variant="card"}}
+{{> "components/timeline"
+    variant="card"
+    item1Date="Nov 2026"
+    item1Title="Launched Ghostcn 1.8"
+    item1Body="Expanded the native Handlebars library with 83 production-hardened blocks."
+    item2Date="Aug 2026"
+    item2Title="Reached 10,000 readers"
+    item2Body="Introduced paid supporter tiers and member-only weekly dispatches."
+}}
 ```
 
 </Tab>
 <Tab value="Compact">
 
 ```handlebars
-{{> "components/timeline" variant="compact"}}
+{{> "components/timeline"
+    variant="compact"
+    item1Date="Nov 2026"
+    item1Title="Launched Ghostcn 1.8"
+    item2Date="Aug 2026"
+    item2Title="Reached 10,000 readers"
+    item3Date="Jan 2026"
+    item3Title="Published Issue #1"
+}}
 ```
 
 </Tab>
@@ -64,6 +91,7 @@ Present release notes, editorial history, or author career milestones as a seman
 | `item2Date` / `item2Title` / `item2Body` | Second timeline milestone. |
 | `item3Date` / `item3Title` / `item3Body` | Optional third milestone. |
 | `item4Date` / `item4Title` / `item4Body` | Optional fourth milestone. |
+| `item1ISO` … `item4ISO` | Optional ISO-8601 `datetime` attributes for each `<time>` element (e.g. `2026-11-01`). |
 
 ## Styling parameters
 

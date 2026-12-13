@@ -1,0 +1,128 @@
+---
+title: "Testimonial Grid"
+description: "3-column reader testimonial and social-proof grid for membership and homepage landing sections."
+---
+
+<ComponentPreview name="testimonial-grid" title="Testimonial Grid" />
+
+## Install
+
+```bash
+npx ghostcn@latest add testimonial-grid --skip-existing
+```
+
+## Usage
+
+Reinforce conversion right beside your `pricing-table` or `newsletter-form` with reader praise. Renders semantic `<figure>`, `<blockquote>`, and `<figcaption>` markup with circular initial avatars and balanced editorial spacing.
+
+```handlebars
+{{> "components/testimonial-grid"
+    eyebrow="Reader notes"
+    heading="Loved by thoughtful readers"
+    item1Quote="The one weekly essay I actually slow down to read from start to finish."
+    item1Name="Maya Lin"
+    item1Role="Design Director"
+    item1Initial="M"
+    item2Quote="Sharp reporting without the noise. Easily worth the annual membership."
+    item2Name="Jonas Berg"
+    item2Role="Independent Publisher"
+    item2Initial="J"
+    item3Quote="Every dispatch feels edited with care — like a print journal in my inbox."
+    item3Name="Priya Nair"
+    item3Role="Product Strategist"
+    item3Initial="P"
+}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Minimal', 'Bordered']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/testimonial-grid"
+    variant="default"
+    eyebrow="Reader notes"
+    heading="Loved by thoughtful readers"
+    item1Quote="The one weekly essay I actually slow down to read from start to finish."
+    item1Name="Maya Lin"
+    item1Role="Design Director"
+    item1Initial="M"
+    item2Quote="Sharp reporting without the noise. Easily worth the annual membership."
+    item2Name="Jonas Berg"
+    item2Role="Independent Publisher"
+    item2Initial="J"
+    item3Quote="Every dispatch feels edited with care — like a print journal in my inbox."
+    item3Name="Priya Nair"
+    item3Role="Product Strategist"
+    item3Initial="P"
+}}
+```
+
+</Tab>
+<Tab value="Minimal">
+
+```handlebars
+{{> "components/testimonial-grid"
+    variant="minimal"
+    heading="What subscribers say"
+    item1Quote="The one weekly essay I actually slow down to read from start to finish."
+    item1Name="Maya Lin"
+    item1Role="Design Director"
+    item2Quote="Sharp reporting without the noise. Easily worth the annual membership."
+    item2Name="Jonas Berg"
+    item2Role="Independent Publisher"
+    item3Quote="Every dispatch feels edited with care — like a print journal in my inbox."
+    item3Name="Priya Nair"
+    item3Role="Product Strategist"
+}}
+```
+
+</Tab>
+<Tab value="Bordered">
+
+```handlebars
+{{> "components/testimonial-grid"
+    variant="bordered"
+    eyebrow="Testimonials"
+    heading="Trusted by our members"
+    item1Quote="The one weekly essay I actually slow down to read from start to finish."
+    item1Name="Maya Lin"
+    item1Role="Design Director"
+    item1Initial="M"
+    item2Quote="Sharp reporting without the noise. Easily worth the annual membership."
+    item2Name="Jonas Berg"
+    item2Role="Independent Publisher"
+    item2Initial="J"
+    item3Quote="Every dispatch feels edited with care — like a print journal in my inbox."
+    item3Name="Priya Nair"
+    item3Role="Product Strategist"
+    item3Initial="P"
+}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Card presentation. Values: `default`, `minimal` (left-accent editorial quote), `bordered`. Default: `default`. |
+| `eyebrow` | Optional uppercase label above the heading. |
+| `heading` | Section heading. Default: `Loved by thoughtful readers`. |
+| `item1Quote` / `item1Name` / `item1Role` / `item1Initial` … `item3*` | Quote copy, reader name, subtitle, and avatar initial for each testimonial. If none are supplied, the section stays hidden. |
+| `item1Href` … `item3Href` | Optional URLs linking each reviewer's name to their profile or source quote. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-testimonials` |
+| `titleClass` | `.ghcn-testimonials__title` |
+| `cardClass` | `.ghcn-testimonials__card` |
+
+## Installed files
+
+- `partials/components/testimonial-grid.hbs`
+- `assets/css/components/testimonial-grid.css`

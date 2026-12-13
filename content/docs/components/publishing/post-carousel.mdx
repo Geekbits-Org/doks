@@ -1,0 +1,79 @@
+---
+title: "Post Carousel"
+description: "Smooth CSS scroll-snap horizontal showcase of Ghost posts with previous/next arrow controls and overlay/wide layouts."
+---
+
+<ComponentPreview name="post-carousel" title="Post Carousel" />
+
+## Install
+
+```bash
+npx ghostcn@latest add post-carousel --skip-existing
+```
+
+## Usage
+
+Highlight curated stories in a horizontal scroll-snap track powered by native CSS scroll snapping and lightweight progressive previous/next buttons. Automatically disables arrows at either scroll boundary and respects `prefers-reduced-motion`.
+
+```handlebars
+{{> "components/post-carousel"
+    heading="Curated stories"
+}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Wide', 'Overlay']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/post-carousel"
+    variant="default"
+    heading="Curated stories"
+}}
+```
+
+</Tab>
+<Tab value="Wide">
+
+```handlebars
+{{> "components/post-carousel"
+    variant="wide"
+    heading="Long-form features"
+}}
+```
+
+</Tab>
+<Tab value="Overlay">
+
+```handlebars
+{{> "components/post-carousel"
+    variant="overlay"
+    heading="Editor's picks"
+}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Card style. Values: `default` (3-up), `wide` (2-up), `overlay` (full-bleed gradient cards). Default: `default`. |
+| `heading` | Section heading above the carousel track. Default: `Curated stories`. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-carousel` |
+| `titleClass` | `.ghcn-carousel__title` |
+| `trackClass` | `.ghcn-carousel__track` |
+| `cardClass` | `.ghcn-carousel__card` |
+
+## Installed files
+
+- `partials/components/post-carousel.hbs`
+- `assets/css/components/post-carousel.css`
+- `assets/js/components/post-carousel.js`

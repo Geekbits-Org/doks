@@ -92,13 +92,13 @@ for (const file of files.filter((file) => file.endsWith('.mdx') && path.basename
 
 const centered = new Set([
   'author-stack', 'avatar', 'back-to-top', 'badge', 'breadcrumbs', 'button',
-  'dialog', 'dropdown', 'reading-meta', 'search-trigger', 'share-buttons',
-  'skip-link', 'social-links', 'tag-list', 'theme-toggle', 'tooltip',
+  'dialog', 'drawer', 'dropdown', 'load-more', 'reading-meta', 'search-trigger', 'share-buttons',
+  'skip-link', 'social-links', 'tag-list', 'theme-toggle', 'toast', 'tooltip',
   'visibility-badge',
 ]);
 const compact = new Set([
   'accordion', 'account-card', 'alert', 'author-card', 'callout', 'card',
-  'checkbox', 'empty-state', 'input', 'mobile-dock', 'post-card', 'pull-quote',
+  'checkbox', 'cookie-banner', 'copy-field', 'empty-state', 'input', 'mobile-dock', 'post-card', 'pull-quote',
   'radio-group', 'reader-controls', 'select', 'separator', 'series-nav',
   'skeleton', 'sticky-subscribe', 'subscribe-bar', 'switch', 'tabs',
   'textarea', 'timeline',

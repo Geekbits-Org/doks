@@ -1,0 +1,81 @@
+---
+title: "Koenig Cards"
+description: "Token-aligned theme stylesheet and prose wrapper for all native Ghost Koenig editor cards (bookmark, callout, toggle, gallery, button, file, audio, product, signup, header, blockquote)."
+---
+
+<ComponentPreview name="koenig-cards" title="Koenig Cards" />
+
+## Install
+
+```bash
+npx ghostcn@latest add koenig-cards --skip-existing
+```
+
+## Usage
+
+Wrap `{{content}}` inside `post.hbs` or `page.hbs` (or simply install the stylesheet alongside `.gh-content` / `.ghcn-article-content`) so every native Ghost Koenig editor card inherits your active Ghostcn surface tokens, border radius, accent colors, and dark mode automatically.
+
+```handlebars
+{{#post}}
+{{> "components/koenig-cards"}}
+{{/post}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Editorial', 'Compact', 'Narrow Measure']}>
+<Tab value="Default">
+
+```handlebars
+{{#post}}
+{{> "components/koenig-cards" variant="default"}}
+{{/post}}
+```
+
+</Tab>
+<Tab value="Editorial">
+
+```handlebars
+{{#post}}
+{{> "components/koenig-cards" variant="editorial"}}
+{{/post}}
+```
+
+</Tab>
+<Tab value="Compact">
+
+```handlebars
+{{#post}}
+{{> "components/koenig-cards" variant="compact"}}
+{{/post}}
+```
+
+</Tab>
+<Tab value="Narrow Measure">
+
+```handlebars
+{{#post}}
+{{> "components/koenig-cards" width="narrow"}}
+{{/post}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Prose and card presentation. Values: `default`, `editorial` (italic captions & centered pull-quote rules), `compact` (tighter vertical rhythm). Default: `default`. |
+| `width` | Reading measure preset. Values: `default` (`68ch`), `narrow` (`58ch`), `wide` (`80ch`). Default: `default`. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-koenig` |
+
+## Installed files
+
+- `partials/components/koenig-cards.hbs`
+- `assets/css/components/koenig-cards.css`

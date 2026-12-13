@@ -15,7 +15,7 @@ type CatalogItem = {
 }
 
 const CATALOG: CatalogItem[] = [
-  // Primitives (21)
+  // Primitives (24)
   { slug: "button", title: "Button", category: "primitives", description: "Native button or link with variants, sizes, and disabled states.", variants: "6 variants · 3 sizes" },
   { slug: "card", title: "Card", category: "primitives", description: "Composable content card accepting text or nested Handlebars blocks.", variants: "3 variants · 3 sizes" },
   { slug: "badge", title: "Badge", category: "primitives", description: "Non-interactive status or topic pill label.", variants: "4 variants · 3 sizes" },
@@ -31,19 +31,26 @@ const CATALOG: CatalogItem[] = [
   { slug: "accordion", title: "Accordion", category: "primitives", description: "Zero-JS collapsible disclosure built on native details and summary.", variants: "4 variants · 3 sizes" },
   { slug: "tabs", title: "Tabs", category: "primitives", description: "WAI-ARIA tabbed switcher with underline, pill, and boxed styles.", variants: "3 variants" },
   { slug: "dialog", title: "Dialog", category: "primitives", description: "Accessible modal dialog built on the native HTML dialog element.", variants: "3 variants" },
+  { slug: "drawer", title: "Drawer", category: "primitives", description: "Slide-over side panel built on native HTML dialog with left/right placement.", variants: "2 sides · 3 triggers" },
   { slug: "dropdown", title: "Dropdown", category: "primitives", description: "Accessible action and navigation menu with keyboard dismissal.", variants: "3 variants · 2 alignments" },
+  { slug: "copy-field", title: "Copy Field", category: "primitives", description: "Read-only copyable input with one-click clipboard button for RSS and share links.", variants: "2 variants · 3 sizes" },
+  { slug: "toast", title: "Toast", category: "primitives", description: "Accessible aria-live toast notifications exposing window.ghcnToast().", variants: "4 tones" },
   { slug: "tooltip", title: "Tooltip", category: "primitives", description: "Pure CSS hover and keyboard-focus tooltip for metadata hints and icons.", variants: "4 placements · 2 styles" },
   { slug: "separator", title: "Separator", category: "primitives", description: "Editorial divider with solid, dashed, ornament, and centered label modes.", variants: "4 styles" },
   { slug: "timeline", title: "Timeline", category: "primitives", description: "Vertical editorial timeline for changelogs, milestones, and author bios.", variants: "3 variants" },
   { slug: "skeleton", title: "Skeleton", category: "primitives", description: "Accessible shimmer loading placeholders with reduced-motion support.", variants: "4 presets" },
   { slug: "empty-state", title: "Empty State", category: "primitives", description: "Reusable empty state panel with icon badge, copy, and optional CTA.", variants: "3 variants" },
-  // Publishing (28)
+  // Publishing (33)
   { slug: "hero", title: "Hero", category: "publishing", description: "Publication homepage hero with centered, split, editorial, and cover layouts.", variants: "4 layouts · inline subscribe" },
   { slug: "featured-posts", title: "Featured Posts", category: "publishing", description: "Responsive homepage hero grid backed by Ghost featured posts." },
   { slug: "magazine-grid", title: "Magazine Grid", category: "publishing", description: "Editorial newsroom grid pairing a large lead story with a stacked rail.", variants: "3 variants" },
+  { slug: "category-section", title: "Category Section", category: "publishing", description: "One-line magazine topic block filtered by Ghost tag slug with View All link.", variants: "3 layouts" },
+  { slug: "post-carousel", title: "Post Carousel", category: "publishing", description: "Smooth CSS scroll-snap horizontal post showcase with previous/next controls.", variants: "3 variants" },
   { slug: "tag-bar", title: "Tag Bar", category: "publishing", description: "Horizontal snap-scrolling topic bar populated from public Ghost tags.", variants: "3 variants" },
   { slug: "post-grid", title: "Post Grid", category: "publishing", description: "Responsive post collection composed from post cards." },
   { slug: "post-list", title: "Post List", category: "publishing", description: "Scannable editorial feed of Ghost posts with optional thumbnails.", variants: "4 variants" },
+  { slug: "issue-archive", title: "Issue Archive", category: "publishing", description: "Scannable newsletter back-issue index with tabular dates and access badges.", variants: "3 layouts" },
+  { slug: "load-more", title: "Load More", category: "publishing", description: "Progressive Load More button fetching the next Ghost archive page seamlessly.", variants: "3 variants · 3 sizes" },
   { slug: "post-card", title: "Post Card", category: "publishing", description: "Post preview card with feature image, tag, excerpt, and reading time." },
   { slug: "post-header", title: "Post Header", category: "publishing", description: "Editorial post heading with author metadata, reading time, and cover image." },
   { slug: "reading-meta", title: "Reading Meta", category: "publishing", description: "Compact byline strip combining author, date, reading time, tag, and comments.", variants: "3 variants" },
@@ -52,6 +59,8 @@ const CATALOG: CatalogItem[] = [
   { slug: "series-nav", title: "Series Nav", category: "publishing", description: "Numbered multi-part series box highlighting the active chronological post.", variants: "3 variants" },
   { slug: "pull-quote", title: "Pull Quote", category: "publishing", description: "Editorial pull quote and reader testimonial block with attribution.", variants: "3 variants · 3 sizes" },
   { slug: "comments-section", title: "Comments Section", category: "publishing", description: "Styled surface container wrapping Ghost native comments and count badge.", variants: "3 variants" },
+  { slug: "koenig-cards", title: "Koenig Cards", category: "publishing", description: "Token-aligned theme stylesheet and prose wrapper for all native Ghost Koenig editor cards.", variants: "3 variants · 3 widths" },
+  { slug: "recommendations", title: "Recommendations", category: "publishing", description: "Styled editorial wrapper around Ghost native recommendations for cross-promotion.", variants: "3 variants" },
   { slug: "related-posts", title: "Related Posts", category: "publishing", description: "Related stories by primary tag, with an untagged fallback." },
   { slug: "post-navigation", title: "Post Navigation", category: "publishing", description: "Chronological previous/next story links with no dead ends." },
   { slug: "table-of-contents", title: "Table of Contents", category: "publishing", description: "Progressively enhanced H2/H3 article outline with scroll spy." },
@@ -66,18 +75,23 @@ const CATALOG: CatalogItem[] = [
   { slug: "author-list", title: "Author List", category: "publishing", description: "Publication author directory composed from author cards." },
   { slug: "tag-grid", title: "Tag Grid", category: "publishing", description: "Public tag archive links composed from card and button primitives.", variants: "3 card variants" },
   { slug: "archive-header", title: "Archive Header", category: "publishing", description: "Reusable tag or author archive heading with optional badge and cover.", variants: "3 layouts" },
-  // Membership (10)
+  // Membership (15)
   { slug: "newsletter-form", title: "Newsletter Form", category: "membership", description: "Native Ghost members subscription form with built-in state handling.", variants: "2 examples" },
   { slug: "subscribe-bar", title: "Subscribe Bar", category: "membership", description: "Compact single-row native Ghost members subscribe bar for headers and heroes.", variants: "3 variants · 3 sizes" },
   { slug: "sticky-subscribe", title: "Sticky Subscribe", category: "membership", description: "Scroll-triggered, session-dismissible native Ghost subscribe prompt.", variants: "3 variants" },
   { slug: "pricing-table", title: "Pricing Table", category: "membership", description: "Live Ghost tiers, prices, benefits, and progressive monthly/yearly toggle.", variants: "3 member states" },
   { slug: "tier-comparison", title: "Tier Comparison", category: "membership", description: "Responsive Ghost membership comparison matrix with live prices and Portal CTAs.", variants: "3 variants" },
   { slug: "account-card", title: "Account Card", category: "membership", description: "Signed-in Ghost member profile panel with Portal links and sign-out action.", variants: "3 member states" },
-  { slug: "faq-section", title: "FAQ Section", category: "membership", description: "Zero-JS membership FAQ block with Schema.org FAQPage microdata.", variants: "3 layouts" },
+  { slug: "feature-grid", title: "Feature Grid", category: "membership", description: "3-column editorial value-proposition grid highlighting membership perks.", variants: "3 variants" },
+  { slug: "testimonial-grid", title: "Testimonial Grid", category: "membership", description: "3-column reader testimonial and social-proof grid for landing sections.", variants: "3 variants" },
+  { slug: "banner-cta", title: "Banner CTA", category: "membership", description: "High-contrast full-width promotional banner with optional Ghost Portal trigger.", variants: "3 surfaces" },
+  { slug: "contact-form", title: "Contact Form", category: "membership", description: "Accessible Ghost contact form wired for Formspree, Web3Forms, or webhooks.", variants: "3 layouts" },
+  { slug: "logo-cloud", title: "Logo Cloud", category: "membership", description: "Minimal monochrome press and reader-organization wordmark strip.", variants: "3 variants" },
+  { slug: "faq-section", title: "FAQ Section", category: "membership", description: "Membership FAQ block with shareable anchor links and Schema.org FAQPage microdata.", variants: "3 layouts" },
   { slug: "stat-strip", title: "Stat Strip", category: "membership", description: "Editorial social-proof and publication metrics strip for landing pages.", variants: "3 variants" },
   { slug: "member-cta", title: "Member CTA", category: "membership", description: "Context-aware call to action for visitors, members, and paywalls.", variants: "4 member states" },
   { slug: "visibility-badge", title: "Visibility Badge", category: "membership", description: "Ghost-native Members, Paid, Tier, and Public access indicator pill.", variants: "3 variants · 3 sizes" },
-  // Layout (10)
+  // Layout (11)
   { slug: "site-header", title: "Site Header", category: "layout", description: "Responsive navigation with Ghost search, mobile menu, and member actions.", variants: "2 member states" },
   { slug: "site-footer", title: "Site Footer", category: "layout", description: "Secondary navigation, publication summary, social links, and RSS." },
   { slug: "pagination", title: "Pagination", category: "layout", description: "Accessible drop-in replacement for Ghost’s native pagination partial." },
@@ -85,6 +99,7 @@ const CATALOG: CatalogItem[] = [
   { slug: "social-links", title: "Social Links", category: "layout", description: "Social icon bar reading Ghost accounts plus Bluesky, GitHub, email, and RSS.", variants: "4 variants · 3 sizes" },
   { slug: "theme-toggle", title: "Theme Toggle", category: "layout", description: "Light, dark, and system theme switcher with localStorage persistence.", variants: "3 variants · 3 sizes" },
   { slug: "announcement-bar", title: "Announcement Bar", category: "layout", description: "Dismissible top publication announcement banner with session storage.", variants: "3 variants" },
+  { slug: "cookie-banner", title: "Cookie Banner", category: "layout", description: "Quiet GDPR-friendly cookie consent banner with localStorage and consent event.", variants: "2 layouts" },
   { slug: "mobile-dock", title: "Mobile Dock", category: "layout", description: "Thumb-friendly mobile bottom navigation bar with Search and Portal actions.", variants: "3 variants" },
   { slug: "error-card", title: "Error Card", category: "layout", description: "Drop-in 404/500 page block for Ghost error.hbs with native search trigger.", variants: "3 variants" },
   { slug: "skip-link", title: "Skip Link", category: "layout", description: "WCAG keyboard-accessible Skip to content link hidden until Tab focus.", variants: "2 variants" },

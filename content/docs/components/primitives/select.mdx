@@ -101,6 +101,9 @@ Built on the native `<select>` element for full mobile picker and screen-reader 
 | `option1` / `option2` / `option3` | Built-in options (or pass custom `<option>` tags as a partial block). |
 | `hint` / `hintId` | Helper or validation text and its `aria-describedby` id. |
 | `invalid` / `required` / `disabled` | Boolean form states. |
+| `option1Value` … `option3Value` | Optional explicit `<option value="...">` values for each option (defaults to the label text). |
+| `errorText` | Optional custom validation error message displayed when the field is invalid. |
+| `selected` | Initially selected option index (`1`, `2`, or `3`). |
 
 ## Styling parameters
 
@@ -115,3 +118,4 @@ Built on the native `<select>` element for full mobile picker and screen-reader 
 
 - `partials/components/select.hbs`
 - `assets/css/components/select.css`
+- `assets/js/components/select.js`

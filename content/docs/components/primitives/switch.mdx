@@ -1,6 +1,6 @@
 ---
 title: "Switch"
-description: "Accessible zero-JS native toggle switch (role=switch) with default and selectable card styles."
+description: "Accessible native toggle switch (role=switch) with default/card styles and optional async save with rollback."
 ---
 
 <ComponentPreview name="switch" title="Switch" />
@@ -13,7 +13,7 @@ npx ghostcn@latest add switch --skip-existing
 
 ## Usage
 
-Built on a native `<input type="checkbox" role="switch">` with pure CSS thumb transitions and focus rings — zero JavaScript required. Use `variant="card"` for preference rows.
+Built on a native `<input type="checkbox" role="switch">` with CSS thumb transitions and focus rings — works natively in forms without JS, and progressively supports instant async persistence with rollback when you pass `saveKey`. Use `variant="card"` for preference rows.
 
 ```handlebars
 {{> "components/switch"
@@ -94,6 +94,7 @@ Built on a native `<input type="checkbox" role="switch">` with pure CSS thumb tr
 | `description` | Optional helper text beneath the label. |
 | `name` / `value` | Optional native form attributes. |
 | `checked` / `disabled` | Boolean input states. |
+| `saveKey` | Optional preference key that dispatches `ghcn:save` with `event.detail.waitUntil(promise)` for pending status and automatic rollback on failure. |
 
 ## Styling parameters
 
@@ -107,3 +108,4 @@ Built on a native `<input type="checkbox" role="switch">` with pure CSS thumb tr
 
 - `partials/components/switch.hbs`
 - `assets/css/components/switch.css`
+- `assets/js/components/switch.js`

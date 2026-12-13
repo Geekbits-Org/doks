@@ -1,0 +1,78 @@
+---
+title: "Cookie Banner"
+description: "Quiet GDPR-friendly cookie consent banner with localStorage persistence and a ghcn:consent custom event."
+---
+
+<ComponentPreview name="cookie-banner" title="Cookie Banner" />
+
+## Install
+
+```bash
+npx ghostcn@latest add cookie-banner --skip-existing
+```
+
+## Usage
+
+Place `cookie-banner` near the end of `default.hbs` for publications that run analytics or ad scripts requiring GDPR/ePrivacy consent. Persists the reader's choice (`accepted` or `declined`) in `localStorage` and dispatches a `ghcn:consent` `CustomEvent` on `window` with `{ detail: { accepted: boolean } }`.
+
+```handlebars
+{{> "components/cookie-banner"
+    policyHref="/privacy/"
+    policyLabel="Privacy policy"
+    alwaysVisible=true
+}}
+```
+
+## Variants
+
+<Tabs items={['Floating Card', 'Bottom Bar']}>
+<Tab value="Floating Card">
+
+```handlebars
+{{> "components/cookie-banner"
+    variant="default"
+    policyHref="/privacy/"
+    alwaysVisible=true
+}}
+```
+
+</Tab>
+<Tab value="Bottom Bar">
+
+```handlebars
+{{> "components/cookie-banner"
+    variant="bar"
+    policyHref="/privacy/"
+    acceptLabel="Accept"
+    declineLabel="Decline"
+    alwaysVisible=true
+}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Layout placement. Values: `default` (bottom-left floating card), `bar` (full-width bottom bar). Default: `default`. |
+| `text` | Consent notice copy. |
+| `policyHref` | Optional URL to your privacy or cookie policy page. |
+| `policyLabel` | Policy link text. Default: `Privacy policy`. |
+| `acceptLabel` | Accept button label. Default: `Accept all`. |
+| `declineLabel` | Essential-only button label. Default: `Essential only`. |
+| `alwaysVisible` | Boolean. Renders inline and keeps the banner visible after clicking (ideal for previews). |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-cookie` |
+| `buttonClass` | `.ghcn-cookie__btn` |
+
+## Installed files
+
+- `partials/components/cookie-banner.hbs`
+- `assets/css/components/cookie-banner.css`
+- `assets/js/components/cookie-banner.js`

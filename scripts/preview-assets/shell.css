@@ -120,6 +120,10 @@ body {
 
 #preview-feedback:empty { display: none; }
 
+/* Inside auto-resizing preview iframes, avoid dvh clamps squeezing menus before expansion. */
+.ghcn-dropdown[open] .ghcn-dropdown__menu { max-height: 420px; }
+.ghcn-header__mobile[open] .ghcn-header__panel { max-height: 520px; }
+
 @media (prefers-reduced-motion: reduce) {
   body { transition: none; }
 }

@@ -1,6 +1,6 @@
 ---
 title: "Tooltip"
-description: "Pure CSS hover and keyboard-focus tooltip for metadata hints, icons, and badges."
+description: "Accessible hover, keyboard-focus, and touch-pinnable tooltip with viewport edge-flipping and Escape dismissal."
 ---
 
 <ComponentPreview name="tooltip" title="Tooltip" />
@@ -13,12 +13,12 @@ npx ghostcn@latest add tooltip --skip-existing
 
 ## Usage
 
-Zero-JS CSS tooltip triggered on both mouse hover and keyboard `:focus-within`. Pass `label` for quick text triggers or invoke it as a partial block (`{{#> "components/tooltip"}}`) to wrap an icon or custom badge. Hover or focus the button in the preview above.
+Accessible tooltip triggered on mouse hover, keyboard `:focus-within`, and tap/click pinning — progressively enhanced with `tooltip.js` for Escape dismissal and viewport edge-flipping while still degrading cleanly to CSS without JS. Pass `label` for quick text triggers or invoke it as a partial block (`{{#> "components/tooltip"}}`) to wrap an icon or custom badge. Hover or focus the button in the preview above.
 
 ```handlebars
 {{> "components/tooltip"
     label="Hover or focus me"
-    content="Pure CSS tooltip — accessible via keyboard focus and hover."
+    content="Accessible tooltip with keyboard focus, Escape dismissal, and edge-flipping."
 }}
 ```
 
@@ -90,3 +90,4 @@ Zero-JS CSS tooltip triggered on both mouse hover and keyboard `:focus-within`. 
 
 - `partials/components/tooltip.hbs`
 - `assets/css/components/tooltip.css`
+- `assets/js/components/tooltip.js`

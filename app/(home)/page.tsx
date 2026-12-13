@@ -15,7 +15,7 @@ const categories = [
   },
   {
     title: 'Component Reference',
-    description: 'Explore 69 Ghost-native partials with interactive previews, variants, and theme controls.',
+    description: 'Explore 84 Ghost-native partials with interactive previews, variants, and theme controls.',
     image: '/api.avif',
     href: '/docs/components',
     action: 'Browse components',
@@ -57,7 +57,7 @@ export default function HomePage() {
         <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground md:text-lg md:leading-8">
           Build a Ghost theme with Handlebars components you own.
           <br className="hidden sm:block" />
-          Get started, preview 69 interactive components, or customize them with Tailwind and CSS.
+          Get started, preview 84 interactive components, or customize them with Tailwind and CSS.
         </p>
         <div className="mt-7">
           <CliCopyPill command={`npx ghostcn@${GHOSTCN_VERSION} create my-theme`} />

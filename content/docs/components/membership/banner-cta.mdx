@@ -1,0 +1,103 @@
+---
+title: "Banner CTA"
+description: "High-contrast full-width promotional call-to-action banner for membership launches, books, podcasts, or events."
+---
+
+<ComponentPreview name="banner-cta" title="Banner CTA" />
+
+## Install
+
+```bash
+npx ghostcn@latest add banner-cta --skip-existing
+```
+
+## Usage
+
+Anchor the bottom of your homepage, about page, or article archive with a high-contrast promotional strip. Wire `primaryPortal="signup"` to open Ghost Portal directly, or point `primaryHref` and `secondaryHref` to any custom page, book launch, or event URL.
+
+```handlebars
+{{> "components/banner-cta"
+    eyebrow="Reader-funded publishing"
+    heading="Become a founding supporter"
+    description="Unlock the complete essay archive, weekly podcast episodes, and subscriber discussions."
+    primaryText="Join membership"
+    primaryPortal="signup"
+    secondaryText="Learn more"
+    secondaryHref="/about/"
+}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Accent', 'Outline']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/banner-cta"
+    variant="default"
+    eyebrow="Reader-funded"
+    heading="Become a founding supporter"
+    description="Unlock the full archive and weekly dispatches."
+    primaryText="Join membership"
+    primaryPortal="signup"
+    secondaryText="Learn more"
+}}
+```
+
+</Tab>
+<Tab value="Accent">
+
+```handlebars
+{{> "components/banner-cta"
+    variant="accent"
+    eyebrow="New release"
+    heading="The Annual Print Monograph"
+    description="Pre-order the 240-page linen-bound edition shipping worldwide."
+    primaryText="Reserve a copy"
+    primaryHref="/monograph/"
+}}
+```
+
+</Tab>
+<Tab value="Outline">
+
+```handlebars
+{{> "components/banner-cta"
+    variant="outline"
+    eyebrow="Sponsorships"
+    heading="Partner with our publication"
+    description="Reach 48,000 designers, founders, and independent builders."
+    primaryText="Get media kit"
+    primaryHref="/contact/"
+}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Surface contrast. Values: `default` (inverted dark/light), `accent` (brand primary), `outline` (card surface). Default: `default`. |
+| `eyebrow` | Optional uppercase label above the headline. |
+| `heading` | Primary call-to-action headline. Default: `Become a founding supporter`. |
+| `description` | Optional supporting copy. |
+| `primaryText` | Primary button label. Default: `Join membership`. |
+| `primaryHref` | Primary button URL. Default: `#/portal/signup`. |
+| `primaryPortal` | Optional Ghost `data-portal` attribute value (e.g. `signup`, `signin`, `account/plans`). |
+| `secondaryText` | Optional secondary outline button label. |
+| `secondaryHref` | Secondary button URL. Default: `/about/`. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-banner-cta` |
+| `titleClass` | `.ghcn-banner-cta__title` |
+| `buttonClass` | `.ghcn-banner-cta__btn` |
+
+## Installed files
+
+- `partials/components/banner-cta.hbs`
+- `assets/css/components/banner-cta.css`

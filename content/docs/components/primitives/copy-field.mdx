@@ -1,0 +1,89 @@
+---
+title: "Copy Field"
+description: "Read-only copyable field with one-click clipboard button for RSS URLs, private podcast feeds, or share links."
+---
+
+<ComponentPreview name="copy-field" title="Copy Field" />
+
+## Install
+
+```bash
+npx ghostcn@latest add copy-field --skip-existing
+```
+
+## Usage
+
+Let readers copy an RSS feed URL, private podcast link, or canonical article URL in one click. Uses `navigator.clipboard.writeText()` with a graceful `select()` fallback and swaps the icon to a checkmark for instant confirmation.
+
+```handlebars
+{{> "components/copy-field"
+    label="RSS Feed URL"
+    value="https://example.com/rss/"
+    hint="Paste this URL into NetNewsWire, Feedly, or Readwise Reader."
+}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Filled', 'Large']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/copy-field"
+    variant="default"
+    label="RSS Feed URL"
+    value="https://example.com/rss/"
+}}
+```
+
+</Tab>
+<Tab value="Filled">
+
+```handlebars
+{{> "components/copy-field"
+    variant="filled"
+    label="Private podcast feed"
+    value="https://example.com/podcast/feed.xml"
+}}
+```
+
+</Tab>
+<Tab value="Large">
+
+```handlebars
+{{> "components/copy-field"
+    variant="default"
+    size="lg"
+    label="Share link"
+    value="https://example.com/editorial-design/"
+    buttonText="Copy link"
+}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Surface style. Values: `default`, `filled`. Default: `default`. |
+| `size` | Control scale. Values: `sm`, `default`, `lg`. Default: `default`. |
+| `label` | Optional visible label above the field. |
+| `value` | Read-only string to copy. Default: `https://example.com/rss/`. |
+| `buttonText` | Copy button label. Default: `Copy`. |
+| `hint` | Optional helper text below the input. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-copy-field` |
+| `inputClass` | `.ghcn-copy-field__input` |
+| `buttonClass` | `.ghcn-copy-field__btn` |
+
+## Installed files
+
+- `partials/components/copy-field.hbs`
+- `assets/css/components/copy-field.css`
+- `assets/js/components/copy-field.js`

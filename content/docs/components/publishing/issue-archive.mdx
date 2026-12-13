@@ -1,0 +1,82 @@
+---
+title: "Issue Archive"
+description: "Ultra-scannable newsletter archive index with tabular dates, titles, topic pills, and access badges."
+---
+
+<ComponentPreview name="issue-archive" title="Issue Archive" />
+
+## Install
+
+```bash
+npx ghostcn@latest add issue-archive --skip-existing
+```
+
+## Usage
+
+Give newsletter and monograph publications a clean, chronological back-issue index. Displays tabular publication dates, linked headlines, optional 1-line excerpts, primary tag pills, Ghost member/paid visibility badges, and reading time using the active `posts` loop.
+
+```handlebars
+{{> "components/issue-archive"
+    heading="Complete archive"
+    description="Every weekly issue and long-form essay, sorted newest first."
+}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Compact', 'Cards']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/issue-archive"
+    variant="default"
+    heading="Complete archive"
+    description="Every weekly issue and long-form essay, sorted newest first."
+}}
+```
+
+</Tab>
+<Tab value="Compact">
+
+```handlebars
+{{> "components/issue-archive"
+    variant="compact"
+    heading="All issues"
+}}
+```
+
+</Tab>
+<Tab value="Cards">
+
+```handlebars
+{{> "components/issue-archive"
+    variant="cards"
+    heading="Recent editions"
+}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Row layout. Values: `default`, `compact` (hides excerpts for high density), `cards`. Default: `default`. |
+| `heading` | Optional archive section heading. |
+| `description` | Optional subheading line below the title. |
+| `groupYears` | Boolean. Insert sticky chronological year headings (`<h3>`) automatically via `issue-archive.js`. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-issue-archive` |
+| `titleClass` | `.ghcn-issue-archive__title` |
+| `itemClass` | `.ghcn-issue-archive__item` |
+
+## Installed files
+
+- `partials/components/issue-archive.hbs`
+- `assets/css/components/issue-archive.css`
+- `assets/js/components/issue-archive.js`

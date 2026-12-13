@@ -1,0 +1,100 @@
+---
+title: "Drawer"
+description: "Accessible slide-over side panel built on native HTML <dialog> with left/right placement and backdrop blur."
+---
+
+<ComponentPreview name="drawer" title="Drawer" />
+
+## Install
+
+```bash
+npx ghostcn@latest add drawer --skip-existing
+```
+
+## Usage
+
+Open a sleek slide-over panel for publication navigation, tag filters, or reading preferences using the native HTML `<dialog>` element. Supports Escape dismissal, backdrop click-to-close, focus restoration on close, and custom Handlebars block content via `{{#> "components/drawer"}}`.
+
+```handlebars
+{{> "components/drawer"
+    triggerText="Browse topics"
+    heading="Publication menu"
+    description="Explore sections, back issues, and member perks."
+    body="Place navigation links, topic filters, or reading preferences inside this accessible slide-over drawer."
+    actionText="Subscribe"
+    dataPortal="signup"
+}}
+```
+
+## Variants
+
+<Tabs items={['Right (Default)', 'Left Side', 'Outline Trigger']}>
+<Tab value="Right (Default)">
+
+```handlebars
+{{> "components/drawer"
+    side="right"
+    variant="default"
+    triggerText="Open drawer"
+    heading="Publication menu"
+    description="Quick access to archives and membership."
+    actionText="Subscribe"
+    dataPortal="signup"
+}}
+```
+
+</Tab>
+<Tab value="Left Side">
+
+```handlebars
+{{> "components/drawer"
+    side="left"
+    variant="default"
+    triggerText="Open left panel"
+    heading="Sections"
+    description="Navigate across editorial desks."
+}}
+```
+
+</Tab>
+<Tab value="Outline Trigger">
+
+```handlebars
+{{> "components/drawer"
+    side="right"
+    variant="outline"
+    triggerText="Filter stories"
+    heading="Topics"
+}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `side` | Slide-in edge. Values: `right`, `left`. Default: `right`. |
+| `variant` | Trigger button style. Values: `default`, `outline`, `ghost`. Default: `default`. |
+| `triggerText` | Trigger button label. Default: `Open drawer`. |
+| `heading` | Drawer panel title. Default: `Publication menu`. |
+| `description` | Optional subtitle under the drawer heading. |
+| `body` | Fallback text when not using a Handlebars partial block. |
+| `actionText` | Optional footer action button label. |
+| `actionHref` | Optional footer action URL. Default: `#/portal/signup`. |
+| `dataPortal` | Optional Ghost `data-portal` attribute on the footer action link. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-drawer` |
+| `triggerClass` | `.ghcn-drawer__trigger` |
+| `panelClass` | `.ghcn-drawer__panel` |
+
+## Installed files
+
+- `partials/components/drawer.hbs`
+- `assets/css/components/drawer.css`
+- `assets/js/components/drawer.js`

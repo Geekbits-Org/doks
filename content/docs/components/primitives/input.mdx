@@ -133,6 +133,9 @@ Place this field inside your own form. When supplying `hint`, provide a unique `
 | `invalid` | Boolean invalid state. |
 | `required` | Boolean required state. |
 | `disabled` | Boolean disabled state. |
+| `id` | Optional `id` attribute for the form control. |
+| `autocomplete` | Optional native HTML `autocomplete` token (e.g. `email`, `name`). |
+| `errorText` | Optional custom validation error message displayed when the field is invalid. |
 
 Use unquoted booleans, for example `true` and `false`, rather than strings.
 
@@ -190,5 +193,6 @@ Styling parameters affect only elements that render. See [Style component instan
 
 - `partials/components/input.hbs`
 - `assets/css/components/input.css`
+- `assets/js/components/input.js`
 
 [View the registry source](https://github.com/Geekbits-Org/ghost-ui/blob/22157ccc8ed45a4f0159f4089b6a37755ae935d4/registry/components/input.json)

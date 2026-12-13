@@ -1,0 +1,94 @@
+---
+title: "Toast"
+description: "Accessible aria-live toast notification component exposing window.ghcnToast(message, variant) for site feedback."
+---
+
+<ComponentPreview name="toast" title="Toast" />
+
+## Install
+
+```bash
+npx ghostcn@latest add toast --skip-existing
+```
+
+## Usage
+
+Include `toast` once near the end of `default.hbs` to mount a CSP-safe `aria-live="polite"` notification region and register `window.ghcnToast(message, variant)`. Any script or button with `data-ghcn-toast-trigger` can announce copy confirmations, preference changes, or form feedback.
+
+```handlebars
+{{> "components/toast"
+    variant="default"
+    message="Link copied to clipboard."
+    inline=true
+}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Success', 'Warning', 'Error']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/toast"
+    variant="default"
+    message="Link copied to clipboard."
+    inline=true
+}}
+```
+
+</Tab>
+<Tab value="Success">
+
+```handlebars
+{{> "components/toast"
+    variant="success"
+    message="Reading preferences saved."
+    inline=true
+}}
+```
+
+</Tab>
+<Tab value="Warning">
+
+```handlebars
+{{> "components/toast"
+    variant="warning"
+    message="Your session will expire shortly."
+    inline=true
+}}
+```
+
+</Tab>
+<Tab value="Error">
+
+```handlebars
+{{> "components/toast"
+    variant="error"
+    message="Could not copy link. Try again."
+    inline=true
+}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Tone indicator. Values: `default`, `success`, `warning`, `error`. Default: `default`. |
+| `message` | Initial notification message. Default: `Link copied to clipboard.`. |
+| `inline` | Boolean. Renders inline instead of fixed bottom-right (useful in previews and demos). |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-toast-region` |
+| `toastClass` | `.ghcn-toast` |
+
+## Installed files
+
+- `partials/components/toast.hbs`
+- `assets/css/components/toast.css`
+- `assets/js/components/toast.js`

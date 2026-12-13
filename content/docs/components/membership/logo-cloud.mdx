@@ -1,0 +1,99 @@
+---
+title: "Logo Cloud"
+description: "Minimal monochrome press and reader-organization strip for creator and newsletter landing pages."
+---
+
+<ComponentPreview name="logo-cloud" title="Logo Cloud" />
+
+## Install
+
+```bash
+npx ghostcn@latest add logo-cloud --skip-existing
+```
+
+## Usage
+
+Add subtle editorial credibility below your hero or pricing section without maintaining external SVG logo files. Renders clean typographic wordmarks with hairline borders, elevated cards, or a frameless minimal strip.
+
+```handlebars
+{{> "components/logo-cloud"
+    heading="Read by teams and subscribers at"
+    logo1="Monocle Studio"
+    logo2="Koto Press"
+    logo3="Nordic Craft"
+    logo4="Avenue Labs"
+    logo5="Forma Editions"
+}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Cards', 'Minimal']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/logo-cloud"
+    variant="default"
+    heading="Read by teams and subscribers at"
+    logo1="Monocle Studio"
+    logo2="Koto Press"
+    logo3="Nordic Craft"
+    logo4="Avenue Labs"
+    logo5="Forma Editions"
+}}
+```
+
+</Tab>
+<Tab value="Cards">
+
+```handlebars
+{{> "components/logo-cloud"
+    variant="cards"
+    heading="As featured in"
+    logo1="Monocle Studio"
+    logo2="Koto Press"
+    logo3="Nordic Craft"
+    logo4="Avenue Labs"
+    logo5="Forma Editions"
+}}
+```
+
+</Tab>
+<Tab value="Minimal">
+
+```handlebars
+{{> "components/logo-cloud"
+    variant="minimal"
+    heading="Trusted by independent studios"
+    logo1="Monocle Studio"
+    logo2="Koto Press"
+    logo3="Nordic Craft"
+    logo4="Avenue Labs"
+    logo5="Forma Editions"
+}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Strip style. Values: `default` (hairline rules), `cards` (bordered tiles), `minimal`. Default: `default`. |
+| `heading` | Small uppercase caption above the wordmarks. Default: `Read by teams and subscribers at`. |
+| `logo1` … `logo6` | Up to six organization, press, or partner names. If none are supplied, the section stays hidden. |
+| `logo1Image` … `logo6Image` | Optional image URLs for logo graphics (uses `logoN` as accessible `alt` text). |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-logo-cloud` |
+| `titleClass` | `.ghcn-logo-cloud__title` |
+| `itemClass` | `.ghcn-logo-cloud__item` |
+
+## Installed files
+
+- `partials/components/logo-cloud.hbs`
+- `assets/css/components/logo-cloud.css`

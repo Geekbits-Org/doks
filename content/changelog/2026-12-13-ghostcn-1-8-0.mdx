@@ -1,0 +1,22 @@
+---
+title: Ghostcn 1.8.0
+description: 15 new components (84 total including Koenig Cards), whole-library interaction & mobile polish, Ghost i18n, Ghost Admin custom settings, and reversible asset bundling.
+date: 2026-12-13
+---
+
+## 15 new components (84 total)
+
+Ghostcn now ships **84 Ghost-native partials** with live interactive previews across primitives, publishing, membership, and layout:
+
+- **Publishing & Editorial (6):** [Koenig Cards](/docs/components/publishing/koenig-cards), [Category Section](/docs/components/publishing/category-section), [Post Carousel](/docs/components/publishing/post-carousel), [Issue Archive](/docs/components/publishing/issue-archive), [Load More](/docs/components/publishing/load-more), and [Recommendations](/docs/components/publishing/recommendations).
+- **Membership & Landing (5):** [Feature Grid](/docs/components/membership/feature-grid), [Testimonial Grid](/docs/components/membership/testimonial-grid), [Banner CTA](/docs/components/membership/banner-cta), [Contact Form](/docs/components/membership/contact-form), and [Logo Cloud](/docs/components/membership/logo-cloud).
+- **Primitives & Layout (4):** [Drawer](/docs/components/primitives/drawer), [Copy Field](/docs/components/primitives/copy-field), [Toast](/docs/components/primitives/toast), and [Cookie Banner](/docs/components/layout/cookie-banner).
+
+## Whole-library interaction & Ghost-native upgrades
+
+- **Mobile overlay choreography & a11y:** Coordinated fixed overlays (`mobile-dock`, `cookie-banner`, `sticky-subscribe`, `toast`, `back-to-top`), added `inert` on hidden prompts, guarded closed/invite-only signup flows, and consolidated reduced-motion, forced-colors, RTL, and container-query support across all 84 components.
+- **Ghost i18n & Admin settings:** Added native `{{t "..."}}` translations, starter `locales/en.json`, `data-label-*` hooks for localized JS copy, and 6 Ghost Admin `config.custom` settings (`color_scheme`, `typography`, `content_width`, `show_publication_cover`, `show_post_author`, `footer_copyright`).
+- **Reversible asset bundling & safer CLI:** Added `npm run bundle` / `unbundle` in `theme-tools.mjs` (collapsing component CSS/JS into `assets/built/ghostcn.bundle.{css,js}`), `ghostcn add --dry-run`, and `ghostcn diff --summary / --json / --patch`.
+- **Auto-expanding docs previews:** Interactive previews in the documentation now expand smoothly to fit open dialogs, slide-over drawers, lightboxes, dropdowns, mobile menus, and tooltips without clipping.
+
+[Published package](https://www.npmjs.com/package/ghostcn/v/1.8.0) · [Full source changelog](https://github.com/Geekbits-Org/ghost-ui/blob/main/CHANGELOG.md)

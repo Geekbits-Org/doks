@@ -1,0 +1,91 @@
+---
+title: "Category Section"
+description: "One-line Ghost magazine topic section rendering a header, View All link, and 3-column post grid filtered by tag slug."
+---
+
+<ComponentPreview name="category-section" title="Category Section" />
+
+## Install
+
+```bash
+npx ghostcn@latest add category-section --skip-existing
+```
+
+## Usage
+
+Assemble multi-topic magazine homepages in a single Handlebars line per section. Pass a Ghost `tag` slug to query that topic with `{{#get "posts" filter="tag:..." limit="3"}}`, paired with a clean editorial header and automatic `/tag/<slug>/` archive link.
+
+```handlebars
+{{> "components/category-section"
+    tag="publishing"
+    heading="Publishing & Craft"
+    description="Essays on independent media, typography, and editorial workflow."
+    actionText="Explore topic"
+}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'List', 'Compact']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/category-section"
+    variant="default"
+    tag="publishing"
+    heading="Publishing & Craft"
+    actionText="View all"
+}}
+```
+
+</Tab>
+<Tab value="List">
+
+```handlebars
+{{> "components/category-section"
+    variant="list"
+    tag="design"
+    heading="Design Notes"
+    actionText="All design"
+}}
+```
+
+</Tab>
+<Tab value="Compact">
+
+```handlebars
+{{> "components/category-section"
+    variant="compact"
+    tag="culture"
+    heading="Culture"
+    actionText="See archive"
+}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Layout mode. Values: `default` (3-column cards), `list` (horizontal rows), `compact` (tight headlines). Default: `default`. |
+| `tag` | Ghost tag slug to filter posts (omitting fetches the latest 3 posts). |
+| `heading` | Section heading text. Default: `Featured topic`. |
+| `description` | Optional subheading sentence below the title. |
+| `actionText` | Header archive link label. Default: `View all`. |
+| `href` | Optional custom URL for the header link (defaults to `/tag/<tag>/`). |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-cat-section` |
+| `titleClass` | `.ghcn-cat-section__title` |
+| `gridClass` | `.ghcn-cat-section__grid` |
+| `cardClass` | `.ghcn-cat-section__card` |
+
+## Installed files
+
+- `partials/components/category-section.hbs`
+- `assets/css/components/category-section.css`

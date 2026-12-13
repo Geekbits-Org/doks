@@ -1,0 +1,110 @@
+---
+title: "Feature Grid"
+description: "3-column editorial value-proposition grid highlighting membership perks and publication benefits."
+---
+
+<ComponentPreview name="feature-grid" title="Feature Grid" />
+
+## Install
+
+```bash
+npx ghostcn@latest add feature-grid --skip-existing
+```
+
+## Usage
+
+Communicate what subscribers unlock on your Membership, Subscribe, or Homepage landing sections. Supply publication-owned titles and descriptions — if no items are provided, the section stays hidden. Supports `default` (elevated cards), `minimal` (frameless), and `bordered` (top-rule) styles.
+
+```handlebars
+{{> "components/feature-grid"
+    eyebrow="Membership benefits"
+    heading="What members unlock"
+    description="Independent reporting and deep-dive essays funded directly by readers."
+    item1Title="Full archive access"
+    item1Body="Read every past investigation, monograph, and curated field guide without paywalls."
+    item2Title="Weekly audio editions"
+    item2Body="Listen to narrated long-form essays in your favorite podcast app via a private feed."
+    item3Title="Reader roundtables"
+    item3Body="Join monthly Q&A threads with our editors and guest contributors."
+}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Minimal', 'Bordered']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/feature-grid"
+    variant="default"
+    eyebrow="Membership benefits"
+    heading="What members unlock"
+    description="Independent reporting and deep-dive essays funded directly by readers."
+    item1Title="Full archive access"
+    item1Body="Read every past investigation, monograph, and curated field guide without paywalls."
+    item2Title="Weekly audio editions"
+    item2Body="Listen to narrated long-form essays in your favorite podcast app via a private feed."
+    item3Title="Reader roundtables"
+    item3Body="Join monthly Q&A threads with our editors and guest contributors."
+}}
+```
+
+</Tab>
+<Tab value="Minimal">
+
+```handlebars
+{{> "components/feature-grid"
+    variant="minimal"
+    heading="Why readers subscribe"
+    item1Title="Full archive access"
+    item1Body="Read every past investigation and field guide without paywalls."
+    item2Title="Weekly audio editions"
+    item2Body="Listen to narrated long-form essays in your podcast app."
+    item3Title="Reader roundtables"
+    item3Body="Join monthly Q&A threads with editors and contributors."
+}}
+```
+
+</Tab>
+<Tab value="Bordered">
+
+```handlebars
+{{> "components/feature-grid"
+    variant="bordered"
+    eyebrow="Inside each issue"
+    heading="Built for calm reading"
+    item1Title="Full archive access"
+    item1Body="Read every past investigation and field guide without paywalls."
+    item2Title="Weekly audio editions"
+    item2Body="Listen to narrated long-form essays in your podcast app."
+    item3Title="Reader roundtables"
+    item3Body="Join monthly Q&A threads with editors and contributors."
+}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Card style. Values: `default`, `minimal`, `bordered`. Default: `default`. |
+| `eyebrow` | Optional uppercase label above the heading. |
+| `heading` | Section heading. Default: `What members unlock`. |
+| `description` | Optional subheading copy. |
+| `item1Title` / `item1Body` … `item3Title` / `item3Body` | Headings and descriptions for up to three feature cards. If none are supplied, the section stays hidden. |
+| `item1Href` … `item3Href` | Optional "Explore …" destination links for each feature card. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-feature-grid` |
+| `titleClass` | `.ghcn-feature-grid__title` |
+| `itemClass` | `.ghcn-feature-grid__item` |
+
+## Installed files
+
+- `partials/components/feature-grid.hbs`
+- `assets/css/components/feature-grid.css`

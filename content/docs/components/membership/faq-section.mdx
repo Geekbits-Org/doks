@@ -1,6 +1,6 @@
 ---
 title: "FAQ Section"
-description: "Zero-JS membership FAQ block with native details disclosures and Schema.org FAQPage microdata."
+description: "Membership FAQ block with native details disclosures, shareable anchor links, and Schema.org FAQPage microdata."
 ---
 
 <ComponentPreview name="faq-section" title="FAQ Section" />
@@ -13,13 +13,19 @@ npx ghostcn@latest add faq-section --skip-existing
 
 ## Usage
 
-Place right below `pricing-table` or `tier-comparison` to answer billing, cancellation, and newsletter delivery questions. Uses native `<details>`/`<summary>` with zero JavaScript and includes `Schema.org FAQPage` microdata for search engines.
+Place right below `pricing-table` or `tier-comparison` to answer billing, cancellation, and newsletter delivery questions. Uses native `<details>`/`<summary>` with `Schema.org FAQPage` microdata and progressive JS that opens and scrolls to matching hash anchors (`#anchor1`–`#anchor4`). Supply at least one question/answer pair — if omitted, the block stays hidden so demo copy never leaks onto live pages.
 
 ```handlebars
 {{> "components/faq-section"
     eyebrow="Membership FAQ"
     heading="Frequently asked questions"
     description="Everything you need to know about free and paid subscriptions."
+    q1="Can I cancel anytime?"
+    a1="Yes. Manage or cancel your membership in two clicks from your account page — no emails required."
+    q2="What comes with a paid tier?"
+    a2="Full archive access, weekly deep-dive dispatches, and subscriber-only discussion threads."
+    q3="Do you offer annual billing?"
+    a3="Yes. Switching to annual billing saves two months compared to monthly renewals."
 }}
 ```
 
@@ -34,6 +40,12 @@ Place right below `pricing-table` or `tier-comparison` to answer billing, cancel
     eyebrow="Membership FAQ"
     heading="Frequently asked questions"
     description="Everything you need to know about free and paid subscriptions."
+    q1="Can I cancel anytime?"
+    a1="Yes. Manage or cancel your membership in two clicks from your account page — no emails required."
+    q2="What comes with a paid tier?"
+    a2="Full archive access, weekly deep-dive dispatches, and subscriber-only discussion threads."
+    q3="Do you offer annual billing?"
+    a3="Yes. Switching to annual billing saves two months compared to monthly renewals."
 }}
 ```
 
@@ -45,6 +57,10 @@ Place right below `pricing-table` or `tier-comparison` to answer billing, cancel
     variant="bordered"
     heading="Common questions"
     description="Hairline rules keep editorial landing pages clean and scannable."
+    q1="Can I cancel anytime?"
+    a1="Yes. Manage or cancel your membership in two clicks from your account page."
+    q2="How often do issues arrive?"
+    a2="One flagship essay every Tuesday plus curated weekend field notes."
 }}
 ```
 
@@ -57,6 +73,10 @@ Place right below `pricing-table` or `tier-comparison` to answer billing, cancel
     eyebrow="Support"
     heading="Questions about membership?"
     description="Two-column desktop layout pairing the intro beside the expandable answers."
+    q1="Can I switch plans later?"
+    a1="Upgrade, downgrade, or switch between monthly and yearly billing anytime in Portal."
+    q2="Are team subscriptions available?"
+    a2="Contact our editorial desk for multi-seat studio and newsroom plans."
 }}
 ```
 
@@ -71,7 +91,8 @@ Place right below `pricing-table` or `tier-comparison` to answer billing, cancel
 | `eyebrow` | Optional uppercase label above the title. |
 | `heading` | Section heading. Default: `Frequently asked questions`. |
 | `description` | Optional introductory copy. |
-| `q1` / `a1` … `q4` / `a4` | Question and answer pairs (items 1–3 provide sensible membership defaults if omitted). |
+| `q1` / `a1` … `q4` / `a4` | Question and answer pairs. Omitted items are not rendered; if none are supplied, the section stays hidden. |
+| `anchor1` … `anchor4` | Optional element IDs for shareable `#anchor` links that automatically open the matching disclosure. |
 
 ## Styling parameters
 
@@ -85,3 +106,4 @@ Place right below `pricing-table` or `tier-comparison` to answer billing, cancel
 
 - `partials/components/faq-section.hbs`
 - `assets/css/components/faq-section.css`
+- `assets/js/components/faq-section.js`

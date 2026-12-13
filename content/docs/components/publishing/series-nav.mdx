@@ -13,11 +13,12 @@ npx ghostcn@latest add series-nav --skip-existing
 
 ## Usage
 
-Drop inside `{{#post}}` for multi-part essays, serialized newsletters, or tutorial guides. Queries Ghost posts sharing `seriesSlug` (or the current post's `primary_tag.slug`) ordered chronologically (`published_at asc`) and highlights the active post automatically.
+Drop inside `{{#post}}` for multi-part essays, serialized newsletters, or tutorial guides. Supply `seriesSlug` (or opt in with `usePrimaryTag=true`) to query Ghost posts ordered chronologically (`published_at asc`) and highlight the active installment automatically.
 
 ```handlebars
 {{#post}}
 {{> "components/series-nav"
+    seriesSlug="editorial"
     eyebrow="Series"
     heading="Building an Independent Publication"
 }}
@@ -33,6 +34,7 @@ Drop inside `{{#post}}` for multi-part essays, serialized newsletters, or tutori
 {{#post}}
 {{> "components/series-nav"
     variant="default"
+    seriesSlug="editorial"
     eyebrow="Series"
     heading="Building an Independent Publication"
 }}
@@ -46,6 +48,7 @@ Drop inside `{{#post}}` for multi-part essays, serialized newsletters, or tutori
 {{#post}}
 {{> "components/series-nav"
     variant="outline"
+    seriesSlug="editorial"
     eyebrow="3-Part Guide"
     heading="Building an Independent Publication"
 }}
@@ -59,6 +62,7 @@ Drop inside `{{#post}}` for multi-part essays, serialized newsletters, or tutori
 {{#post}}
 {{> "components/series-nav"
     variant="compact"
+    seriesSlug="editorial"
     eyebrow="Series"
     heading="Building an Independent Publication"
 }}
@@ -73,7 +77,9 @@ Drop inside `{{#post}}` for multi-part essays, serialized newsletters, or tutori
 | Parameter | Behavior |
 | --- | --- |
 | `variant` | Box presentation. Values: `default`, `outline`, `compact`. Default: `default`. |
-| `seriesSlug` | Optional Ghost tag slug to query. Falls back to `primary_tag.slug`. |
+| `seriesSlug` | Ghost tag slug to query for the series. Required unless `usePrimaryTag=true`. |
+| `usePrimaryTag` | Boolean. Opt in to querying the current post's `primary_tag.slug` when `seriesSlug` is omitted. |
+| `archiveHref` | Optional link to a full series archive when a series spans more than 100 installments. |
 | `eyebrow` | Small uppercase label above the title. Default: `Series`. |
 | `heading` | Optional series title override. Falls back to `primary_tag.name`. |
 
@@ -90,3 +96,4 @@ Drop inside `{{#post}}` for multi-part essays, serialized newsletters, or tutori
 
 - `partials/components/series-nav.hbs`
 - `assets/css/components/series-nav.css`
+- `assets/js/components/series-nav.js`

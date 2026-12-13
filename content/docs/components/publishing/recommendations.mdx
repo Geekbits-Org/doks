@@ -1,0 +1,83 @@
+---
+title: "Recommendations"
+description: "Styled editorial wrapper around Ghost native {{recommendations}} for cross-publication discovery."
+---
+
+<ComponentPreview name="recommendations" title="Recommendations" />
+
+## Install
+
+```bash
+npx ghostcn@latest add recommendations --skip-existing
+```
+
+## Usage
+
+Style Ghost's native `{{recommendations}}` helper (Ghost 5.62+) with crisp favicon badges, balanced row dividers, and hover highlights. Add recommended sites in **Ghost Admin → Settings → Recommendations**, then drop this partial onto your About, Membership, or Homepage template.
+
+```handlebars
+{{> "components/recommendations"
+    eyebrow="Reading list"
+    heading="Recommended publications"
+    description="Independent newsletters and journals our editorial team reads every week."
+}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Minimal', 'Muted']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/recommendations"
+    variant="default"
+    eyebrow="Reading list"
+    heading="Recommended publications"
+    description="Independent newsletters and journals we read every week."
+}}
+```
+
+</Tab>
+<Tab value="Minimal">
+
+```handlebars
+{{> "components/recommendations"
+    variant="minimal"
+    heading="Publications we recommend"
+}}
+```
+
+</Tab>
+<Tab value="Muted">
+
+```handlebars
+{{> "components/recommendations"
+    variant="muted"
+    eyebrow="Curated"
+    heading="Recommended reading"
+}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Surface framing. Values: `default`, `minimal`, `muted`. Default: `default`. |
+| `eyebrow` | Optional uppercase label above the heading. |
+| `heading` | Section heading text. Default: `Recommended reading`. |
+| `description` | Optional introductory sentence. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-recs` |
+| `titleClass` | `.ghcn-recs__title` |
+
+## Installed files
+
+- `partials/components/recommendations.hbs`
+- `assets/css/components/recommendations.css`

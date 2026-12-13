@@ -1,0 +1,81 @@
+---
+title: "Load More"
+description: "Progressive Load More pagination button that fetches the next Ghost archive page and appends post cards with zero-JS fallback."
+---
+
+<ComponentPreview name="load-more" title="Load More" />
+
+## Install
+
+```bash
+npx ghostcn@latest add load-more --skip-existing
+```
+
+## Usage
+
+Drop `load-more` directly beneath `post-grid`, `post-list`, or `issue-archive` on any paginated Ghost template (`index.hbs`, `tag.hbs`, `author.hbs`). When JavaScript is enabled, clicking fetches the next archive page via Ghost's native `{{page_url next}}` URL and appends the new story cards seamlessly. On the last page, the button automatically hides; without JavaScript, it navigates normally as a standard `rel="next"` link.
+
+```handlebars
+{{> "components/load-more"
+    label="Load more stories"
+    loadingLabel="Loading more..."
+}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Primary', 'Minimal']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/load-more"
+    variant="default"
+    label="Load more stories"
+}}
+```
+
+</Tab>
+<Tab value="Primary">
+
+```handlebars
+{{> "components/load-more"
+    variant="primary"
+    label="Load more stories"
+}}
+```
+
+</Tab>
+<Tab value="Minimal">
+
+```handlebars
+{{> "components/load-more"
+    variant="minimal"
+    label="More articles"
+}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Button style. Values: `default`, `primary`, `minimal`. Default: `default`. |
+| `size` | Button scale. Values: `sm`, `default`, `lg`. Default: `default`. |
+| `label` | Idle button label text. Default: `Load more stories`. |
+| `loadingLabel` | Label shown while fetching the next page. Default: `Loading...`. |
+| `target` | Optional CSS selector for the card container to append into (auto-detects `[data-ghcn-feed]`, `.ghcn-post-grid__grid`, `.ghcn-post-list__items`, and `.ghcn-issue-archive__list`). |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-load-more` |
+| `buttonClass` | `.ghcn-load-more__btn` |
+
+## Installed files
+
+- `partials/components/load-more.hbs`
+- `assets/css/components/load-more.css`
+- `assets/js/components/load-more.js`

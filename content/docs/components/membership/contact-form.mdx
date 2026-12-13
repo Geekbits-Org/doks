@@ -1,0 +1,98 @@
+---
+title: "Contact Form"
+description: "Accessible drop-in Ghost contact form wired for Formspree, Web3Forms, or any custom POST endpoint."
+---
+
+<ComponentPreview name="contact-form" title="Contact Form" />
+
+## Install
+
+```bash
+npx ghostcn@latest add contact-form --skip-existing
+```
+
+## Usage
+
+Ghost does not ship a built-in contact form endpoint, so themes typically integrate with Formspree, Web3Forms, Basin, or a custom webhook. Drop `contact-form` into `page-contact.hbs` and pass your POST endpoint via `action`. Includes a hidden `_gotcha` honeypot field, accessible `<label>` pairings, and an optional topic selector.
+
+```handlebars
+{{> "components/contact-form"
+    eyebrow="Contact"
+    heading="Get in touch"
+    description="Have a story tip, sponsorship inquiry, or membership question? Send us a note."
+    action="https://formspree.io/f/your-form-id"
+    buttonText="Send message"
+}}
+```
+
+## Variants
+
+<Tabs items={['Default', 'Split', 'Minimal']}>
+<Tab value="Default">
+
+```handlebars
+{{> "components/contact-form"
+    variant="default"
+    eyebrow="Contact"
+    heading="Get in touch"
+    action="https://formspree.io/f/your-form-id"
+}}
+```
+
+</Tab>
+<Tab value="Split">
+
+```handlebars
+{{> "components/contact-form"
+    variant="split"
+    eyebrow="Editorial desk"
+    heading="Write to the editors"
+    description="Pitch a feature, request a correction, or inquire about syndication."
+    action="https://formspree.io/f/your-form-id"
+}}
+```
+
+</Tab>
+<Tab value="Minimal">
+
+```handlebars
+{{> "components/contact-form"
+    variant="minimal"
+    heading="Send a note"
+    hideTopic=true
+    action="https://formspree.io/f/your-form-id"
+}}
+```
+
+</Tab>
+</Tabs>
+
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `variant` | Layout mode. Values: `default` (card), `split` (2-column desktop), `minimal` (frameless). Default: `default`. |
+| `action` | Form `POST` endpoint URL (Formspree, Web3Forms, Basin, etc.). |
+| `eyebrow` | Optional uppercase label above the title. |
+| `heading` | Form heading. Default: `Get in touch`. |
+| `description` | Optional introductory sentence. |
+| `placeholder` | Message `<textarea>` placeholder text. |
+| `buttonText` | Submit button label. Default: `Send message`. |
+| `hideTopic` | Boolean. Omits the topic `<select>` field when `true`. |
+| `asyncSubmit` | Boolean. Submit via `fetch` to an endpoint returning HTTP 2xx, preserving the draft on failure. |
+| `contactHref` | Optional fallback contact link (e.g. `mailto:`) rendered when no POST `action` endpoint is configured. |
+
+## Styling parameters
+
+| Parameter | Target |
+| --- | --- |
+| `class` | Component root — `.ghcn-contact` |
+| `titleClass` | `.ghcn-contact__title` |
+| `inputClass` | `.ghcn-contact__input` |
+| `buttonClass` | `.ghcn-contact__btn` |
+
+## Installed files
+
+- `partials/components/contact-form.hbs`
+- `assets/css/components/contact-form.css`
+- `assets/js/components/contact-form.js`
