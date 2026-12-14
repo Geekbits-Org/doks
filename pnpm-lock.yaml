@@ -73,8 +73,8 @@ importers:
         specifier: 16.4.6
         version: 16.4.6(@typescript-eslint/parser@8.72.1(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3)
       ghostcn:
-        specifier: 1.7.0
-        version: 1.7.0
+        specifier: 1.8.0
+        version: 1.8.0
       prettier:
         specifier: ^3.9.10
         version: 3.9.10
@@ -2490,8 +2490,8 @@ packages:
   get-tsconfig@4.14.3:
     resolution: {integrity: sha512-++QEw4DIY7WGoukz+/+A/8dGYPT9l9yIadnmSgZ8Rjr3YVSVDipQSO9CdnJo9ePqFqUUqh+wk9uIaoiAwsiPkA==}
 
-  ghostcn@1.7.0:
-    resolution: {integrity: sha512-W5Ei6d0LydqBxdIt6hZqboY3ODotTrbtxUDmmhGAcoqP+0HoBh9vyWsJcPG6KGEQKtw8GWgq8gKLKS1lix0WMw==}
+  ghostcn@1.8.0:
+    resolution: {integrity: sha512-BiL2I6gVUcN5V5pabGKerj4H66b5s/IzmwgLmelvBON5VX1u62a1MzcT9O+bzTyNE10VBmitPf/rHtdtgn3P8g==}
     hasBin: true
 
   github-slugger@2.0.0:
@@ -6654,7 +6654,7 @@ snapshots:
     dependencies:
       resolve-pkg-maps: 1.0.0
 
-  ghostcn@1.7.0:
+  ghostcn@1.8.0:
     dependencies:
       chalk: 4.1.2
       commander: 12.1.0
