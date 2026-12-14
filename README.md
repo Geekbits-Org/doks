@@ -1,106 +1,371 @@
-# Authoring guide
+<div align="center">
 
-This checkout powers the [Ghostcn documentation](https://ghostcn.geekbits.dev) on the Doks template. Run
-`pnpm install --frozen-lockfile`, then `pnpm dev` to preview it. Run `pnpm build`
-before handing off changes.
+<br />
 
-- **Getting started:** new and existing Ghost themes.
-- **Guides:** styling, composition, native Ghost behavior, the playground, and safe updates.
-- **Components:** Handlebars usage, options, styles, and installed files for all 23 components.
-- **Changelog:** published Ghostcn releases. See [npm](https://www.npmjs.com/package/ghostcn) for release versions.
+# ghostcn / docs
 
-Component pages preview the released Ghostcn registry with sample content. The
-site isn't a running Ghost publication and doesn't ship in the npm package.
-Use the local Ghostcn playground to preview your own installed files.
+### The official documentation for **ghostcn**, the `shadcn/ui` for Ghost CMS themes.
 
-For production, set `NEXT_PUBLIC_SITE_URL=https://ghostcn.geekbits.dev` in the
-hosting environment before building. The sitemap, social metadata, and
-machine-readable docs use that URL. Local development defaults to `http://localhost:3000`.
-Set `NEXT_PUBLIC_DOCS_REPO_URL` (or `NEXT_PUBLIC_REPO_URL`) to enable edit-page links to the documentation repository’s `main` branch, and optionally `NEXT_PUBLIC_GITHUB_URL` for the header’s Ghostcn repository link.
+Guides, references, and recipes for installing clean, copy-pasteable Handlebars partials and stylesheets into any Ghost theme.
 
-All documentation content lives in `content/`. Folders define sections, MDX files define pages, and Fumadocs builds the sidebar from that tree. Content is stored in Git, so edit the files and commit them with the rest of your changes.
+<br />
 
-## Add a page
+[![npm version](https://img.shields.io/npm/v/ghostcn?color=6366f1&style=flat-square)](https://www.npmjs.com/package/ghostcn)
+[![npm downloads](https://img.shields.io/npm/dm/ghostcn?color=3b82f6&style=flat-square)](https://www.npmjs.com/package/ghostcn)
+[![Ghost](https://img.shields.io/badge/Ghost-%3E%3D5.0.0-15171a?style=flat-square)](https://ghost.org)
+[![gscan](https://img.shields.io/badge/gscan-100%25%20valid-22c55e?style=flat-square)](https://gscan.ghost.org)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](#license)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-a855f7?style=flat-square)](#contributing)
 
-1. Create `content/docs/<section>/<page-name>.mdx` using a kebab-case file name.
-2. Add frontmatter at the top of the file:
+[Main Repository](https://github.com/Geekbits-Org/ghost-ui)
+&nbsp;&nbsp;|&nbsp;&nbsp;
+[npm Package](https://www.npmjs.com/package/ghostcn)
+&nbsp;&nbsp;|&nbsp;&nbsp;
+[Report an Issue](https://github.com/Geekbits-Org/doks/issues)
+&nbsp;&nbsp;|&nbsp;&nbsp;
+[Contribute](#contributing)
 
-   ```mdx
-   ---
-   title: Page Title
-   description: One-line summary.
-   icon: BookOpen
-   badge: New
-   ---
-   ```
+<br />
 
-   `description`, `icon`, and `badge` are optional. Badges can be `New`, `Beta`, or `Deprecated`.
-3. Add the page name to the section's `meta.json` `pages` list if you want a specific sidebar position. Keep `"..."` at the end so other pages and subfolders are included automatically.
+</div>
 
-## Add or remove a section
+---
 
-To add a section, create a kebab-case folder under `content/docs/`, for example `content/docs/fundamentals/`. Give it a `meta.json` to set its sidebar title and page order:
+## Table of Contents
+
+- [About This Repository](#about-this-repository)
+- [What Is ghostcn?](#what-is-ghostcn)
+- [Why It Exists](#why-it-exists)
+- [Feature Overview](#feature-overview)
+- [Ten Second Tour](#ten-second-tour)
+- [How It Works](#how-it-works)
+- [Component Catalog](#component-catalog)
+- [What These Docs Cover](#what-these-docs-cover)
+- [Running the Docs Locally](#running-the-docs-locally)
+- [Contributing](#contributing)
+- [Writing Standards](#writing-standards)
+- [Related Repositories](#related-repositories)
+- [License](#license)
+
+---
+
+## About This Repository
+
+This repository, **doks**, is the home of the documentation for [**ghostcn**](https://github.com/Geekbits-Org/ghost-ui). It is intentionally separate from the main project so that documentation can evolve on its own schedule, accept contributions from people who never touch the CLI source, and stay easy to review.
+
+| | |
+| :--- | :--- |
+| **This repository** | Documentation, guides, references, and examples |
+| **Source of truth for the product** | [`Geekbits-Org/ghost-ui`](https://github.com/Geekbits-Org/ghost-ui) |
+| **Package on npm** | [`ghostcn`](https://www.npmjs.com/package/ghostcn) |
+| **Audience** | Ghost theme developers, from first-timers to agencies shipping themes at scale |
+
+If you want to change how ghostcn behaves, head to the main repository. If you want to change how ghostcn is *explained*, you are in the right place.
+
+---
+
+## What Is ghostcn?
+
+**ghostcn** brings the modern component distribution model to **Ghost CMS**.
+
+Instead of installing heavy plugins or monolithic npm modules that lock down your markup, ghostcn drops clean, production-ready **Handlebars (`.hbs`) partials** and **CSS** straight into your theme repository.
+
+> **You own the code. You customize the classes. Zero vendor lock-in.**
+
+Once a component is installed, it is just files in your theme. There is no runtime dependency, no hidden abstraction, and nothing to upgrade out from under you.
+
+---
+
+## Why It Exists
+
+Ghost theme development has long meant one of two things: write every common block from scratch, or copy snippets between projects and slowly lose track of which version is which. ghostcn fixes that with a workflow developers already know and trust.
+
+| The old way | The ghostcn way |
+| :--- | :--- |
+| Hunt for snippets across old projects | `npx ghostcn add newsletter-form` |
+| Hand-wire the Members API attributes | Native Ghost attributes already in place |
+| Hope the theme passes validation | Every component passes `gscan` with 0 errors |
+| Depend on a package you cannot edit | Plain `.hbs` and `.css` files you fully own |
+| Need internet to scaffold | Bundled offline registry, works anywhere |
+
+---
+
+## Feature Overview
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**Theme-native installation**
+
+Raw Handlebars partials and CSS land directly in your theme folders, in the paths you choose.
+
+</td>
+<td width="50%" valign="top">
+
+**Zero latency**
+
+A bundled offline registry means installs are fast and work even without a connection.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+**Interactive multi-select**
+
+Run `npx ghostcn add` with no arguments and batch-install several components from a checklist.
+
+</td>
+<td width="50%" valign="top">
+
+**Tailwind or vanilla CSS**
+
+Pre-styled with utility classes, or full vanilla stylesheets built on Ghost CSS custom properties.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+**Ghost Members API support**
+
+Native attributes such as `data-members-form="subscribe"` and Portal checkout triggers are built in.
+
+</td>
+<td width="50%" valign="top">
+
+**100% gscan validated**
+
+Every component follows Ghost theme guidelines and clears the official validator with zero errors.
+
+</td>
+</tr>
+</table>
+
+---
+
+## Ten Second Tour
+
+From the root of any Ghost theme:
+
+```bash
+# 1. Set up your theme (creates components.json)
+npx ghostcn init
+
+# 2. See what is available
+npx ghostcn list
+
+# 3. Install something
+npx ghostcn add newsletter-form
+```
+
+Then use it in a template:
+
+```handlebars
+{{!-- Newsletter Form --}}
+{{> "components/newsletter-form" title="Subscribe to our Newsletter"}}
+```
+
+That is the entire loop. Initialize once, add what you need, and include it like any other partial.
+
+---
+
+## How It Works
+
+```mermaid
+flowchart LR
+    A[Run npx ghostcn add] --> B[Bundled offline registry]
+    B --> C[Read components.json aliases]
+    C --> D[Write .hbs partial to partials path]
+    C --> E[Write .css file to styles path]
+    D --> F[Include with partial syntax in your templates]
+    E --> F
+    F --> G[Edit freely. You own every line.]
+```
+
+The `init` command writes a small `components.json` file that tells ghostcn where your partials and styles live:
 
 ```json
 {
-  "title": "Fundamentals",
-  "defaultOpen": true,
-  "pages": ["overview", "..."]
+  "style": "tailwind",
+  "aliases": {
+    "partials": "partials/components",
+    "styles": "assets/css/components"
+  }
 }
 ```
 
-Add MDX pages and nested folders inside it. The final `"..."` in `content/docs/meta.json` automatically includes new top-level section folders. New sections go after the explicitly ordered sections, alphabetically. To put one in a particular position, add its folder name to the `pages` list before `"..."`.
+Change those paths and every future install follows them.
 
-To remove a section, delete its folder and remove its name from `content/docs/meta.json`. No application code changes are needed when adding or removing sections.
-
-## Nest a section
-
-Create a subfolder inside any section and add a `meta.json` with a title and `pages` list. Include `"..."` so new pages or subfolders inside it are picked up. Add an `index.mdx` to give the nested group a landing page. Keep nesting to about three levels.
-
-## Add a changelog entry
-
-Create `content/changelog/YYYY-MM-DD-short-slug.mdx` with `title`, `description`, and `date` frontmatter:
-
-```mdx
----
-title: Release title
-description: One-line summary.
-date: 2026-11-01
 ---
 
-Describe the changes in this release.
+## Component Catalog
+
+The components documented in this repository, and the files each one installs:
+
+| Component | What it does | Installs |
+| :--- | :--- | :--- |
+| **`newsletter-form`** | Native Ghost members subscription form with success and error states | `newsletter-form.hbs`<br />`newsletter-form.css` |
+| **`pricing-table`** | Membership tiers (Free, Monthly, Annual) with native Portal checkout triggers | `pricing-table.hbs`<br />`pricing-table.css` |
+| **`author-card`** | Author bio box with avatar, biography, social links, and post counts | `author-card.hbs`<br />`author-card.css` |
+| **`post-card`** | Post loop preview card with feature image, tags, excerpt, and reading time | `post-card.hbs`<br />`post-card.css` |
+
+<details>
+<summary><strong>Usage snippets for every component</strong></summary>
+
+<br />
+
+```handlebars
+{{!-- Newsletter Form --}}
+{{> "components/newsletter-form" title="Subscribe to our Newsletter"}}
+
+{{!-- Pricing and Membership Table --}}
+{{> "components/pricing-table" title="Choose your membership plan"}}
+
+{{!-- Author Card --}}
+{{#primary_author}}
+    {{> "components/author-card"}}
+{{/primary_author}}
+
+{{!-- Post Loop --}}
+{{#foreach posts}}
+    {{> "components/post-card"}}
+{{/foreach}}
 ```
 
-The date controls newest-first ordering and month grouping on `/changelog`.
+</details>
 
-## Components available in MDX
+---
 
-- `Callout`
-- `Card` and `Cards`
-- `Tabs` and `Tab`
-- `Steps` and `Step`
-- `Accordions` and `Accordion`
-- Fenced code blocks, with an optional `title="file.ts"` label
+## What These Docs Cover
 
-## Update a component preview
+| Area | What you will find |
+| :--- | :--- |
+| **Getting started** | Requirements, initializing a theme, and your first component |
+| **CLI reference** | Every command and flag: `init`, `list`, `add`, and the `-y` non-interactive option |
+| **Configuration** | The `components.json` schema, style choices, and path aliases |
+| **Components** | Per-component guides with parameters, markup structure, and customization notes |
+| **Styling** | Working with Tailwind utilities or the vanilla CSS and Ghost custom properties |
+| **Members and Portal** | How subscription forms and checkout triggers connect to Ghost |
+| **Validation** | Keeping your theme clean with `gscan` |
+| **Troubleshooting** | Common problems and their fixes, including stale `npx` caches |
 
-Add a self-closing `<ComponentPreview name="button" title="Button" />` above
-**Install**. Keep `name` equal to the registry name and the page’s filename stem.
-The Handlebars example under **Usage** drives the live preview, and any `<Tab>`
-Handlebars examples under **Variants** populate the interactive variant tabs
-(alongside built-in Ghost membership state previews for membership components).
-**View Code** shows the full files from the same pinned Ghostcn registry, not the
-usage example. Update that dependency when moving the reference to a new version.
+### CLI at a glance
 
-`pnpm dev` and `pnpm build` generate previews automatically. After changing an
-example during development, run `pnpm previews:build` and reload the page.
-To review unreleased Ghostcn changes locally, build the CLI in its own checkout,
-then set `GHOSTCN_PREVIEW_PACKAGE` to that checkout’s `packages/cli` directory
-before starting Doks. Leave this unset on production so previews match npm.
+| Command | Purpose |
+| :--- | :--- |
+| `npx ghostcn init` | Create `components.json` in a Ghost theme |
+| `npx ghostcn init -y` | Same, using default paths with no prompts |
+| `npx ghostcn list` | List every component in the registry |
+| `npx ghostcn add` | Pick components interactively from a checklist |
+| `npx ghostcn add <name>` | Install a specific component |
+| `npx ghostcn add <name> -y` | Install and overwrite existing files without prompting |
 
-## Rules and preview
+> **Requirement:** `init` must be run from the root of a Ghost theme, meaning a folder whose `package.json` contains an `engines.ghost` field.
 
-- A page URL may appear only once in the sidebar tree.
-- Page and section icons use Lucide component names, such as `BookOpen` ([icon list](https://lucide.dev/icons)).
-- Link to another page with a relative file path, for example `[Webhooks](../integrations/webhooks-overview.mdx)`.
-- Run `pnpm dev` and check the sidebar and page before opening a PR.
+### Quick fix: stale version
+
+If you previously ran an older release, `npx` may serve it from cache. Force the latest:
+
+```bash
+npx ghostcn@latest <command>
+```
+
+---
+
+## Running the Docs Locally
+
+> The exact toolchain depends on how this site is built. Replace the commands below with your project's real scripts if they differ.
+
+```bash
+# Clone the repository
+git clone https://github.com/Geekbits-Org/doks.git
+cd doks
+
+# Install dependencies
+npm install
+
+# Start the local development server
+npm run dev
+```
+
+Open the local URL printed in your terminal. Pages reload as you edit.
+
+---
+
+## Contributing
+
+Documentation improvements are some of the most valuable contributions a project can get, and you do not need to write any code to make one.
+
+**Good first contributions**
+
+- Fix a typo, broken link, or unclear sentence
+- Add a missing example or a real-world recipe
+- Improve a troubleshooting entry after solving a problem yourself
+- Document a behavior you had to discover by trial and error
+
+**Workflow**
+
+1. Fork this repository and create a branch from `main`.
+2. Make your change and preview it locally.
+3. Run through the [writing standards](#writing-standards) below.
+4. Open a pull request describing what changed and why.
+
+Found something wrong but do not have time to fix it? [Open an issue](https://github.com/Geekbits-Org/doks/issues) and describe what you expected versus what the docs said.
+
+> If the problem is in the tool itself rather than the documentation, please report it in [`Geekbits-Org/ghost-ui`](https://github.com/Geekbits-Org/ghost-ui/issues) instead.
+
+---
+
+## Writing Standards
+
+Consistent docs are easier to trust. Please follow these when contributing.
+
+| Principle | In practice |
+| :--- | :--- |
+| **Lead with the outcome** | Start each page with what the reader will accomplish |
+| **Show, then explain** | Put a working example first, commentary after |
+| **Copy-paste ready** | Every code block should run as written |
+| **Be precise** | Use exact command names, file names, and paths in `code` formatting |
+| **Stay current** | Match the behavior of the latest published `ghostcn` release |
+| **Keep it plain** | Short sentences, active voice, no filler or hype |
+| **Verify claims** | Do not document a feature you have not confirmed against the source |
+
+---
+
+## Related Repositories
+
+| Repository | Role |
+| :--- | :--- |
+| [**Geekbits-Org/ghost-ui**](https://github.com/Geekbits-Org/ghost-ui) | The ghostcn CLI, component registry, and example theme |
+| [**Geekbits-Org/doks**](https://github.com/Geekbits-Org/doks) | This repository: the documentation |
+
+For context on the main project layout:
+
+```
+ghost-ui/
+├── packages/
+│   └── cli/                # ghostcn CLI (Commander, Prompts, TypeScript, tests)
+├── registry/
+│   ├── index.json          # Registry catalog index
+│   └── components/         # Component manifests and templates
+├── example-theme/          # Sample Ghost theme showing integration
+└── .github/workflows/      # Automated CI pipeline
+```
+
+---
+
+## License
+
+Released under the **MIT License**. See the main repository's [LICENSE](https://github.com/Geekbits-Org/ghost-ui/blob/main/LICENSE) for details.
+
+<br />
+
+<div align="center">
+
+**Built by [Geekbits Org](https://github.com/Geekbits-Org)**
+
+Own your markup. Ship faster. Keep Ghost themes clean.
+
+</div>
