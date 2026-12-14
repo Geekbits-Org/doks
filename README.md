@@ -276,8 +276,6 @@ npx ghostcn@latest <command>
 
 ## Running the Docs Locally
 
-> The exact toolchain depends on how this site is built. Replace the commands below with your project's real scripts if they differ.
-
 ```bash
 # Clone the repository
 git clone https://github.com/Geekbits-Org/doks.git
