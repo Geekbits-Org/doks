@@ -55,7 +55,7 @@ const CATALOG: CatalogItem[] = [
   { slug: "post-header", title: "Post Header", category: "publishing", description: "Editorial post heading with author metadata, reading time, and cover image." },
   { slug: "reading-meta", title: "Reading Meta", category: "publishing", description: "Compact byline strip combining author, date, reading time, tag, and comments.", variants: "3 variants" },
   { slug: "author-stack", title: "Author Stack", category: "publishing", description: "Multi-author overlapping avatar stack with linked bylines and reading time.", variants: "2 variants · 3 sizes" },
-  { slug: "reader-controls", title: "Reader Controls", category: "publishing", description: "Reading comfort toolbar for font size and serif/sans preference.", variants: "3 variants" },
+  { slug: "reader-controls", title: "Reader Controls", category: "publishing", description: "Reading comfort toolbar for font size and publication, sans, mono, or serif typeface.", variants: "3 variants" },
   { slug: "series-nav", title: "Series Nav", category: "publishing", description: "Numbered multi-part series box highlighting the active chronological post.", variants: "3 variants" },
   { slug: "pull-quote", title: "Pull Quote", category: "publishing", description: "Editorial pull quote and reader testimonial block with attribution.", variants: "3 variants · 3 sizes" },
   { slug: "comments-section", title: "Comments Section", category: "publishing", description: "Styled surface container wrapping Ghost native comments and count badge.", variants: "3 variants" },

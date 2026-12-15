@@ -1,6 +1,6 @@
 ---
 title: "Reader Controls"
-description: "Compact reading comfort toolbar letting readers adjust article font size and serif/sans typeface with localStorage persistence."
+description: "Compact reading comfort toolbar letting readers adjust article font size and serif, sans, mono or publication typeface with localStorage persistence."
 ---
 
 <ComponentPreview name="reader-controls" title="Reader Controls" />
@@ -13,7 +13,7 @@ npx ghostcn@latest add reader-controls --skip-existing
 
 ## Usage
 
-Include in `post.hbs` above your article body (`.ghcn-article-content`). Readers can step text size (`A-`, `A`, `A+`) and switch between Sans and Serif typography; choices persist in `localStorage` via CSP-safe `data-*` attributes. Try clicking the buttons in the preview above.
+Include in `post.hbs` above your article body (`.ghcn-article-content`). Readers can step text size (`A-`, `A`, `A+`) and switch between the publication's default font, Sans, Mono, and Serif; choices persist in `localStorage` via CSP-safe `data-*` attributes, sync across tabs, and clear completely on Reset. Try clicking the buttons in the preview above.
 
 ```handlebars
 {{> "components/reader-controls"}}
@@ -50,6 +50,8 @@ Include in `post.hbs` above your article body (`.ghcn-article-content`). Readers
 | Parameter | Behavior |
 | --- | --- |
 | `variant` | Toolbar framing. Values: `default`, `outline`, `compact`. Default: `default`. |
+| `defaultLabel` | Label for inheriting the publication typeface. Default: `Default`. |
+| `resetLabel` | Label for clearing both local reading overrides. Default: `Reset`. |
 | `contentSelector` | CSS selector of the article content element to style. Default: `.ghcn-article-content`. |
 | `ariaLabel` | Accessible toolbar label. Default: `Reading display preferences`. |
 

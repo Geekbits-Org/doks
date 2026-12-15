@@ -82,6 +82,7 @@ Drop inside `{{#post}}` for multi-part essays, serialized newsletters, or tutori
 | `archiveHref` | Optional link to a full series archive when a series spans more than 100 installments. |
 | `eyebrow` | Small uppercase label above the title. Default: `Series`. |
 | `heading` | Optional series title override. Falls back to `primary_tag.name`. |
+| `useProvided` | Boolean. Render caller-supplied `posts` (including an empty array) without running a second Ghost `#get` query. |
 
 ## Styling parameters
 
@@ -95,5 +96,6 @@ Drop inside `{{#post}}` for multi-part essays, serialized newsletters, or tutori
 ## Installed files
 
 - `partials/components/series-nav.hbs`
+- `partials/components/series-nav-items.hbs`
 - `assets/css/components/series-nav.css`
 - `assets/js/components/series-nav.js`

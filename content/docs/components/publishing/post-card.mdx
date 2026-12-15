@@ -50,6 +50,15 @@ Add the rule to your theme-owned stylesheet after the default component styles:
 </Tab>
 </Tabs>
 
+## Component options
+
+| Parameter | Behavior |
+| --- | --- |
+| `lead` | Boolean. Promotes the card to a lead story layout with an `<h1>` title and `fetchpriority="high"` image. |
+| `imageSizes` | Optional custom `sizes` attribute override for the feature image. |
+
+Invoke `post-card` as a partial block (`{{#> "components/post-card"}}...{{/components/post-card}}`) to replace the default author/date footer.
+
 ## Styling parameters
 
 | Parameter | Target |

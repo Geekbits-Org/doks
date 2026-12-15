@@ -27,6 +27,7 @@ The cards put each price above its benefits. When a tier offers both monthly and
 | --- | --- |
 | `title` | Optional section heading override. Default: `Choose your membership`. |
 | `defaultBilling` | Initial billing interval when the toggle activates. Values: `monthly`, `yearly`. Default: `monthly`. |
+| `useProvided` | Boolean. Render caller-supplied `tiers` (including an empty array) without running a second Ghost `#get` query. |
 
 ## Customize this instance
 
@@ -94,6 +95,7 @@ Styling parameters affect only elements that render. See [Style component instan
 ## Installed files
 
 - `partials/components/pricing-table.hbs`
+- `partials/components/pricing-table-items.hbs`
 - `assets/css/components/pricing-table.css`
 - `assets/js/components/pricing-table.js`
 

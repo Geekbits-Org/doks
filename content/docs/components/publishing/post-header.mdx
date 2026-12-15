@@ -55,6 +55,11 @@ Add the rule to your theme-owned stylesheet after the default component styles:
 | Parameter | Behavior |
 | --- | --- |
 | `credit` | Optional photographer or editorial caption/credit displayed beneath the feature image. |
+| `hideMeta` | Boolean. Hides the author, date, and reading-time metadata row (useful on static pages). |
+| `naturalImage` | Boolean. Renders the feature image at its natural aspect ratio without cropping. |
+| `imageSizes` | Optional custom `sizes` attribute override for the `fetchpriority="high"` feature image. |
+
+Invoke `post-header` as a partial block (`{{#> "components/post-header"}}...{{/components/post-header}}`) to replace the default byline metadata row.
 
 ## Styling parameters
 

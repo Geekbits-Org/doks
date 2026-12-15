@@ -7,7 +7,7 @@ icon: Layers
 From the theme directory, add the blocks you want:
 
 ```bash
-npx ghostcn@1.5.0 add card button post-grid author-list tag-grid archive-header --skip-existing
+npx ghostcn@latest add card button post-grid author-list tag-grid archive-header --skip-existing
 ```
 
 Ghostcn installs missing dependencies first and preserves existing dependency files, including when you explicitly overwrite the requested block. To replace a dependency, add it explicitly after reviewing its diff. Nested partial references follow your configured alias.
@@ -35,7 +35,7 @@ A card accepts escaped text via `body` or trusted template content through a [Ha
 {{/tag}}
 ```
 
-Post grids use the current collection; author and tag blocks use Ghost queries capped at 100 records. Use custom paginated queries for larger directories. Blocks that support `emptyText` can display that message instead of rendering nothing when their query returns no results.
+Post grids use the current collection (and support `startAt` / `postLimit`—for example `startAt=2` after a `post-card` with `lead=true`); author and tag blocks use Ghost queries capped at 100 records. Ten `#get`-based blocks (`author-list`, `tag-grid`, `tag-bar`, `featured-posts`, `post-carousel`, `category-section`, `related-posts`, `series-nav`, `pricing-table`, `tier-comparison`) also accept `useProvided=true` with a caller-supplied collection to avoid a second Ghost query, sharing one editable `*-items.hbs` companion partial. Blocks that support `emptyText` can display that message instead of rendering nothing when their query returns no results.
 
 ## Use native states
 

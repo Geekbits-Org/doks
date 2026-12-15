@@ -29,6 +29,7 @@ Queries up to 100 Ghost authors. Use a custom paginated query for a larger direc
 | `emptyText` | Optional message when no content is available; otherwise render nothing. |
 | `compact` | Boolean. Render a more condensed layout variant. |
 | `directoryHref` | Optional link to a full contributors directory (useful beyond 100 authors). |
+| `useProvided` | Boolean. Render caller-supplied `authors` (including an empty array) without running a second Ghost `#get` query. |
 
 ## Customize this instance
 
@@ -72,6 +73,7 @@ Styling parameters affect only elements that render. See [Style component instan
 ## Installed files
 
 - `partials/components/author-list.hbs`
+- `partials/components/author-list-items.hbs`
 - `assets/css/components/author-list.css`
 
 [View the registry source](https://github.com/Geekbits-Org/ghost-ui/blob/22157ccc8ed45a4f0159f4089b6a37755ae935d4/registry/components/author-list.json)

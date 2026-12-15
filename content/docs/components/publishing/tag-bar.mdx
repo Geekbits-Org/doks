@@ -61,6 +61,7 @@ Place directly above your homepage or archive feed so readers can jump between p
 | `hideAll` | Boolean. Omits the leading "All stories" link when `true`. |
 | `showCounts` | Boolean. Displays post counts next to each topic pill when `true`. |
 | `ariaLabel` | Accessible `<nav>` label. Default: `Browse topics`. |
+| `useProvided` | Boolean. Render caller-supplied `tags` (including an empty array) without running a second Ghost `#get` query. |
 
 ## Styling parameters
 
@@ -73,5 +74,6 @@ Place directly above your homepage or archive feed so readers can jump between p
 ## Installed files
 
 - `partials/components/tag-bar.hbs`
+- `partials/components/tag-bar-items.hbs`
 - `assets/css/components/tag-bar.css`
 - `assets/js/components/tag-bar.js`

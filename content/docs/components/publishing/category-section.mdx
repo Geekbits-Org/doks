@@ -75,6 +75,7 @@ Assemble multi-topic magazine homepages in a single Handlebars line per section.
 | `description` | Optional subheading sentence below the title. |
 | `actionText` | Header archive link label. Default: `View all`. |
 | `href` | Optional custom URL for the header link (defaults to `/tag/<tag>/`). |
+| `useProvided` | Boolean. Render caller-supplied `posts` (including an empty array) without running a second Ghost `#get` query. |
 
 ## Styling parameters
 
@@ -88,4 +89,5 @@ Assemble multi-topic magazine homepages in a single Handlebars line per section.
 ## Installed files
 
 - `partials/components/category-section.hbs`
+- `partials/components/category-section-items.hbs`
 - `assets/css/components/category-section.css`

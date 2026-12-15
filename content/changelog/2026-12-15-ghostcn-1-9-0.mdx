@@ -1,0 +1,25 @@
+---
+title: Ghostcn 1.9.0
+description: Optional publication directory templates (--directories), Ghost Admin font and accent defaults, automatic CSS luminance contrast, secondary accents, and single-source collection layouts.
+date: 2026-12-15
+---
+
+## Publication directories & composition
+
+- **Directory templates (`--directories`):** Run `npx ghostcn@1.9.0 create my-theme --directories` to scaffold `page-{topics,authors,membership}.hbs`, `custom-{topics,authors,membership}.hbs`, and a shared `partials/publication-page.hbs` covering public topics, contributors, and every Ghost membership state.
+- **Single-source collection inputs (`useProvided=true`):** Ten `#get`-based components (`author-list`, `tag-grid`, `tag-bar`, `featured-posts`, `post-carousel`, `category-section`, `related-posts`, `series-nav`, `pricing-table`, `tier-comparison`) now accept caller-supplied collections without firing a second Ghost query, backed by a single editable companion `*-items.hbs` partial.
+- **Editorial layout controls:** Added `lead=true`, `imageSizes`, and footer blocks to [Post Card](/docs/components/publishing/post-card); `startAt` and `postLimit` to [Post Grid](/docs/components/publishing/post-grid); `hideMeta`, `naturalImage`, `imageSizes`, `fetchpriority="high"`, and byline blocks to [Post Header](/docs/components/publishing/post-header); and `mobile` block context to [Site Header](/docs/components/layout/site-header).
+
+## Ghost-native typography, accents & contrast
+
+- **Ghost Admin defaults:** New themes now default to **Ghost fonts** (keeping `Modern sans`, `Editorial serif`, and `Classic mono` presets) and the Ghost publication accent (`accentColor: "ghost"`). Explicit CLI palettes apply uniformly to all theme buttons, with opt-in `--ghcn-membership-accent` overrides when you want separate signup button colors.
+- **Secondary editorial accents & automatic contrast:** Added the `secondary_accent` Ghost Admin setting (`Follow primary`, `Vermilion`, `Forest`, `Indigo`, `Monochrome`) for links, labels, and reading progress, paired with pure-CSS WCAG luminance contrast adaptation (`light-dark()`, relative `xyz-d65` luminance math, and `contrast-color()`).
+- **Unified scale tokens:** Expanded `--ghcn-space-*`, `--ghcn-weight-*`, `--ghcn-leading-*`, `--ghcn-tracking-*`, `--ghcn-font-*`, `--ghcn-radius-button/field`, `--ghcn-container-width`, and `--ghcn-article-width` tokens across all 84 components while preserving exact fallbacks for older themes.
+
+## Behavior, i18n & bundling polish
+
+- **[Reader Controls](/docs/components/publishing/reader-controls):** Inherits publication typography by default, adds `Mono`, syncs across tabs via `storage`, and clears all `localStorage` keys on Reset.
+- **[Table of Contents](/docs/components/publishing/table-of-contents):** Adds `minHeadings`, `minWords`, and `collapsible` (collapsed by default on small screens).
+- **[Cookie Banner](/docs/components/layout/cookie-banner), [Load More](/docs/components/publishing/load-more), [Switch](/docs/components/primitives/switch) & bundling:** Added `window.ghcnCookiePreferences.register(start)` with revocation cleanup, multi-feed `feedId` markers and `ghcn:appended` events on `load-more`, device-only `storageKey` on `switch`, JSON error checks on `contact-form`, expanded `{{t "..."}}` localization keys, and identical-body JS deduplication in `bundleThemeAssets`.
+
+[Published package](https://www.npmjs.com/package/ghostcn/v/1.9.0) · [Full source changelog](https://github.com/Geekbits-Org/ghost-ui/blob/main/CHANGELOG.md)

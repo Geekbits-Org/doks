@@ -10,11 +10,15 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const siblingCli = fileURLToPath(new URL('../../ghost/packages/cli', import.meta.url));
 const npmPackageRoot = path.dirname(require.resolve('ghostcn/package.json'));
+const npmPkg = require(path.join(npmPackageRoot, 'package.json'));
 const npmRegistry = require(path.join(npmPackageRoot, 'dist/registry/index.json'));
+const siblingPkgPath = path.join(siblingCli, 'package.json');
 const siblingRegistryPath = path.join(siblingCli, 'dist/registry/index.json');
 const useSibling = !process.env.GHOSTCN_PREVIEW_PACKAGE
   && existsSync(siblingRegistryPath)
-  && require(siblingRegistryPath).length > npmRegistry.length;
+  && existsSync(siblingPkgPath)
+  && (require(siblingRegistryPath).length > npmRegistry.length
+    || require(siblingPkgPath).version !== npmPkg.version);
 const packageRoot = process.env.GHOSTCN_PREVIEW_PACKAGE
   ? path.resolve(process.env.GHOSTCN_PREVIEW_PACKAGE)
   : useSibling
@@ -26,10 +30,14 @@ const { demoImage, previewDemoContext, renderPreviewTemplate } = fromPackage('ut
 const { BASE_PALETTES, generateThemeCss } = fromPackage('utils/theme.js');
 const registry = fromPackage('registry/index.json');
 const manifests = registry.map(({ name }) => fromPackage(`registry/components/${name}.json`));
-const partials = Object.fromEntries(manifests.map(({ name, files }) => [
-  name === 'pagination' ? name : `components/${name}`,
-  files.find(({ type }) => type === 'partial').content,
-]));
+const partials = Object.fromEntries(manifests.flatMap(({ name, files }) =>
+  files
+    .filter(({ type }) => type === 'partial')
+    .map((file, index) => [
+      name === 'pagination' && index === 0 ? name : `components/${file.name.replace(/\.hbs$/, '')}`,
+      file.content,
+    ])
+));
 
 const componentDocs = fileURLToPath(new URL('../content/docs/components/', import.meta.url));
 const out = fileURLToPath(new URL('../public/ghostcn-previews/', import.meta.url));
@@ -127,7 +135,7 @@ const gallerySample = `<article class="ghcn-article-content preview-article prev
 </article>`;
 
 const readerSample = `<article class="ghcn-article-content preview-article">
-  <p>Good stories deserve comfortable typography. Click <strong>A- / A / A+</strong> or toggle <strong>Sans / Serif</strong> above to preview live reader controls.</p>
+  <p>Good stories deserve comfortable typography. Click <strong>A- / A / A+</strong> or switch between <strong>Default / Sans / Mono / Serif</strong> above to preview live reader controls.</p>
 </article>`;
 
 function demoAppendix(name) {

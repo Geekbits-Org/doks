@@ -67,6 +67,7 @@ Queries Ghost's public active membership tiers via `{{#get "tiers" filter="visib
 | `variant` | Table framing style. Values: `default`, `striped`, `bordered`. Default: `default`. |
 | `heading` | Section heading text. Default: `Compare membership plans`. |
 | `description` | Optional subheading description below the heading. |
+| `useProvided` | Boolean. Render caller-supplied `tiers` (including an empty array) without running a second Ghost `#get` query. |
 
 ## Styling parameters
 
@@ -80,4 +81,5 @@ Queries Ghost's public active membership tiers via `{{#get "tiers" filter="visib
 ## Installed files
 
 - `partials/components/tier-comparison.hbs`
+- `partials/components/tier-comparison-items.hbs`
 - `assets/css/components/tier-comparison.css`

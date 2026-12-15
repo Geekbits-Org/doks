@@ -49,6 +49,7 @@ Add the rule to your theme-owned stylesheet after the default component styles:
 | Parameter | Behavior |
 | --- | --- |
 | `archiveHref` | Optional link to the full archive. |
+| `useProvided` | Boolean. Render caller-supplied `posts` (including an empty array) without running a second Ghost `#get` query. |
 
 ## Styling parameters
 
@@ -65,6 +66,7 @@ Styling parameters affect only elements that render. See [Style component instan
 ## Installed files
 
 - `partials/components/featured-posts.hbs`
+- `partials/components/featured-posts-items.hbs`
 - `assets/css/components/featured-posts.css`
 
 [View the registry source](https://github.com/Geekbits-Org/ghost-ui/blob/22157ccc8ed45a4f0159f4089b6a37755ae935d4/registry/components/featured-posts.json)

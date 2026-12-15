@@ -6,9 +6,7 @@ icon: Palette
 
 Use `class` to style the root of any Ghostcn component. Use a named styling parameter for an element inside it: `buttonClass` for theme-owned buttons, for example, or `cardClass` for nested cards in a pricing table. A [Post Card](../components/publishing/post-card.mdx) is already a card, so use `class` for its root.
 
-New themes use the Doks preset by default. Card surfaces, headings, spacing,
-and controls share the same defaults in Tailwind and vanilla CSS. The preset
-does not install Doks or change your existing theme’s fonts or palette.
+New themes use Doks surfaces with Ghost Admin’s publication accent and `Ghost fonts` by default. Card surfaces, headings, spacing, and controls share the same CSS custom properties (`--ghcn-space-*`, `--ghcn-font-*`, `--ghcn-title-*`, `--ghcn-radius-button/field`) in Tailwind and vanilla CSS. Use Ghost Admin’s **Secondary accent** setting (or `--ghcn-secondary-accent`) to tint editorial links, labels, and reading progress without recoloring primary buttons. Explicit CLI palettes apply to every theme-owned button; override `--ghcn-membership-accent` if you want separate signup button colors.
 
 ## Tailwind CSS
 

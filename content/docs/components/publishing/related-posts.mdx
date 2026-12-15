@@ -55,6 +55,7 @@ Add the rule to your theme-owned stylesheet after the default component styles:
 | Parameter | Behavior |
 | --- | --- |
 | `heading` | Optional section heading override. |
+| `useProvided` | Boolean. Render caller-supplied `posts` (including an empty array) without running a second Ghost `#get` query. |
 
 ## Styling parameters
 
@@ -74,6 +75,7 @@ Styling parameters affect only elements that render. See [Style component instan
 ## Installed files
 
 - `partials/components/related-posts.hbs`
+- `partials/components/related-posts-items.hbs`
 - `assets/css/components/related-posts.css`
 
 [View the registry source](https://github.com/Geekbits-Org/ghost-ui/blob/22157ccc8ed45a4f0159f4089b6a37755ae935d4/registry/components/related-posts.json)

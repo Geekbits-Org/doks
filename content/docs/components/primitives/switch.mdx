@@ -94,6 +94,7 @@ Built on a native `<input type="checkbox" role="switch">` with CSS thumb transit
 | `description` | Optional helper text beneath the label. |
 | `name` / `value` | Optional native form attributes. |
 | `checked` / `disabled` | Boolean input states. |
+| `storageKey` | Optional device-only preference key persisted in `localStorage` and synced across tabs. Use `saveKey` instead for account-backed persistence. |
 | `saveKey` | Optional preference key that dispatches `ghcn:save` with `event.detail.waitUntil(promise)` for pending status and automatic rollback on failure. |
 
 ## Styling parameters

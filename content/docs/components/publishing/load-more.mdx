@@ -65,7 +65,10 @@ Drop `load-more` directly beneath `post-grid`, `post-list`, or `issue-archive` o
 | `size` | Button scale. Values: `sm`, `default`, `lg`. Default: `default`. |
 | `label` | Idle button label text. Default: `Load more stories`. |
 | `loadingLabel` | Label shown while fetching the next page. Default: `Loading...`. |
+| `feedId` | Stable identifier matching this control (and its final-page end marker) across pages when a template has multiple feeds. |
 | `target` | Optional CSS selector for the card container to append into (auto-detects `[data-ghcn-feed]`, `.ghcn-post-grid__grid`, `.ghcn-post-list__items`, and `.ghcn-issue-archive__list`). |
+
+Appending items dispatches a bubbling `ghcn:appended` `CustomEvent` on the feed container with `{ detail: { items } }`.
 
 ## Styling parameters
 

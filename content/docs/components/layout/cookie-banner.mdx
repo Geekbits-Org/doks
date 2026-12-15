@@ -13,7 +13,7 @@ npx ghostcn@latest add cookie-banner --skip-existing
 
 ## Usage
 
-Place `cookie-banner` near the end of `default.hbs` for publications that run analytics or ad scripts requiring GDPR/ePrivacy consent. Persists the reader's choice (`accepted` or `declined`) in `localStorage` and dispatches a `ghcn:consent` `CustomEvent` on `window` with `{ detail: { accepted: boolean } }`.
+Place `cookie-banner` near the end of `default.hbs` for publications that run analytics or ad scripts requiring GDPR/ePrivacy consent. Persists the reader's choice (`accepted` or `declined`) in `localStorage` (synced across tabs via `storage`), dispatches a `ghcn:consent` `CustomEvent` on `window`, and exposes `window.ghcnCookiePreferences.register(start)` so integrations start once upon acceptance and run their returned cleanup function if permission is withdrawn.
 
 ```handlebars
 {{> "components/cookie-banner"

@@ -62,6 +62,7 @@ Highlight curated stories in a horizontal scroll-snap track powered by native CS
 | --- | --- |
 | `variant` | Card style. Values: `default` (3-up), `wide` (2-up), `overlay` (full-bleed gradient cards). Default: `default`. |
 | `heading` | Section heading above the carousel track. Default: `Curated stories`. |
+| `useProvided` | Boolean. Render caller-supplied `posts` (including an empty array) without running a second Ghost `#get` query. |
 
 ## Styling parameters
 
@@ -75,5 +76,6 @@ Highlight curated stories in a horizontal scroll-snap track powered by native CS
 ## Installed files
 
 - `partials/components/post-carousel.hbs`
+- `partials/components/post-carousel-items.hbs`
 - `assets/css/components/post-carousel.css`
 - `assets/js/components/post-carousel.js`
